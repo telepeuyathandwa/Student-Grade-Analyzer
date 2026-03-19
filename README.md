@@ -1,0 +1,1 @@
+The Student Grade Analyzer is a data analysis project built using Python. It processes student performance data to uncover patterns, calculate key statistics, and visualize insights that can support data-driven decision-making in education.
