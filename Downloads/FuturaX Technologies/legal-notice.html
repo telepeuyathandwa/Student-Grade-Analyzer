@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Notice — FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #eef1f6;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --blue-mid: #1a78e4;
+  --green: #059669;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--text-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex; align-items: center; padding: 0 5vw;
+  animation: navIn .5s ease forwards;
+}
+@keyframes navIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.nav-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; text-decoration: none; }
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a { display: block; padding: .5rem .95rem; font-size: .875rem; font-weight: 500; color: var(--text-body); text-decoration: none; border-radius: 6px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.btn-ghost { background: none; border: none; font-family: inherit; font-size: .875rem; font-weight: 500; color: var(--text-body); padding: .5rem .9rem; border-radius: 6px; cursor: pointer; transition: background .2s, color .2s; }
+.btn-ghost:hover { background: var(--light-gray); color: var(--text-dark); }
+.btn-nav-primary { background: var(--blue); color: var(--white); border: none; border-radius: 6px; padding: .55rem 1.25rem; font-family: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 2px 8px rgba(9,103,210,.25); }
+.btn-nav-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(9,103,210,.3); }
+
+/* ── HERO ── */
+.legal-hero {
+  padding: 120px 5vw 72px;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.legal-hero-bg {
+  position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 500px;
+  background: radial-gradient(ellipse at center, #dbeafe 0%, #eff6ff 40%, transparent 70%);
+  pointer-events: none;
+}
+.legal-hero .inner { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 3rem; }
+.hero-meta { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.meta-pill { display: inline-flex; align-items: center; gap: .4rem; background: var(--blue-light); border: 1px solid #bee3f8; color: var(--blue); border-radius: 100px; padding: .3rem .85rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.legal-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.04em; color: var(--text-dark); line-height: 1.1; margin-bottom: 1rem; }
+.legal-hero h1 span { color: var(--blue); }
+.legal-hero p { font-size: 1rem; color: var(--text-muted); line-height: 1.8; max-width: 580px; margin-bottom: 2rem; }
+.effective-badge { display: inline-flex; align-items: center; gap: .6rem; background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: .65rem 1.1rem; font-size: .8rem; color: var(--text-muted); font-weight: 500; }
+.effective-badge strong { color: var(--text-dark); }
+
+/* Table of Contents */
+.toc-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.75rem; min-width: 260px; position: sticky; top: 88px; box-shadow: 0 4px 24px rgba(15,23,41,.06); }
+.toc-card h3 { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: .2rem; }
+.toc-list a { display: flex; align-items: center; gap: .6rem; padding: .5rem .7rem; font-size: .83rem; font-weight: 500; color: var(--text-muted); text-decoration: none; border-radius: 8px; transition: all .2s; }
+.toc-list a:hover { background: var(--blue-light); color: var(--blue); }
+.toc-list a .num { font-size: .68rem; font-weight: 800; color: var(--blue); background: var(--blue-light); border: 1px solid #bee3f8; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* ── MAIN CONTENT ── */
+.legal-body { max-width: 1280px; margin: 0 auto; padding: 0 5vw 96px; display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: start; }
+.legal-content { min-width: 0; }
+.divider { height: 1px; background: var(--border); margin: 0 5vw; }
+
+/* Section blocks */
+.legal-section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+.legal-section:last-child { border-bottom: none; }
+
+.section-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .6rem; }
+.section-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--blue); color: #fff; border-radius: 8px; font-size: .75rem; font-weight: 800; margin-bottom: 1rem; }
+.legal-section h2 { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; margin-bottom: 1.1rem; line-height: 1.25; }
+
+.legal-section p { font-size: .93rem; color: var(--text-body); line-height: 1.85; margin-bottom: 1rem; }
+.legal-section p:last-child { margin-bottom: 0; }
+
+.legal-section ul, .legal-section ol { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1rem; }
+.legal-section li { display: flex; align-items: flex-start; gap: .75rem; font-size: .9rem; color: var(--text-body); line-height: 1.7; }
+.li-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: .58rem; }
+.li-num-wrap { width: 22px; height: 22px; border-radius: 50%; background: var(--blue-light); border: 1px solid #bee3f8; color: var(--blue); font-size: .65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .15rem; }
+
+/* Info card */
+.info-card { background: var(--blue-light); border: 1px solid #bee3f8; border-radius: 14px; padding: 1.4rem 1.6rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+.info-card .ico { font-size: 1.2rem; flex-shrink: 0; margin-top: .1rem; }
+.info-card p { font-size: .88rem; color: var(--text-body); line-height: 1.75; margin: 0; }
+.info-card strong { color: var(--blue); }
+
+/* Warning card */
+.warn-card { background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 1.4rem 1.6rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+.warn-card .ico { font-size: 1.2rem; flex-shrink: 0; }
+.warn-card p { font-size: .88rem; color: #92400e; line-height: 1.75; margin: 0; }
+
+/* Contact info table */
+.contact-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.contact-table tr { border-bottom: 1px solid var(--border); }
+.contact-table tr:last-child { border-bottom: none; }
+.contact-table td { padding: .9rem 1.25rem; font-size: .88rem; }
+.contact-table td:first-child { font-weight: 600; color: var(--text-dark); width: 180px; background: var(--off-white); }
+.contact-table td:last-child { color: var(--text-body); }
+.contact-table a { color: var(--blue); text-decoration: none; }
+.contact-table a:hover { text-decoration: underline; }
+
+/* ── FOOTER ── */
+footer { background: var(--text-dark); color: rgba(255,255,255,.85); padding: 3rem 5vw; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+.fl-logo { font-size: 1.2rem; font-weight: 800; color: #fff; }
+.fl-logo span { color: #60a5fa; }
+.fl-links { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+.fl-links a { font-size: .83rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+.fl-links a:hover { color: #fff; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+@media (max-width: 960px) {
+  .legal-hero .inner { grid-template-columns: 1fr; }
+  .toc-card { display: none; }
+  .legal-body { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index-2.html">Futura<span>X</span> Technologies</a>
+    <ul class="nav-links">
+      <li><a href="index-2.html#about">About</a></li>
+      <li><a href="index-2.html#vision">Vision</a></li>
+      <li><a href="index-2.html#solution">Solutions</a></li>
+      <li><a href="index-2.html#why">Why Us</a></li>
+      <li><a href="pricing-details.html">Pricing</a></li>
+      <li><a href="index-2.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-ghost" onclick="location.href='signin-3.html'">Sign in</button>
+      <button class="btn-nav-primary" onclick="location.href='signup-4.html'">Get Started</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="legal-hero">
+  <div class="legal-hero-bg"></div>
+  <div class="inner">
+    <div>
+      <div class="hero-meta">
+        <span class="meta-pill"><i class="fas fa-scale-balanced"></i> Legal Notice</span>
+        <span class="meta-pill"><i class="fas fa-flag"></i> South Africa</span>
+        <span class="meta-pill"><i class="fas fa-shield-halved"></i> POPIA Compliant</span>
+      </div>
+      <h1>Legal <span>Notice</span></h1>
+      <p>This Legal Notice governs your use of the FuturaX Technologies website and platform. Please read it carefully. By accessing or using our services, you agree to be bound by this notice and all applicable South African laws.</p>
+      <div class="effective-badge">
+        <i class="fas fa-calendar-check" style="color:var(--blue)"></i>
+        <span>Effective date: <strong>1 January 2026</strong> &nbsp;·&nbsp; Last updated: <strong>26 March 2026</strong></span>
+      </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-card">
+      <h3>Contents</h3>
+      <ul class="toc-list">
+        <li><a href="#company-info"><span class="num">1</span> Company Information</a></li>
+        <li><a href="#platform-owner"><span class="num">2</span> Platform Owner</a></li>
+        <li><a href="#ip"><span class="num">3</span> Intellectual Property</a></li>
+        <li><a href="#use-of-site"><span class="num">4</span> Use of This Website</a></li>
+        <li><a href="#liability"><span class="num">5</span> Limitation of Liability</a></li>
+        <li><a href="#third-party"><span class="num">6</span> Third-Party Links</a></li>
+        <li><a href="#popia"><span class="num">7</span> POPIA &amp; Data</a></li>
+        <li><a href="#governing-law"><span class="num">8</span> Governing Law</a></li>
+        <li><a href="#changes"><span class="num">9</span> Changes to This Notice</a></li>
+        <li><a href="#contact-us"><span class="num">10</span> Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LEGAL BODY -->
+<div class="legal-body">
+  <div class="legal-content">
+
+    <!-- 1. Company Information -->
+    <div class="legal-section" id="company-info">
+      <div class="section-label">Section 01</div>
+      <div class="section-num">1</div>
+      <h2>Company Information</h2>
+      <p>This website and the RoboX platform are owned and operated by <strong>FuturaX Technologies</strong>, a company registered in the Republic of South Africa and a subsidiary of <strong>Miracle Vision Holdings</strong>.</p>
+      <table class="contact-table">
+        <tr><td>Legal Name</td><td>FuturaX Technologies</td></tr>
+        <tr><td>Parent Company</td><td>Miracle Vision Holdings</td></tr>
+        <tr><td>Country of Registration</td><td>Republic of South Africa</td></tr>
+        <tr><td>Registered Office</td><td>Pretoria, Gauteng, South Africa</td></tr>
+        <tr><td>Email Address</td><td><a href="mailto:hello@futurax.co.za">hello@futurax.co.za</a></td></tr>
+        <tr><td>Telephone</td><td><a href="tel:+27100146131">+27 (0) 10 014 6131</a></td></tr>
+        <tr><td>WhatsApp</td><td><a href="https://wa.me/27500233610" target="_blank">+27 (0) 50 023 3610</a></td></tr>
+        <tr><td>Website</td><td><a href="https://www.futurax.co.za" target="_blank">www.futurax.co.za</a></td></tr>
+      </table>
+    </div>
+
+    <!-- 2. Platform Owner -->
+    <div class="legal-section" id="platform-owner">
+      <div class="section-label">Section 02</div>
+      <div class="section-num">2</div>
+      <h2>Platform Owner &amp; Operator</h2>
+      <p>FuturaX Technologies is the sole owner and operator of the RoboX platform, including all associated web applications, mobile interfaces, APIs, and related digital services published under the domain <strong>futurax.co.za</strong> and its subdomains.</p>
+      <div class="info-card">
+        <span class="ico">ℹ️</span>
+        <p><strong>FuturaX Technologies — A Miracle Vision Holdings Company.</strong> All platform infrastructure, product design, and service delivery are managed exclusively by FuturaX Technologies in compliance with South African law.</p>
+      </div>
+      <p>Any use of the FuturaX name, the RoboX product name, or associated branding without prior written consent from FuturaX Technologies is strictly prohibited.</p>
+    </div>
+
+    <!-- 3. Intellectual Property -->
+    <div class="legal-section" id="ip">
+      <div class="section-label">Section 03</div>
+      <div class="section-num">3</div>
+      <h2>Intellectual Property Rights</h2>
+      <p>All content published on this website and within the RoboX platform — including but not limited to text, graphics, logos, button icons, images, audio clips, software, and their compilation — is the exclusive property of FuturaX Technologies or its content suppliers and is protected by applicable South African and international intellectual property laws.</p>
+      <ul>
+        <li><span class="li-dot"></span>The <strong>FuturaX</strong> and <strong>RoboX</strong> names, logos, and product names are trademarks of FuturaX Technologies.</li>
+        <li><span class="li-dot"></span>All software, source code, and platform architecture are proprietary and confidential.</li>
+        <li><span class="li-dot"></span>Unauthorised reproduction, distribution, transmission, display, or creation of derivative works is strictly prohibited.</li>
+        <li><span class="li-dot"></span>You may not reverse-engineer, decompile, or disassemble any part of the platform.</li>
+      </ul>
+      <p>Permission is granted to temporarily view materials on the FuturaX website for personal, non-commercial transitory purposes only. This is the grant of a licence, not a transfer of title.</p>
+    </div>
+
+    <!-- 4. Use of This Website -->
+    <div class="legal-section" id="use-of-site">
+      <div class="section-label">Section 04</div>
+      <div class="section-num">4</div>
+      <h2>Acceptable Use of This Website</h2>
+      <p>By accessing this website, you agree that you will not use it in any way that:</p>
+      <ul>
+        <li><span class="li-dot"></span>Violates any applicable South African or international law or regulation.</li>
+        <li><span class="li-dot"></span>Is fraudulent, harmful, threatening, abusive, harassing, defamatory, or otherwise objectionable.</li>
+        <li><span class="li-dot"></span>Transmits unsolicited bulk communications (spam) via the platform.</li>
+        <li><span class="li-dot"></span>Attempts to gain unauthorised access to any part of the platform, server, or connected systems.</li>
+        <li><span class="li-dot"></span>Introduces viruses, trojans, worms, or other malicious or technologically harmful material.</li>
+        <li><span class="li-dot"></span>Impersonates FuturaX Technologies, its employees, partners, or any other person or entity.</li>
+        <li><span class="li-dot"></span>Interferes with the proper working of the website or platform in any way.</li>
+      </ul>
+      <div class="warn-card">
+        <span class="ico">⚠️</span>
+        <p>FuturaX Technologies reserves the right to terminate access to the platform immediately, without notice, for any breach of this acceptable use policy or any other provision of these terms.</p>
+      </div>
+    </div>
+
+    <!-- 5. Limitation of Liability -->
+    <div class="legal-section" id="liability">
+      <div class="section-label">Section 05</div>
+      <div class="section-num">5</div>
+      <h2>Disclaimer &amp; Limitation of Liability</h2>
+      <p>The materials on the FuturaX Technologies website and platform are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis. FuturaX Technologies makes no warranties, expressed or implied, and hereby disclaims all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property.</p>
+      <p>FuturaX Technologies does not warrant or represent that:</p>
+      <ul>
+        <li><span class="li-dot"></span>The platform will be available uninterrupted or error-free at all times.</li>
+        <li><span class="li-dot"></span>Defects in the platform will be corrected immediately.</li>
+        <li><span class="li-dot"></span>The website or the server that makes it available are free of viruses or other harmful components.</li>
+      </ul>
+      <p>To the maximum extent permitted by applicable law, FuturaX Technologies shall not be liable for any indirect, incidental, special, consequential, or punitive damages — including loss of profits, data, goodwill, or business interruption — arising out of or related to your use of the platform, even if FuturaX Technologies has been advised of the possibility of such damages.</p>
+    </div>
+
+    <!-- 6. Third-Party Links -->
+    <div class="legal-section" id="third-party">
+      <div class="section-label">Section 06</div>
+      <div class="section-num">6</div>
+      <h2>Third-Party Links &amp; Services</h2>
+      <p>The FuturaX platform may contain links to third-party websites or integrate with third-party services (including but not limited to WhatsApp Business API by Meta, payment processors, and CRM platforms). These links are provided for your convenience only.</p>
+      <ul>
+        <li><span class="li-dot"></span>FuturaX Technologies has no control over the content of those third-party sites or services.</li>
+        <li><span class="li-dot"></span>We accept no responsibility for their content, privacy policies, or practices.</li>
+        <li><span class="li-dot"></span>Use of third-party services through the platform is subject to their own terms and conditions.</li>
+      </ul>
+      <div class="info-card">
+        <span class="ico">💡</span>
+        <p>The RoboX platform operates through the <strong>WhatsApp Business Cloud API</strong>, which is owned by Meta Platforms, Inc. Use of WhatsApp through RoboX is also subject to <a href="https://www.whatsapp.com/legal/business-policy" target="_blank" style="color:var(--blue)">WhatsApp's Business Policy</a> and Meta's terms of service.</p>
+      </div>
+    </div>
+
+    <!-- 7. POPIA -->
+    <div class="legal-section" id="popia">
+      <div class="section-label">Section 07</div>
+      <div class="section-num">7</div>
+      <h2>POPIA &amp; Data Protection</h2>
+      <p>FuturaX Technologies processes personal information in accordance with the <strong>Protection of Personal Information Act 4 of 2013 (POPIA)</strong> of South Africa. As a responsible party, we are committed to processing your personal information lawfully, minimally, and securely.</p>
+      <ul>
+        <li><span class="li-dot"></span>We only collect personal information that is necessary for the purposes for which it is being processed.</li>
+        <li><span class="li-dot"></span>Personal data is processed with your consent or as required by law.</li>
+        <li><span class="li-dot"></span>You have the right to access, correct, or request deletion of your personal information at any time.</li>
+        <li><span class="li-dot"></span>We do not sell personal information to third parties.</li>
+        <li><span class="li-dot"></span>All data is stored on secure, encrypted servers.</li>
+      </ul>
+      <p>For full details on how we collect, use, store, and protect your personal information, please refer to our <a href="privacy.html" style="color:var(--blue);font-weight:600;">Privacy Policy</a>. For data-related requests or complaints, contact our Information Officer at <a href="mailto:hello@futurax.co.za" style="color:var(--blue);">hello@futurax.co.za</a>.</p>
+      <div class="info-card">
+        <span class="ico">🛡️</span>
+        <p>Our <strong>Information Officer</strong> is registered with the Information Regulator of South Africa as required by POPIA. You may also lodge a complaint with the <a href="https://www.justice.gov.za/inforeg/" target="_blank" style="color:var(--blue)">Information Regulator</a> if you believe your personal information has been mishandled.</p>
+      </div>
+    </div>
+
+    <!-- 8. Governing Law -->
+    <div class="legal-section" id="governing-law">
+      <div class="section-label">Section 08</div>
+      <div class="section-num">8</div>
+      <h2>Governing Law &amp; Jurisdiction</h2>
+      <p>This Legal Notice and your use of the FuturaX Technologies website and platform are governed by and construed in accordance with the laws of the <strong>Republic of South Africa</strong>, without regard to its conflict of law provisions.</p>
+      <p>Any dispute arising from or related to this Legal Notice or your use of the platform shall be subject to the exclusive jurisdiction of the courts of the Republic of South Africa, specifically in the jurisdiction of <strong>Pretoria, Gauteng</strong>.</p>
+      <p>If any provision of this Legal Notice is found to be unenforceable or invalid under applicable law, such provision shall be modified to the minimum extent necessary to make it enforceable, while the remaining provisions shall remain in full force and effect.</p>
+    </div>
+
+    <!-- 9. Changes -->
+    <div class="legal-section" id="changes">
+      <div class="section-label">Section 09</div>
+      <div class="section-num">9</div>
+      <h2>Changes to This Legal Notice</h2>
+      <p>FuturaX Technologies reserves the right to update, revise, or replace any part of this Legal Notice at its sole discretion. Changes take effect immediately upon being posted on this page. The "Last Updated" date at the top of this notice will be revised accordingly.</p>
+      <div class="warn-card">
+        <span class="ico">⚠️</span>
+        <p>It is your responsibility to review this Legal Notice periodically for updates. Your continued use of the platform following the posting of any changes constitutes your acceptance of those changes.</p>
+      </div>
+      <p>For material changes that significantly affect your rights or obligations, we will make reasonable efforts to notify registered users via email or an in-platform notification.</p>
+    </div>
+
+    <!-- 10. Contact -->
+    <div class="legal-section" id="contact-us">
+      <div class="section-label">Section 10</div>
+      <div class="section-num">10</div>
+      <h2>Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding this Legal Notice or your use of the FuturaX platform, please don't hesitate to reach out to us through any of the channels below.</p>
+      <table class="contact-table">
+        <tr><td>Company</td><td>FuturaX Technologies — A Miracle Vision Holdings Company</td></tr>
+        <tr><td>Registered Office</td><td>Pretoria, Gauteng, Republic of South Africa</td></tr>
+        <tr><td>General Enquiries</td><td><a href="mailto:hello@futurax.co.za">hello@futurax.co.za</a></td></tr>
+        <tr><td>Legal &amp; Compliance</td><td><a href="mailto:legal@futurax.co.za">legal@futurax.co.za</a></td></tr>
+        <tr><td>Telephone</td><td><a href="tel:+27100146131">+27 (0) 10 014 6131</a></td></tr>
+        <tr><td>WhatsApp</td><td><a href="https://wa.me/27500233610" target="_blank">+27 (0) 50 023 3610</a></td></tr>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Sticky TOC (desktop right column) -->
+  <div>
+    <div class="toc-card" style="display:block">
+      <h3>On This Page</h3>
+      <ul class="toc-list">
+        <li><a href="#company-info"><span class="num">1</span> Company Information</a></li>
+        <li><a href="#platform-owner"><span class="num">2</span> Platform Owner</a></li>
+        <li><a href="#ip"><span class="num">3</span> Intellectual Property</a></li>
+        <li><a href="#use-of-site"><span class="num">4</span> Use of This Website</a></li>
+        <li><a href="#liability"><span class="num">5</span> Limitation of Liability</a></li>
+        <li><a href="#third-party"><span class="num">6</span> Third-Party Links</a></li>
+        <li><a href="#popia"><span class="num">7</span> POPIA &amp; Data</a></li>
+        <li><a href="#governing-law"><span class="num">8</span> Governing Law</a></li>
+        <li><a href="#changes"><span class="num">9</span> Changes to This Notice</a></li>
+        <li><a href="#contact-us"><span class="num">10</span> Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="fl-logo">Futura<span>X</span> Technologies</div>
+    <div class="fl-links">
+      <a href="index-2.html#about">About</a>
+      <a href="index-2.html#vision">Vision</a>
+      <a href="index-2.html#solution">Solutions</a>
+      <a href="index-2.html#why">Why Us</a>
+      <a href="pricing-details.html">Pricing</a>
+      <a href="index-2.html#contact">Contact</a>
+      <a href="legal-notice.html">Legal Notice</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div class="fl-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://x.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div style="width:100%; text-align:center; margin-top:50px; font-size:14px; color:#666;">
+      © 2026 FuturaX Technologies — A Miracle Vision Holdings Company. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

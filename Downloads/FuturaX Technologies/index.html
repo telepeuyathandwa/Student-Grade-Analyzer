@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #eef1f6;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --blue-mid: #1a78e4;
+  --green: #059669;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--text-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex; align-items: center; padding: 0 5vw;
+  animation: navIn .5s ease forwards;
+}
+@keyframes navIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.nav-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; text-decoration: none; }
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a { display: block; padding: .5rem .95rem; font-size: .875rem; font-weight: 500; color: var(--text-body); text-decoration: none; border-radius: 6px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.btn-ghost { background: none; border: none; font-family: inherit; font-size: .875rem; font-weight: 500; color: var(--text-body); padding: .5rem .9rem; border-radius: 6px; cursor: pointer; transition: background .2s, color .2s; }
+.btn-ghost:hover { background: var(--light-gray); color: var(--text-dark); }
+.btn-nav-primary { background: var(--blue); color: var(--white); border: none; border-radius: 6px; padding: .55rem 1.25rem; font-family: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 2px 8px rgba(9,103,210,.25); }
+.btn-nav-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(9,103,210,.3); }
+
+/* HERO */
+#hero { min-height: 100vh; padding: 100px 5vw 80px; display: flex; align-items: center; background: var(--white); position: relative; overflow: hidden; }
+.hero-bg-shape { position: absolute; top: -100px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle at 60% 40%, #dbeafe 0%, #eff6ff 45%, transparent 70%); border-radius: 50%; pointer-events: none; }
+.hero-bg-dots { position: absolute; top: 0; right: 0; bottom: 0; left: 50%; background-image: radial-gradient(circle, #c7d9f0 1px, transparent 1px); background-size: 28px 28px; opacity: .4; pointer-events: none; }
+.hero-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+
+.hero-eyebrow { display: inline-flex; align-items: center; gap: .5rem; background: var(--blue-light); border: 1px solid #bee3f8; color: var(--blue); border-radius: 100px; padding: .35rem 1rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1.6rem; animation: fadeUp .6s ease .1s both; }
+.hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: blink 1.6s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.hero-h1 { font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 800; letter-spacing: -.04em; line-height: 1.08; color: var(--text-dark); animation: fadeUp .6s ease .2s both; }
+.hero-h1 .blue { color: var(--blue); }
+.hero-p { margin-top: 1.4rem; font-size: 1.05rem; font-weight: 400; color: var(--text-muted); line-height: 1.75; max-width: 500px; animation: fadeUp .6s ease .35s both; }
+
+.hero-btns { display: flex; gap: .85rem; flex-wrap: wrap; margin-top: 2.2rem; animation: fadeUp .6s ease .5s both; }
+.btn-hero-primary { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: .85rem 2rem; font-family: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 4px 20px rgba(9,103,210,.3); }
+.btn-hero-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(9,103,210,.35); }
+.btn-hero-outline { background: var(--white); color: var(--text-dark); border: 1.5px solid var(--border); border-radius: 8px; padding: .85rem 2rem; font-family: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.btn-hero-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+
+.hero-stats { display: flex; gap: 0; margin-top: 2.5rem; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; animation: fadeUp .6s ease .65s both; }
+.hero-stat { flex: 1; padding: 1.1rem 1.3rem; text-align: center; border-right: 1px solid var(--border); }
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num { font-size: 1.65rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; }
+.hero-stat-num span { color: var(--blue); }
+.hero-stat-label { font-size: .68rem; color: var(--text-muted); margin-top: .12rem; font-weight: 500; }
+
+.hero-visual { animation: slideLeft .7s ease .3s both; }
+@keyframes slideLeft { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+
+.device-frame { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; box-shadow: 0 20px 80px rgba(15,23,41,.1), 0 4px 20px rgba(15,23,41,.06); overflow: hidden; }
+.device-bar { background: var(--off-white); border-bottom: 1px solid var(--border); padding: .65rem 1rem; display: flex; align-items: center; gap: .6rem; }
+.device-dots { display: flex; gap: .4rem; }
+.device-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.d1{background:#ff5f57}.d2{background:#ffbd2e}.d3{background:#28c940}
+.device-url { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: .28rem .75rem; font-size: .7rem; color: var(--text-muted); display: flex; align-items: center; gap: .4rem; }
+.device-url::before { content: '🔒'; font-size: .58rem; }
+
+.chat-window { padding: 1rem; background: #f0f2f5; }
+.cw-header { background: #075e54; border-radius: 10px 10px 0 0; padding: .75rem 1rem; display: flex; align-items: center; gap: .75rem; }
+.cw-av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0967d2, #22c9d8); display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 800; color: white; flex-shrink: 0; }
+.cw-name { font-size: .8rem; font-weight: 600; color: #fff; }
+.cw-online { font-size: .62rem; color: #a8e6b8; }
+.cw-body { background: #e5ddd5; padding: .9rem; display: flex; flex-direction: column; gap: .55rem; border-radius: 0 0 10px 10px; }
+.cm { padding: .5rem .8rem; border-radius: 9px; font-size: .73rem; line-height: 1.5; max-width: 82%; }
+.cm-in { background: #fff; color: #111; border-bottom-left-radius: 2px; }
+.cm-bot { background: #d9fdd3; color: #111; align-self: flex-end; border-bottom-right-radius: 2px; margin-left: auto; }
+.cm-time { font-size: .56rem; color: #999; text-align: right; margin-top: 1px; }
+
+/* SECTIONS */
+section { padding: 96px 5vw; }
+.container { max-width: 1280px; margin: 0 auto; }
+.s-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .75rem; }
+.s-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; color: var(--text-dark); line-height: 1.15; }
+.s-title .blue { color: var(--blue); }
+.s-sub { margin-top: .9rem; font-size: 1rem; color: var(--text-muted); line-height: 1.75; max-width: 560px; }
+.divider { height: 1px; background: var(--border); margin: 0 5vw; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ABOUT */
+#about { background: var(--white); }
+.about-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: center; }
+.about-visual-wrap { position: relative; }
+.about-img { border-radius: 18px; overflow: visible; background: var(--blue-light); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; position: relative; border: 1px solid #bee3f8; }
+.about-img-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle, #b6d4f8 1.5px, transparent 1.5px); background-size: 22px 22px; opacity: .6; border-radius: 18px; }
+.about-icon-wrap { width: 88px; height: 88px; border-radius: 22px; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; z-index: 1; box-shadow: 0 16px 48px rgba(9,103,210,.35); }
+.about-float { position: absolute; bottom: -18px; right: -18px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.25rem; box-shadow: 0 8px 32px rgba(15,23,41,.1); display: flex; align-items: center; gap: .8rem; z-index: 2; }
+.float-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(5,150,105,.5); flex-shrink: 0; }
+.float-label { font-size: .75rem; font-weight: 600; color: var(--text-dark); }
+.float-sub { font-size: .65rem; color: var(--text-muted); margin-top: .1rem; }
+.about-vals { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin-top: 2rem; }
+.val-item { padding: 1.1rem; border-radius: 12px; background: var(--off-white); border: 1px solid var(--border); transition: border-color .2s, background .2s, transform .2s; }
+.val-item:hover { border-color: var(--blue); background: var(--blue-light); transform: translateY(-2px); }
+.val-ico { font-size: 1.3rem; margin-bottom: .45rem; }
+.val-t { font-size: .85rem; font-weight: 700; color: var(--text-dark); margin-bottom: .2rem; }
+.val-d { font-size: .76rem; color: var(--text-muted); line-height: 1.55; }
+
+/* VISION MISSION */
+#vision { background: var(--off-white); }
+.vm-header { text-align: center; margin-bottom: 3.5rem; }
+.vm-header .s-sub { margin: .9rem auto 0; }
+.vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.vm-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 2.5rem; position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.vm-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(15,23,41,.08); border-color: #b6d4f8; }
+.vm-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), #22c9d8); }
+.vm-pill { display: inline-block; background: var(--blue-light); color: var(--blue); border-radius: 6px; padding: .28rem .8rem; font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 1.2rem; }
+.vm-title { font-size: 1.4rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.02em; margin-bottom: .9rem; }
+.vm-body { font-size: .92rem; color: var(--text-muted); line-height: 1.8; }
+.vm-bg-ico { position: absolute; bottom: 1rem; right: 1.5rem; font-size: 5rem; opacity: .04; pointer-events: none; user-select: none; }
+
+/* SOLUTION */
+#solution { background: var(--white); }
+.sol-layout { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5rem; align-items: start; margin-top: 3.5rem; }
+.feat-list { display: flex; flex-direction: column; gap: 1rem; }
+.feat-item { padding: 1.4rem 1.5rem; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 14px; cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s; display: flex; gap: 1.1rem; align-items: flex-start; }
+.feat-item:hover, .feat-item.active { border-color: var(--blue); background: var(--blue-light); box-shadow: 0 4px 20px rgba(9,103,210,.1); }
+.feat-num { font-size: .7rem; font-weight: 800; color: var(--blue); letter-spacing: .1em; padding-top: 2px; min-width: 22px; }
+.feat-title { font-size: .95rem; font-weight: 700; color: var(--text-dark); margin-bottom: .35rem; }
+.feat-desc { font-size: .82rem; color: var(--text-muted); line-height: 1.65; }
+.sol-panel { background: var(--off-white); border: 1px solid var(--border); border-radius: 18px; padding: 2rem; position: sticky; top: 88px; }
+.panel-title { font-size: .85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem; }
+.metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1.5rem; }
+.metric { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: .9rem 1rem; }
+.metric-val { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; }
+.metric-val span { color: var(--blue); }
+.metric-lbl { font-size: .68rem; color: var(--text-muted); margin-top: .15rem; font-weight: 500; }
+.mini-chat { display: flex; flex-direction: column; gap: .6rem; }
+.mc { padding: .6rem .9rem; border-radius: 10px; font-size: .76rem; line-height: 1.55; max-width: 85%; }
+.mc-in { background: var(--white); border: 1px solid var(--border); color: var(--text-body); }
+.mc-bot { background: var(--blue); color: var(--white); margin-left: auto; }
+.mc-out { background: #d9fdd3; color: var(--text-body); margin-left: auto; border: 1px solid #c3f0bc; }
+
+/* WHY US */
+#why { background: var(--off-white); }
+.why-header { text-align: center; margin-bottom: 3.5rem; }
+.why-header .s-sub { margin: .9rem auto 0; }
+.why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+.why-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 2rem; transition: transform .25s, box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+.why-card:hover { transform: translateY(-5px); box-shadow: 0 16px 50px rgba(15,23,41,.08); border-color: #b6d4f8; }
+.why-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue), #22c9d8); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.why-card:hover::after { transform: scaleX(1); }
+.why-ico-wrap { width: 48px; height: 48px; border-radius: 12px; background: var(--blue-light); border: 1px solid #bee3f8; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1.1rem; }
+.why-title { font-size: .95rem; font-weight: 700; color: var(--text-dark); margin-bottom: .55rem; }
+.why-body { font-size: .82rem; color: var(--text-muted); line-height: 1.7; }
+
+/* PRICING */
+#pricing { background: var(--white); }
+.pricing-header { text-align: center; margin-bottom: 3.5rem; }
+.pricing-header .s-sub { margin: .9rem auto 0; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; align-items: start; }
+.price-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 2rem; transition: transform .25s, box-shadow .25s; position: relative; }
+.price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(15,23,41,.08); }
+.price-card.featured { background: var(--blue); border-color: var(--blue); box-shadow: 0 16px 60px rgba(9,103,210,.3); }
+.price-card.featured .price-plan-name, .price-card.featured .price-num, .price-card.featured .price-tagline, .price-card.featured .price-feats li { color: rgba(255,255,255,.9) !important; }
+.price-card.featured .price-hr { background: rgba(255,255,255,.2) !important; }
+.price-card.featured .price-check { background: rgba(255,255,255,.15) !important; border-color: rgba(255,255,255,.25) !important; color: #fff !important; }
+.price-card.featured .btn-plan-fill { background: #fff !important; color: var(--blue) !important; box-shadow: 0 4px 18px rgba(255,255,255,.25) !important; }
+.feat-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--text-dark); color: #fff; padding: .3rem 1.1rem; border-radius: 100px; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.price-plan-name { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: .7rem; }
+.price-num { font-size: 2.4rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.04em; }
+.price-num sup { font-size: 1.2rem; vertical-align: super; }
+.price-num sub { font-size: .85rem; font-weight: 400; color: var(--text-muted); }
+.price-tagline { font-size: .83rem; color: var(--text-muted); margin: .6rem 0 1.5rem; line-height: 1.5; }
+.price-hr { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+.price-feats { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin-bottom: 2rem; }
+.price-feats li { display: flex; align-items: flex-start; gap: .65rem; font-size: .83rem; color: var(--text-body); }
+.price-check { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; background: var(--blue-light); border: 1px solid #bee3f8; color: var(--blue); font-size: .62rem; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.price-feats li.off { opacity: .38; }
+.btn-plan { width: 100%; padding: .85rem; border-radius: 10px; font-family: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+.btn-plan-outline { background: transparent; color: var(--text-dark); border: 1.5px solid var(--border); }
+.btn-plan-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.btn-plan-fill { background: var(--blue); color: #fff; border: none; box-shadow: 0 4px 18px rgba(9,103,210,.3); }
+.btn-plan-fill:hover { background: var(--blue-dark); box-shadow: 0 8px 28px rgba(9,103,210,.4); transform: translateY(-1px); }
+
+/* CONTACT */
+#contact { background: var(--off-white); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+.contact-left .s-sub { max-width: 100%; margin-bottom: 2rem; }
+.c-item { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem; background: var(--white); border: 1px solid var(--border); border-radius: 12px; margin-bottom: .75rem; transition: border-color .2s, box-shadow .2s; }
+.c-item:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(9,103,210,.08); }
+.c-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--blue-light); border: 1px solid #bee3f8; display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0; }
+.c-lbl { font-size: .68rem; color: var(--text-muted); font-weight: 500; margin-bottom: .1rem; }
+.c-val { font-size: .87rem; font-weight: 600; color: var(--text-dark); }
+.contact-form { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; box-shadow: 0 8px 40px rgba(15,23,41,.07); }
+.cf-title { font-size: 1.15rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1.8rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fg { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.1rem; }
+.fl { font-size: .75rem; font-weight: 600; color: var(--text-body); }
+.fi, .ft { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 9px; padding: .72rem 1rem; color: var(--text-dark); font-family: inherit; font-size: .875rem; outline: none; transition: border-color .2s, background .2s; resize: none; }
+.fi:focus, .ft:focus { border-color: var(--blue); background: var(--blue-light); }
+.fi::placeholder, .ft::placeholder { color: #b0bad0; }
+.ft { min-height: 110px; }
+.fs { width: 100%; padding: .9rem; background: var(--blue); color: #fff; border: none; border-radius: 9px; font-family: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 4px 18px rgba(9,103,210,.28); }
+.fs:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(9,103,210,.35); }
+
+/* FOOTER */
+footer { background: var(--text-dark); color: rgba(255,255,255,.85); padding: 3rem 5vw; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+.fl-logo { font-size: 1.2rem; font-weight: 800; color: #fff; }
+.fl-logo span { color: #60a5fa; }
+.fl-links { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+.fl-links a { font-size: .83rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+.fl-links a:hover { color: #fff; }
+.fl-copy { font-size: .78rem; color: rgba(255,255,255,.4); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .hero-inner, .about-layout, .vm-grid, .sol-layout, .contact-layout { grid-template-columns: 1fr; }
+  .why-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .hero-visual { display: none; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .why-grid, .pricing-grid, .about-vals { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; border: none; gap: .5rem; }
+  .hero-stat { border: 1px solid var(--border); border-radius: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">Futura<span style="color:blue;">X</span>  Technologies</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#solution">Solutions</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="btn-ghost" onclick="location.href='signin.html'">Sign in</button>
+        <button class="btn-nav-primary" onclick="location.href='signup.html'">Get Started</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-bg-dots"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Introducing a New Intelligent Business Communication</div>
+      <h1 class="hero-h1">Transforming How<br>Businesses <span class="blue">Connect</span><br>With Customers</h1>
+      <p class="hero-p">FuturaX Technologies delivers enterprise-grade AI solutions that automate, scale, and elevate your customer communication — starting with the platform your customers already use.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="location.href='signup.html'">Start Free Trial</button>
+        <button class="btn-hero-outline" onclick="location.href='demo.html'">Watch Demo →</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">98<span>%</span></div><div class="hero-stat-label">Response Rate</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">3<span>x</span></div><div class="hero-stat-label">Faster Support</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">24<span>/7</span></div><div class="hero-stat-label">Availability</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">99<span>%</span></div><div class="hero-stat-label">Auto-Resolved Queries</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="device-frame">
+        <div class="device-bar">
+          <div class="device-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <div class="device-url">www.futurax.co.za/demo</div>
+        </div>
+        <div class="chat-window">
+          <div class="cw-header">
+            <div class="cw-av">FX</div>
+            <div><div class="cw-name">Your Business Name</div><div class="cw-online">● Online now</div></div>
+          </div>
+          <div class="cw-body">
+            <div class="cm cm-in">Hi! I need to track my order 📦<div class="cm-time">09:14</div></div>
+            <div class="cm cm-bot">Hello! Happy to help. Please share your order number. 🤖<div class="cm-time">09:14</div></div>
+            <div class="cm cm-in">It's #FX-20481<div class="cm-time">09:15</div></div>
+            <div class="cm cm-bot">✅ Order #FX-20481 is OUT FOR DELIVERY — expected today between 2–5 PM.<div class="cm-time">09:15</div></div>
+            <div class="cm cm-in">Can I reschedule to tomorrow?<div class="cm-time">09:15</div></div>
+            <div class="cm cm-bot">Done! Rescheduled to tomorrow. Confirmation sent. Anything else? 😊<div class="cm-time">09:16</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div>
+        <div class="s-label">Who We Are</div>
+        <h2 class="s-title">Built for the Future of<br><span class="blue">Business Technology</span></h2>
+        <p class="s-sub">FuturaX Technologies is an enterprise software company on a mission to democratise intelligent automation for businesses of every size. We build powerful, scalable, and intuitive solutions that bridge the gap between technology and human connection.</p>
+        <div class="about-vals">
+          <div class="val-item"><div class="val-ico">⚡</div><div class="val-t">Innovation First</div><div class="val-d">Pushing the boundaries of AI and automation.</div></div>
+          <div class="val-item"><div class="val-ico">🛡️</div><div class="val-t">Enterprise Security</div><div class="val-d">Bank-grade encryption built into every product.</div></div>
+          <div class="val-item"><div class="val-ico">🌍</div><div class="val-t">Africa-Born, Global</div><div class="val-d">Built for Africa, ready to scale worldwide.</div></div>
+          <div class="val-item"><div class="val-ico">🤝</div><div class="val-t">Partner-Centric</div><div class="val-d">Dedicated support at every step of your growth.</div></div>
+        </div>
+      </div>
+      <div class="about-visual-wrap">
+        <div class="about-img">
+          <div class="about-img-pattern"></div>
+          <div class="about-icon-wrap">🤖</div>
+          <div class="about-float">
+            <div class="float-dot"></div>
+            <div><div class="float-label">WhatsApp Business API</div><div class="float-sub">Powered by FuturaX AI</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VISION & MISSION -->
+<section id="vision">
+  <div class="container">
+    <div class="vm-header">
+      <div class="s-label">Our Direction</div>
+      <h2 class="s-title">Vision & <span class="blue">Mission</span></h2>
+      <p class="s-sub">Guided by purpose, driven by technology, committed to lasting impact.</p>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <div class="vm-pill">Our Vision</div>
+        <div class="vm-title">A World Where Every Business Runs Smarter</div>
+        <p class="vm-body">To be the leading technology partner for forward-thinking businesses across Africa and beyond — delivering intelligent software solutions that redefine how organisations operate, communicate, and grow in the digital age.</p>
+        <div class="vm-bg-ico">🔭</div>
+      </div>
+      <div class="vm-card">
+        <div class="vm-pill">Our Mission</div>
+        <div class="vm-title">Empowering Businesses Through Intelligent Automation</div>
+        <p class="vm-body">To develop and deliver cutting-edge, accessible enterprise technology that automates critical business processes, enhances customer engagement, and enables data-driven decision-making — empowering every business to compete at the highest level.</p>
+        <div class="vm-bg-ico">🚀</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="s-label">Our Solution</div>
+    <h2 class="s-title">The <span class="blue">RoboX v1.0</span></h2>
+    <p class="s-sub">An enterprise-grade conversational AI platform that turns WhatsApp into your most powerful customer engagement channel.</p>
+    <div class="sol-layout">
+      <div class="feat-list">
+        <div class="feat-item active"><div class="feat-num">01</div><div><div class="feat-title">Automated Customer Support</div><div class="feat-desc">Handle thousands of simultaneous queries — order tracking, FAQs, complaints — instantly and accurately, 24/7.</div></div></div>
+        <div class="feat-item"><div class="feat-num">02</div><div><div class="feat-title">Smart Lead Qualification</div><div class="feat-desc">Capture, qualify, and route inbound leads automatically so your sales team focuses only on high-intent prospects.</div></div></div>
+        <div class="feat-item"><div class="feat-num">03</div><div><div class="feat-title">Broadcast & Campaigns</div><div class="feat-desc">Send personalised messages, updates, and reminders to segmented customer lists at scale.</div></div></div>
+        <div class="feat-item"><div class="feat-num">04</div><div><div class="feat-title">CRM Integration</div><div class="feat-desc">Seamlessly sync conversations, contacts, and analytics with your existing CRM and business tools.</div></div></div>
+        <div class="feat-item"><div class="feat-num">05</div><div><div class="feat-title">Real-Time Analytics</div><div class="feat-desc">Live insights on message volume, resolution rates, customer satisfaction, and bot performance metrics.</div></div></div>
+      </div>
+      <div class="sol-panel">
+        <div class="panel-title">Live Performance Snapshot</div>
+        <div class="metrics-row">
+          <div class="metric"><div class="metric-val">12,400</div><div class="metric-lbl">Messages today</div></div>
+          <div class="metric"><div class="metric-val">1.2<span>s</span></div><div class="metric-lbl">Avg response time</div></div>
+          <div class="metric"><div class="metric-val">94<span>%</span></div><div class="metric-lbl">Auto-resolved</div></div>
+          <div class="metric"><div class="metric-val">4.9<span>★</span></div><div class="metric-lbl">Satisfaction score</div></div>
+        </div>
+        <div class="panel-title">Sample Interaction</div>
+        <div class="mini-chat">
+          <div class="mc mc-in">What are your store hours?</div>
+          <div class="mc mc-bot">Mon–Fri 8AM–6PM, Sat 9AM–2PM. Anything else? 😊</div>
+          <div class="mc mc-in">Do you offer delivery?</div>
+          <div class="mc mc-bot">Yes! Nationwide delivery. Type your area for fees & ETA 🚚</div>
+          <div class="mc mc-in">Johannesburg, Sandton</div>
+          <div class="mc mc-bot">✅ Sandton: R45 flat, same-day if ordered before 12PM. Want to order?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="why-header">
+      <div class="s-label">Why FuturaX</div>
+      <h2 class="s-title">The Competitive <span class="blue">Advantage</span></h2>
+      <p class="s-sub">We don't just build software — we build systems that give your business a measurable edge.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-ico-wrap">🧠</div><div class="why-title">AI-Powered Intelligence</div><div class="why-body">Our bots learn using advanced NLP, delivering increasingly accurate and contextual responses over time.</div></div>
+      <div class="why-card"><div class="why-ico-wrap">⚙️</div><div class="why-title">No-Code Setup</div><div class="why-body">Launch your WhatsApp bot in hours — not weeks. Zero technical knowledge required.</div></div>
+      <div class="why-card"><div class="why-ico-wrap">📈</div><div class="why-title">Built to Scale</div><div class="why-body">From 100 to 1 million conversations — our infrastructure grows with you without skipping a beat.</div></div>
+      <div class="why-card"><div class="why-ico-wrap">🌐</div><div class="why-title">Multilingual Support</div><div class="why-body">English, Zulu, Afrikaans, Sepedi and more — communicate in your customers' language.</div></div>
+      <div class="why-card"><div class="why-ico-wrap">🔒</div><div class="why-title">Fully Compliant</div><div class="why-body">POPIA, GDPR, and WhatsApp Business Policy compliant. Your data is always protected.</div></div>
+      <div class="why-card"><div class="why-ico-wrap">💬</div><div class="why-title">Dedicated Support</div><div class="why-body">A dedicated account manager and 24/7 technical support so your operations never miss a beat.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <div class="s-label">Pricing</div>
+      <h2 class="s-title">Simple, Transparent <span class="blue">Pricing</span></h2>
+      <p class="s-sub">No hidden fees. Scale up or down at any time. All plans include a 14-day free trial.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-plan-name">Starter</div>
+        <div class="price-num"><sup>R</sup>799<sub>/mo</sub></div>
+        <p class="price-tagline">Perfect for small businesses getting started with WhatsApp automation.</p>
+        <div class="price-hr"></div>
+        <ul class="price-feats">
+          <li><span class="price-check">✓</span>1 WhatsApp Number</li>
+          <li><span class="price-check">✓</span>Up to 1,000 conversations/mo</li>
+          <li><span class="price-check">✓</span>Basic bot flows</li>
+          <li><span class="price-check">✓</span>Analytics dashboard</li>
+          <li><span class="price-check">✓</span>Email support</li>
+          <li class="off"><span class="price-check">✕</span>CRM Integration</li>
+          <li class="off"><span class="price-check">✕</span>Broadcast campaigns</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline">Discover More</button>
+      </div>
+      <div class="price-card featured">
+        <div class="feat-badge">Most Popular</div>
+        <div class="price-plan-name">Business</div>
+        <div class="price-num"><sup>R</sup>1,999<sub>/mo</sub></div>
+        <p class="price-tagline">For growing businesses that need power, automation, and integrations.</p>
+        <div class="price-hr"></div>
+        <ul class="price-feats">
+          <li><span class="price-check">✓</span>3 WhatsApp Numbers</li>
+          <li><span class="price-check">✓</span>Up to 10,000 conversations/mo</li>
+          <li><span class="price-check">✓</span>Advanced AI bot flows</li>
+          <li><span class="price-check">✓</span>CRM Integration</li>
+          <li><span class="price-check">✓</span>Broadcast campaigns</li>
+          <li><span class="price-check">✓</span>Priority support</li>
+          <li><span class="price-check">✓</span>Advanced analytics</li>
+        </ul>
+        <button class="btn-plan btn-plan-fill">Discover More</button>
+      </div>
+      <div class="price-card">
+        <div class="price-plan-name">Enterprise</div>
+        <div class="price-num" style="font-size:1.9rem">Custom</div>
+        <p class="price-tagline">Tailored solutions for large organisations with complex requirements.</p>
+        <div class="price-hr"></div>
+        <ul class="price-feats">
+          <li><span class="price-check">✓</span>Unlimited numbers</li>
+          <li><span class="price-check">✓</span>Unlimited conversations</li>
+          <li><span class="price-check">✓</span>Custom AI model training</li>
+          <li><span class="price-check">✓</span>Full API access</li>
+          <li><span class="price-check">✓</span>Dedicated account manager</li>
+          <li><span class="price-check">✓</span>SLA guarantee</li>
+          <li><span class="price-check">✓</span>On-premise deployment</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline">Discover More</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-left">
+        <div class="s-label">Get In Touch</div>
+        <h2 class="s-title">Let's Build Something<br><span class="blue">Great Together</span></h2>
+        <p class="s-sub">Whether you're ready to get started or just exploring options, our team is here to help you find the right solution.</p>
+        <div class="c-item"><div class="c-ico">📧</div><div><div class="c-lbl">Email</div><div class="c-val">hello@futurax.co.za</div></div></div>
+        <div class="c-item"><div class="c-ico">📞</div><div><div class="c-lbl">Phone</div><div class="c-val">+27 (0) 10 014 6131</div></div></div>
+        <div class="c-item"><div class="c-ico">💬</div><div><div class="c-lbl">WhatsApp</div><div class="c-val">+27 (0) 50 023 3610</div></div></div>
+        <div class="c-item"><div class="c-ico">📍</div><div><div class="c-lbl">Headquarters</div><div class="c-val">Pretoria, South Africa</div></div></div>
+      </div>
+      <div class="contact-form">
+        <div class="cf-title">Send Us a Message</div>
+        <div class="form-row">
+          <div class="fg"><label class="fl">First Name</label><input class="fi" type="text" placeholder="John"></div>
+          <div class="fg"><label class="fl">Last Name</label><input class="fi" type="text" placeholder="Doe"></div>
+        </div>
+        <div class="fg"><label class="fl">Email Address</label><input class="fi" type="email" placeholder="john@company.com"></div>
+        <div class="fg"><label class="fl">Company</label><input class="fi" type="text" placeholder="Your Company Name"></div>
+        <div class="fg"><label class="fl">Message</label><textarea class="ft" placeholder="Tell us about your needs..."></textarea></div>
+        <button class="fs">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+      <!-- Logo -->
+      <div class="fl-logo">Futura<span>X</span> Technologies</div>
+  
+      <!-- Footer Links -->
+      <div class="fl-links">
+        <a href="#about">About</a>
+        <a href="#vision">Vision</a>
+        <a href="#solution">Solutions</a>
+        <a href="#why">Why Us</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="#legal">Legal Notice</a>
+        <a href="#privacy">Privacy Policy</a>
+      </div>
+  
+      <!-- Social Icons -->
+      <div class="fl-links">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+  
+      <div style="width:100%; text-align:center; margin-top:50px; font-size:14px; color:#666;">
+        © 2026 FuturaX Technologies. All rights reserved.
+      </div>
+</footer>
+  
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">

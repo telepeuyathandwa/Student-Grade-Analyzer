@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Free Trial — FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #eef1f6;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --blue-mid: #1a78e4;
+  --green: #059669;
+  --green-light: #d1fae5;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--text-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ─── LAYOUT ─── */
+.page-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ─── LEFT PANEL ─── */
+.left-panel {
+  background: linear-gradient(160deg, #0a1a3a 0%, #0967d2 60%, #22c9d8 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3rem 3rem;
+  overflow: hidden;
+}
+
+/* Background patterns */
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  pointer-events: none;
+}
+.left-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  pointer-events: none;
+}
+.left-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+/* Logo */
+.lp-logo {
+  position: relative; z-index: 1;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.03em;
+  text-decoration: none;
+  animation: fadeUp .5s ease .1s both;
+}
+.lp-logo span { color: #7dd3fc; }
+
+/* Hero copy */
+.lp-content {
+  position: relative; z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #bfdbfe;
+  border-radius: 100px;
+  padding: .35rem 1rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .5s ease .2s both;
+}
+.lp-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  animation: blink 1.6s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.lp-h1 {
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+  animation: fadeUp .5s ease .3s both;
+}
+.lp-h1 span { color: #7dd3fc; }
+
+.lp-sub {
+  font-size: .95rem;
+  color: rgba(255,255,255,.75);
+  line-height: 1.75;
+  max-width: 400px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp .5s ease .4s both;
+}
+
+/* Perks list */
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  animation: fadeUp .5s ease .5s both;
+}
+.perk {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+.perk-ico {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem;
+  flex-shrink: 0;
+}
+.perk-text {
+  font-size: .85rem;
+  color: rgba(255,255,255,.85);
+  font-weight: 500;
+}
+.perk-text strong { color: #fff; }
+
+/* Testimonial */
+.lp-testimonial {
+  position: relative; z-index: 1;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  animation: fadeUp .5s ease .6s both;
+}
+.testi-stars { color: #fbbf24; font-size: .8rem; margin-bottom: .7rem; letter-spacing: 2px; }
+.testi-quote {
+  font-size: .88rem;
+  color: rgba(255,255,255,.85);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+.testi-author { display: flex; align-items: center; gap: .75rem; }
+.testi-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, #7dd3fc, #22c9d8);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 800; color: #0a1a3a;
+  flex-shrink: 0;
+}
+.testi-name { font-size: .82rem; font-weight: 700; color: #fff; }
+.testi-role { font-size: .72rem; color: rgba(255,255,255,.55); margin-top: .1rem; }
+
+/* ─── RIGHT PANEL ─── */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 4rem;
+  background: var(--white);
+  overflow-y: auto;
+}
+
+/* Back link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 2.5rem;
+  transition: color .2s;
+  animation: fadeUp .5s ease .1s both;
+}
+.back-link:hover { color: var(--blue); }
+.back-link i { font-size: .75rem; }
+
+.form-header { margin-bottom: 2rem; animation: fadeUp .5s ease .2s both; }
+.form-header .tag {
+  display: inline-block;
+  background: var(--blue-light);
+  color: var(--blue);
+  border-radius: 6px;
+  padding: .25rem .75rem;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+}
+.form-header h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  margin-bottom: .6rem;
+}
+.form-header p {
+  font-size: .9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Plan selector */
+.plan-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .6rem;
+  margin-bottom: 1.75rem;
+  animation: fadeUp .5s ease .3s both;
+}
+.plan-opt {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: .75rem .6rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  position: relative;
+}
+.plan-opt:hover { border-color: var(--blue); background: var(--blue-light); }
+.plan-opt.selected { border-color: var(--blue); background: var(--blue-light); }
+.plan-opt.selected::after {
+  content: '✓';
+  position: absolute;
+  top: -8px; right: -8px;
+  width: 18px; height: 18px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 50%;
+  font-size: .6rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+}
+.plan-name { font-size: .75rem; font-weight: 700; color: var(--text-dark); margin-bottom: .15rem; }
+.plan-price { font-size: .7rem; color: var(--blue); font-weight: 600; }
+
+/* Divider with text */
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  animation: fadeUp .5s ease .35s both;
+}
+.or-line { flex: 1; height: 1px; background: var(--border); }
+.or-text { font-size: .72rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+
+/* Form */
+.signup-form { animation: fadeUp .5s ease .4s both; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fg { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+.fl {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--text-body);
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.fl .req { color: var(--blue); }
+
+.input-wrap { position: relative; }
+.input-ico {
+  position: absolute;
+  left: .9rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: .8rem;
+  pointer-events: none;
+}
+.fi {
+  width: 100%;
+  background: var(--off-white);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: .75rem 1rem .75rem 2.5rem;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: .875rem;
+  outline: none;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.fi:focus {
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(9,103,210,.1);
+}
+.fi::placeholder { color: #b0bad0; }
+.fi.error { border-color: var(--red); background: var(--red-light); }
+.fi.success { border-color: var(--green); }
+
+/* Password strength */
+.pw-wrap { position: relative; }
+.pw-toggle {
+  position: absolute;
+  right: .9rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: .8rem;
+  transition: color .2s;
+  background: none; border: none; padding: 0;
+}
+.pw-toggle:hover { color: var(--blue); }
+
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: .45rem;
+}
+.sb-seg {
+  flex: 1; height: 3px; border-radius: 100px;
+  background: var(--border);
+  transition: background .3s;
+}
+.sb-seg.weak { background: var(--red); }
+.sb-seg.fair { background: #f59e0b; }
+.sb-seg.good { background: var(--green); }
+.sb-seg.strong { background: #0891b2; }
+.strength-label {
+  font-size: .65rem;
+  color: var(--text-muted);
+  margin-top: .3rem;
+  height: .9rem;
+  transition: color .3s;
+}
+
+/* Phone row */
+.phone-row { display: grid; grid-template-columns: 100px 1fr; gap: .6rem; }
+.select-wrap { position: relative; }
+.fi-select {
+  width: 100%;
+  background: var(--off-white);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: .75rem .5rem .75rem .75rem;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: .8rem;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color .2s;
+}
+.fi-select:focus { border-color: var(--blue); }
+
+/* Terms */
+.terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+.custom-cb {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+  background: var(--off-white);
+}
+.custom-cb.checked {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  font-size: .65rem;
+}
+.terms-text {
+  font-size: .78rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.terms-text a { color: var(--blue); text-decoration: none; font-weight: 600; }
+.terms-text a:hover { text-decoration: underline; }
+
+/* Submit */
+.btn-submit {
+  width: 100%;
+  padding: .95rem;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 4px 20px rgba(9,103,210,.3);
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+  letter-spacing: .01em;
+}
+.btn-submit:hover:not(:disabled) {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(9,103,210,.38);
+}
+.btn-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.btn-submit .spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.signin-link {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: .82rem;
+  color: var(--text-muted);
+  animation: fadeUp .5s ease .55s both;
+}
+.signin-link a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.signin-link a:hover { text-decoration: underline; }
+
+/* Trust badges */
+.trust-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  animation: fadeUp .5s ease .6s both;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.trust-item i { color: var(--green); font-size: .75rem; }
+
+/* ─── SUCCESS STATE ─── */
+.success-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 0;
+  animation: fadeUp .5s ease both;
+}
+.success-ico {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--green-light);
+  border: 2px solid #a7f3d0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+.success-screen h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -.03em;
+  margin-bottom: .75rem;
+}
+.success-screen p {
+  font-size: .9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 340px;
+  margin-bottom: 2rem;
+}
+.btn-dashboard {
+  padding: .85rem 2.2rem;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(9,103,210,.28);
+  transition: background .2s, transform .15s;
+}
+.btn-dashboard:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .page-wrap { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+  .right-panel { padding: 2.5rem 2rem; justify-content: flex-start; padding-top: 3rem; }
+}
+@media (max-width: 500px) {
+  .right-panel { padding: 2rem 1.25rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .plan-selector { grid-template-columns: 1fr; }
+  .trust-row { flex-direction: column; gap: .75rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ─── LEFT PANEL ─── -->
+  <div class="left-panel">
+    <div class="left-dots"></div>
+
+    <a class="lp-logo" href="index.html">Futura<span>X</span> Technologies</a>
+
+    <div class="lp-content">
+      <div class="lp-eyebrow">14-Day Free Trial · No Credit Card Required</div>
+      <h1 class="lp-h1">Start Automating<br>Your Business <span>Today</span></h1>
+      <p class="lp-sub">Join 500+ South African businesses already using RoboX to handle customer queries, close leads, and scale support — all on WhatsApp.</p>
+
+      <div class="perks">
+        <div class="perk">
+          <div class="perk-ico">🤖</div>
+          <div class="perk-text"><strong>Full RoboX Access</strong> — AI-powered WhatsApp bot, live from day one</div>
+        </div>
+        <div class="perk">
+          <div class="perk-ico">📊</div>
+          <div class="perk-text"><strong>Real-Time Dashboard</strong> — monitor every conversation and metric</div>
+        </div>
+        <div class="perk">
+          <div class="perk-ico">⚙️</div>
+          <div class="perk-text"><strong>Free Onboarding</strong> — our team sets you up, no tech skills needed</div>
+        </div>
+        <div class="perk">
+          <div class="perk-ico">🔒</div>
+          <div class="perk-text"><strong>POPIA Compliant</strong> — your data and customers' data stays protected</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-testimonial">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"RoboX handled over 3,000 queries in our first week. Our support costs dropped by 60% and customers love the instant responses."</p>
+      <div class="testi-author">
+        <div class="testi-av">TM</div>
+        <div>
+          <div class="testi-name">Thabo Mokoena</div>
+          <div class="testi-role">CEO, Mokoena Retail Group · Johannesburg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RIGHT PANEL ─── -->
+  <div class="right-panel">
+
+    <a class="back-link" href="index.html">
+      <i class="fas fa-arrow-left"></i> Back to Homepage
+    </a>
+
+    <!-- Form state -->
+    <div id="formState">
+      <div class="form-header">
+        <div class="tag">Free Trial</div>
+        <h2>Create Your Account</h2>
+        <p>Get 14 days full access — no credit card, no commitment, cancel anytime.</p>
+      </div>
+
+      <!-- Plan Picker -->
+      <div class="plan-selector" id="planSelector">
+        <div class="plan-opt selected" data-plan="starter" onclick="selectPlan(this)">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">R799/mo</div>
+        </div>
+        <div class="plan-opt" data-plan="business" onclick="selectPlan(this)">
+          <div class="plan-name">Business</div>
+          <div class="plan-price">R1,999/mo</div>
+        </div>
+        <div class="plan-opt" data-plan="enterprise" onclick="selectPlan(this)">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">Custom</div>
+        </div>
+      </div>
+
+      <div class="signup-form">
+        <!-- Name row -->
+        <div class="form-row">
+          <div class="fg">
+            <label class="fl">First Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-user input-ico"></i>
+              <input class="fi" id="firstName" type="text" placeholder="John" oninput="validateField(this)">
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">Last Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-user input-ico"></i>
+              <input class="fi" id="lastName" type="text" placeholder="Doe" oninput="validateField(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="fg">
+          <label class="fl">Work Email <span class="req">*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-envelope input-ico"></i>
+            <input class="fi" id="email" type="email" placeholder="john@company.com" oninput="validateEmail(this)">
+          </div>
+        </div>
+
+        <!-- Company -->
+        <div class="fg">
+          <label class="fl">Company Name <span class="req">*</span></label>
+          <div class="input-wrap">
+            <i class="fas fa-building input-ico"></i>
+            <input class="fi" id="company" type="text" placeholder="Your Company Name" oninput="validateField(this)">
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="fg">
+          <label class="fl">WhatsApp Number <span class="req">*</span></label>
+          <div class="phone-row">
+            <select class="fi-select" id="dialCode">
+              <option value="+27">🇿🇦 +27</option>
+              <option value="+263">🇿🇼 +263</option>
+              <option value="+260">🇿🇲 +260</option>
+              <option value="+267">🇧🇼 +267</option>
+              <option value="+258">🇲🇿 +258</option>
+              <option value="+254">🇰🇪 +254</option>
+              <option value="+234">🇳🇬 +234</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+            </select>
+            <div class="input-wrap">
+              <i class="fas fa-phone input-ico"></i>
+              <input class="fi" id="phone" type="tel" placeholder="82 000 0000" oninput="validatePhone(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="fg">
+          <label class="fl">Password <span class="req">*</span></label>
+          <div class="input-wrap pw-wrap">
+            <i class="fas fa-lock input-ico"></i>
+            <input class="fi" id="password" type="password" placeholder="Create a strong password" oninput="checkStrength(this)" style="padding-right:2.5rem">
+            <button class="pw-toggle" onclick="togglePw()" type="button" id="pwToggleBtn">
+              <i class="fas fa-eye" id="pwIcon"></i>
+            </button>
+          </div>
+          <div class="strength-bar">
+            <div class="sb-seg" id="sb1"></div>
+            <div class="sb-seg" id="sb2"></div>
+            <div class="sb-seg" id="sb3"></div>
+            <div class="sb-seg" id="sb4"></div>
+          </div>
+          <div class="strength-label" id="strengthLabel"></div>
+        </div>
+
+        <!-- Terms -->
+        <div class="terms-row">
+          <div class="custom-cb" id="termsCb" onclick="toggleTerms()"></div>
+          <p class="terms-text">
+            I agree to FuturaX's <a href="legal.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>. I understand my data is processed in accordance with POPIA.
+          </p>
+        </div>
+
+        <button class="btn-submit" id="submitBtn" onclick="handleSubmit()" disabled>
+          <span id="btnText">Start Free Trial →</span>
+        </button>
+
+        <p class="signin-link">Already have an account? <a href="signin.html">Sign in here</a></p>
+
+        <div class="trust-row">
+          <div class="trust-item"><i class="fas fa-shield-halved"></i> POPIA Compliant</div>
+          <div class="trust-item"><i class="fas fa-lock"></i> SSL Encrypted</div>
+          <div class="trust-item"><i class="fas fa-credit-card"></i> No Card Required</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-ico">🎉</div>
+      <h3>You're all set!</h3>
+      <p>Welcome to FuturaX! We've sent a verification link to your email. Check your inbox to activate your account and start your 14-day free trial.</p>
+      <button class="btn-dashboard" onclick="window.location.href='index.html'">Go to Homepage →</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let termsAccepted = false;
+  let selectedPlan = 'starter';
+
+  function selectPlan(el) {
+    document.querySelectorAll('.plan-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedPlan = el.dataset.plan;
+  }
+
+  function validateField(el) {
+    if (el.value.trim().length > 1) {
+      el.classList.remove('error');
+      el.classList.add('success');
+    } else {
+      el.classList.remove('success');
+    }
+    checkFormReady();
+  }
+
+  function validateEmail(el) {
+    const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (emailReg.test(el.value)) {
+      el.classList.remove('error');
+      el.classList.add('success');
+    } else {
+      el.classList.remove('success');
+      if (el.value.length > 5) el.classList.add('error');
+    }
+    checkFormReady();
+  }
+
+  function validatePhone(el) {
+    const digits = el.value.replace(/\D/g, '');
+    if (digits.length >= 9) {
+      el.classList.remove('error');
+      el.classList.add('success');
+    } else {
+      el.classList.remove('success');
+    }
+    checkFormReady();
+  }
+
+  function togglePw() {
+    const pw = document.getElementById('password');
+    const icon = document.getElementById('pwIcon');
+    if (pw.type === 'password') {
+      pw.type = 'text';
+      icon.className = 'fas fa-eye-slash';
+    } else {
+      pw.type = 'password';
+      icon.className = 'fas fa-eye';
+    }
+  }
+
+  function checkStrength(el) {
+    const val = el.value;
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    const segs = [document.getElementById('sb1'), document.getElementById('sb2'), document.getElementById('sb3'), document.getElementById('sb4')];
+    const labels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
+    const classes = ['', 'weak', 'fair', 'good', 'strong'];
+
+    segs.forEach((s, i) => {
+      s.className = 'sb-seg';
+      if (i < score) s.classList.add(classes[score]);
+    });
+
+    const lbl = document.getElementById('strengthLabel');
+    lbl.textContent = val.length ? labels[score] || 'Weak' : '';
+    lbl.style.color = ['', '#dc2626', '#f59e0b', '#059669', '#0891b2'][score] || '';
+
+    checkFormReady();
+  }
+
+  function toggleTerms() {
+    termsAccepted = !termsAccepted;
+    const cb = document.getElementById('termsCb');
+    cb.classList.toggle('checked', termsAccepted);
+    cb.textContent = termsAccepted ? '✓' : '';
+    checkFormReady();
+  }
+
+  function checkFormReady() {
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const em = document.getElementById('email').value.trim();
+    const co = document.getElementById('company').value.trim();
+    const ph = document.getElementById('phone').value.trim();
+    const pw = document.getElementById('password').value;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+    const ready = fn && ln && emailOk && co && ph.length >= 9 && pw.length >= 8 && termsAccepted;
+    document.getElementById('submitBtn').disabled = !ready;
+  }
+
+  function handleSubmit() {
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    btn.disabled = true;
+    btnText.innerHTML = '<span class="spinner"></span> Creating account...';
+
+    // Simulate API call — replace with real fetch() to your backend
+    setTimeout(() => {
+      document.getElementById('formState').style.display = 'none';
+      const success = document.getElementById('successScreen');
+      success.style.display = 'flex';
+    }, 2200);
+  }
+</script>
+
+</body>
+</html>

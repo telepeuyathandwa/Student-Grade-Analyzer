@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #eef1f6;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --green: #059669;
+  --green-light: #dcfce7;
+  --cyan: #22c9d8;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--text-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex; align-items: center; padding: 0 5vw;
+}
+.nav-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; text-decoration: none; }
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a { display: block; padding: .5rem .95rem; font-size: .875rem; font-weight: 500; color: var(--text-body); text-decoration: none; border-radius: 6px; transition: color .2s, background .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--blue); background: var(--blue-light); }
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.btn-ghost { background: none; border: none; font-family: inherit; font-size: .875rem; font-weight: 500; color: var(--text-body); padding: .5rem .9rem; border-radius: 6px; cursor: pointer; transition: background .2s, color .2s; }
+.btn-ghost:hover { background: var(--light-gray); color: var(--text-dark); }
+.btn-nav-primary { background: var(--blue); color: var(--white); border: none; border-radius: 6px; padding: .55rem 1.25rem; font-family: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 2px 8px rgba(9,103,210,.25); }
+.btn-nav-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.contact-hero {
+  padding: 120px 5vw 80px;
+  background: var(--white);
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.hero-glow { position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 1000px; height: 600px; background: radial-gradient(ellipse at center, #dbeafe 0%, #eff6ff 40%, transparent 70%); pointer-events: none; }
+.hero-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, #c7d9f0 1px, transparent 1px); background-size: 32px 32px; opacity: .16; pointer-events: none; }
+.hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+.hero-pill { display: inline-flex; align-items: center; gap: .5rem; background: var(--blue-light); border: 1px solid #bee3f8; color: var(--blue); border-radius: 100px; padding: .35rem 1.1rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.hero-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: blink 1.6s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+.contact-hero h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -.04em; color: var(--text-dark); line-height: 1.1; margin-bottom: 1rem; }
+.contact-hero h1 span { color: var(--blue); }
+.contact-hero p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; max-width: 520px; margin: 0 auto 2.5rem; }
+
+/* Response time badges */
+.response-row { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
+.resp-badge { display: inline-flex; align-items: center; gap: .5rem; background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: .55rem 1rem; font-size: .78rem; font-weight: 600; color: var(--text-body); box-shadow: 0 2px 8px rgba(15,23,41,.05); }
+.resp-badge .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.dot-green { background: var(--green); box-shadow: 0 0 0 3px #bbf7d0; }
+.dot-blue { background: var(--blue); box-shadow: 0 0 0 3px #bee3f8; }
+.dot-cyan { background: var(--cyan); box-shadow: 0 0 0 3px #cffafe; }
+
+.divider { height: 1px; background: var(--border); margin: 0 5vw; }
+
+/* ── CONTACT CHANNELS ── */
+.channels-section { padding: 72px 5vw; background: var(--off-white); }
+.container { max-width: 1280px; margin: 0 auto; }
+.s-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .75rem; text-align: center; }
+.channels-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.channel-card {
+  background: var(--white); border: 1.5px solid var(--border); border-radius: 18px;
+  padding: 1.75rem 1.5rem; text-align: center;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  cursor: pointer; text-decoration: none; display: block; color: inherit;
+}
+.channel-card:hover { transform: translateY(-5px); box-shadow: 0 16px 50px rgba(15,23,41,.09); border-color: #bee3f8; }
+.ch-ico-wrap { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 1.1rem; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+.ch-ico-wrap.blue { background: var(--blue-light); border: 1px solid #bee3f8; }
+.ch-ico-wrap.green { background: var(--green-light); border: 1px solid #bbf7d0; }
+.ch-ico-wrap.dark { background: var(--light-gray); border: 1px solid var(--border); }
+.ch-ico-wrap.cyan { background: #cffafe; border: 1px solid #a5f3fc; }
+.ch-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .4rem; }
+.ch-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: .35rem; }
+.ch-value { font-size: .83rem; color: var(--blue); font-weight: 500; margin-bottom: .7rem; }
+.ch-resp { font-size: .72rem; color: var(--text-muted); display: flex; align-items: center; gap: .4rem; justify-content: center; }
+.ch-resp .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+/* ── MAIN CONTACT SECTION ── */
+.contact-main { padding: 80px 5vw; background: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 420px; gap: 3.5rem; align-items: start; max-width: 1280px; margin: 0 auto; }
+
+/* Form card */
+.form-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 22px; padding: 2.5rem; box-shadow: 0 8px 40px rgba(15,23,41,.06); }
+.form-card h2 { font-size: 1.6rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; margin-bottom: .5rem; }
+.form-card p { font-size: .88rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.1rem; }
+.form-group label { font-size: .78rem; font-weight: 700; color: var(--text-dark); letter-spacing: .02em; }
+.form-group label span { color: var(--blue); }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: inherit; font-size: .875rem; color: var(--text-dark);
+  background: var(--off-white); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: .75rem 1rem;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+  outline: none; width: 100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue); background: var(--white);
+  box-shadow: 0 0 0 3px rgba(9,103,210,.1);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #aab4c8; }
+.form-group textarea { resize: vertical; min-height: 130px; }
+.form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7a99' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+
+/* Dept selector pills */
+.dept-pills { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.dept-pill { background: var(--off-white); border: 1.5px solid var(--border); color: var(--text-muted); font-family: inherit; font-size: .78rem; font-weight: 600; padding: .45rem .95rem; border-radius: 100px; cursor: pointer; transition: all .2s; }
+.dept-pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.dept-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.char-count { font-size: .7rem; color: var(--text-muted); text-align: right; margin-top: .25rem; }
+
+.btn-submit {
+  width: 100%; padding: 1rem; border-radius: 12px;
+  background: var(--blue); color: #fff; border: none;
+  font-family: inherit; font-size: .95rem; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .6rem;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 18px rgba(9,103,210,.3); margin-top: .5rem;
+}
+.btn-submit:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(9,103,210,.4); }
+.btn-submit i { font-size: .85rem; }
+
+/* Success state */
+.form-success { display: none; text-align: center; padding: 3rem 1rem; }
+.form-success .success-ico { font-size: 3rem; margin-bottom: 1rem; }
+.form-success h3 { font-size: 1.4rem; font-weight: 800; color: var(--text-dark); margin-bottom: .5rem; }
+.form-success p { font-size: .9rem; color: var(--text-muted); }
+
+/* Privacy note */
+.privacy-note { display: flex; align-items: flex-start; gap: .55rem; margin-top: 1rem; font-size: .75rem; color: var(--text-muted); line-height: 1.6; }
+.privacy-note i { color: var(--blue); margin-top: 2px; flex-shrink: 0; }
+.privacy-note a { color: var(--blue); }
+
+/* ── SIDEBAR INFO ── */
+.sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.info-block { background: var(--white); border: 1.5px solid var(--border); border-radius: 18px; padding: 1.75rem; }
+.info-block h3 { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.1rem; }
+.info-row { display: flex; align-items: flex-start; gap: .9rem; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.info-row:last-child { border-bottom: none; padding-bottom: 0; }
+.info-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--blue-light); border: 1px solid #bee3f8; display: flex; align-items: center; justify-content: center; font-size: .95rem; color: var(--blue); flex-shrink: 0; }
+.info-ico.green { background: var(--green-light); border-color: #bbf7d0; color: var(--green); }
+.info-label { font-size: .72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .2rem; }
+.info-value { font-size: .88rem; font-weight: 600; color: var(--text-dark); }
+.info-value a { color: var(--blue); text-decoration: none; }
+.info-value a:hover { text-decoration: underline; }
+.info-sub { font-size: .75rem; color: var(--text-muted); margin-top: .1rem; }
+
+/* Hours block */
+.hours-grid { display: flex; flex-direction: column; gap: .5rem; margin-top: .5rem; }
+.hours-row { display: flex; justify-content: space-between; align-items: center; font-size: .83rem; }
+.hours-row .day { color: var(--text-muted); font-weight: 500; }
+.hours-row .time { color: var(--text-dark); font-weight: 600; font-size: .83rem; }
+.open-badge { background: var(--green-light); color: var(--green); border: 1px solid #bbf7d0; font-size: .65rem; font-weight: 700; padding: .15rem .55rem; border-radius: 100px; letter-spacing: .04em; }
+.closed-badge { background: var(--light-gray); color: var(--text-muted); border: 1px solid var(--border); font-size: .65rem; font-weight: 700; padding: .15rem .55rem; border-radius: 100px; }
+
+/* Map placeholder */
+.map-block {
+  background: var(--off-white); border: 1.5px solid var(--border);
+  border-radius: 18px; overflow: hidden;
+}
+.map-visual {
+  height: 180px; background: linear-gradient(135deg, #e0ecff, #dbeafe);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .5rem; position: relative; overflow: hidden;
+}
+.map-visual::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(circle, #b6d4f8 1px, transparent 1px);
+  background-size: 20px 20px; opacity: .5;
+}
+.map-pin { font-size: 2.5rem; position: relative; z-index: 1; animation: bounce 2s infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.map-label { font-size: .8rem; font-weight: 700; color: var(--blue); background: var(--white); padding: .35rem .85rem; border-radius: 100px; border: 1px solid #bee3f8; position: relative; z-index: 1; }
+.map-footer { padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+.map-addr { font-size: .8rem; color: var(--text-muted); font-weight: 500; }
+.btn-map { background: var(--blue-light); color: var(--blue); border: 1px solid #bee3f8; border-radius: 8px; padding: .4rem .9rem; font-family: inherit; font-size: .75rem; font-weight: 700; cursor: pointer; transition: all .2s; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
+.btn-map:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* Social block */
+.social-row { display: flex; gap: .75rem; margin-top: .75rem; }
+.soc-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .65rem; border-radius: 10px; font-family: inherit; font-size: .78rem; font-weight: 600; text-decoration: none; transition: all .2s; border: 1.5px solid var(--border); color: var(--text-body); background: var(--white); }
+.soc-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(15,23,41,.1); }
+.soc-btn.fb:hover { background: #1877f2; color: #fff; border-color: #1877f2; }
+.soc-btn.tw:hover { background: #000; color: #fff; border-color: #000; }
+.soc-btn.li:hover { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+
+/* ── FAQ STRIP ── */
+.faq-strip { padding: 72px 5vw; background: var(--off-white); }
+.faq-strip-grid { max-width: 1280px; margin: 2.5rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.faq-chip { background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.4rem 1.5rem; transition: all .2s; }
+.faq-chip:hover { border-color: #bee3f8; box-shadow: 0 6px 24px rgba(9,103,210,.07); transform: translateY(-3px); }
+.faq-chip h4 { font-size: .9rem; font-weight: 700; color: var(--text-dark); margin-bottom: .45rem; display: flex; align-items: flex-start; gap: .55rem; line-height: 1.4; }
+.faq-chip h4 .q-ico { color: var(--blue); font-size: .85rem; flex-shrink: 0; margin-top: 1px; }
+.faq-chip p { font-size: .82rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer { background: var(--text-dark); color: rgba(255,255,255,.85); padding: 3rem 5vw; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+.fl-logo { font-size: 1.2rem; font-weight: 800; color: #fff; }
+.fl-logo span { color: #60a5fa; }
+.fl-links { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+.fl-links a { font-size: .83rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+.fl-links a:hover { color: #fff; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+@media (max-width: 1024px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+  .map-block { grid-column: 1 / -1; }
+}
+@media (max-width: 960px) {
+  .channels-grid { grid-template-columns: 1fr 1fr; }
+  .faq-strip-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .channels-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .sidebar { grid-template-columns: 1fr; }
+  .contact-grid { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index-2.html">Futura<span>X</span> Technologies</a>
+    <ul class="nav-links">
+      <li><a href="index-2.html#about">About</a></li>
+      <li><a href="index-2.html#vision">Vision</a></li>
+      <li><a href="index-2.html#solution">Solutions</a></li>
+      <li><a href="index-2.html#why">Why Us</a></li>
+      <li><a href="pricing-details.html">Pricing</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-ghost" onclick="location.href='signin-3.html'">Sign in</button>
+      <button class="btn-nav-primary" onclick="location.href='signup-4.html'">Get Started</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="contact-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-pill">Get in Touch</div>
+    <h1>We'd Love to <span>Hear</span> from You</h1>
+    <p>Whether you have a question about pricing, need a demo, or just want to chat about how RoboX can grow your business — our team is ready.</p>
+    <div class="response-row">
+      <div class="resp-badge"><span class="dot dot-green"></span> Email replies within 2 hrs</div>
+      <div class="resp-badge"><span class="dot dot-cyan"></span> WhatsApp: instant</div>
+      <div class="resp-badge"><span class="dot dot-blue"></span> Mon–Fri, 08:00–18:00 SAST</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CHANNELS -->
+<section class="channels-section">
+  <div class="container">
+    <div class="s-label">How to reach us</div>
+    <div class="channels-grid">
+      <a class="channel-card" href="mailto:hello@futurax.co.za">
+        <div class="ch-ico-wrap blue"><i class="fas fa-envelope"></i></div>
+        <div class="ch-label">Email Us</div>
+        <div class="ch-title">General Enquiries</div>
+        <div class="ch-value">hello@futurax.co.za</div>
+        <div class="ch-resp"><span class="dot dot-green"></span> Replies within 2 hours</div>
+      </a>
+      <a class="channel-card" href="https://wa.me/27500233610" target="_blank">
+        <div class="ch-ico-wrap green"><i class="fab fa-whatsapp"></i></div>
+        <div class="ch-label">WhatsApp</div>
+        <div class="ch-title">Chat Instantly</div>
+        <div class="ch-value">+27 (0) 50 023 3610</div>
+        <div class="ch-resp"><span class="dot dot-green"></span> Typically instant</div>
+      </a>
+      <a class="channel-card" href="tel:+27100146131">
+        <div class="ch-ico-wrap dark"><i class="fas fa-phone"></i></div>
+        <div class="ch-label">Call Us</div>
+        <div class="ch-title">Phone Support</div>
+        <div class="ch-value">+27 (0) 10 014 6131</div>
+        <div class="ch-resp"><span class="dot dot-blue"></span> Mon–Fri, 08:00–18:00</div>
+      </a>
+      <a class="channel-card" href="mailto:sales@futurax.co.za">
+        <div class="ch-ico-wrap cyan"><i class="fas fa-building"></i></div>
+        <div class="ch-label">Enterprise Sales</div>
+        <div class="ch-title">Talk to Sales</div>
+        <div class="ch-value">sales@futurax.co.za</div>
+        <div class="ch-resp"><span class="dot dot-blue"></span> Dedicated Sales Team</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MAIN CONTACT -->
+<section class="contact-main">
+  <div class="contact-grid">
+
+    <!-- FORM -->
+    <div class="form-card">
+      <h2>Send Us a Message</h2>
+      <p>Fill in the form below and the right person on our team will get back to you as quickly as possible.</p>
+
+      <!-- Department Pills -->
+      <div style="margin-bottom:1.5rem">
+        <div style="font-size:.78rem;font-weight:700;color:var(--text-dark);margin-bottom:.65rem;letter-spacing:.02em;">I want to talk about</div>
+        <div class="dept-pills">
+          <button class="dept-pill active" onclick="setDept(this)">💬 General Enquiry</button>
+          <button class="dept-pill" onclick="setDept(this)">🚀 Book a Demo</button>
+          <button class="dept-pill" onclick="setDept(this)">💳 Pricing & Plans</button>
+          <button class="dept-pill" onclick="setDept(this)">🔧 Technical Support</button>
+          <button class="dept-pill" onclick="setDept(this)">🤝 Partnership</button>
+        </div>
+      </div>
+
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span>*</span></label>
+            <input type="text" placeholder="Thabo" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name <span>*</span></label>
+            <input type="text" placeholder="Mokoena" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address <span>*</span></label>
+          <input type="email" placeholder="thabo@business.co.za" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+27 (0) 82 000 0000">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp Number</label>
+            <input type="tel" placeholder="+27 (0) 82 000 0000">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company / Business Name</label>
+            <input type="text" placeholder="Your Business Name">
+          </div>
+          <div class="form-group">
+            <label>Plan of Interest</label>
+            <select>
+              <option value="">Select a plan...</option>
+              <option>Starter — R799/mo</option>
+              <option>Business — R1,999/mo</option>
+              <option>Enterprise — Custom</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>How many customer messages do you handle per month?</label>
+          <select>
+            <option value="">Select a range...</option>
+            <option>Under 500</option>
+            <option>500 – 2,000</option>
+            <option>2,000 – 10,000</option>
+            <option>10,000 – 50,000</option>
+            <option>50,000+</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Message <span>*</span></label>
+          <textarea id="msgArea" placeholder="Tell us a bit about your business and what you're looking to achieve with RoboX..." oninput="updateCount(this)" required></textarea>
+          <div class="char-count"><span id="charCount">0</span> / 1000</div>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1.25rem">
+          <input type="checkbox" id="consent" style="width:16px;height:16px;margin-top:3px;accent-color:var(--blue)" required>
+          <label for="consent" style="font-size:.8rem;color:var(--text-muted);line-height:1.6;cursor:pointer">
+            I agree to the <a href="privacy.html" style="color:var(--blue)">Privacy Policy</a> and consent to FuturaX Technologies processing my information to respond to this enquiry. <span style="color:var(--blue)">*</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+
+        <div class="privacy-note">
+          <i class="fas fa-lock"></i>
+          Your information is protected under POPIA and will never be shared or sold. See our <a href="privacy.html">Privacy Policy</a>.
+        </div>
+      </form>
+
+      <!-- Success state -->
+      <div class="form-success" id="formSuccess">
+        <div class="success-ico">✅</div>
+        <h3>Message Sent!</h3>
+        <p style="margin-bottom:.75rem">Thanks for reaching out. We'll get back to you within 2 business hours.</p>
+        <p>In a hurry? Chat with us instantly on <a href="https://wa.me/27500233610" target="_blank" style="color:var(--blue);font-weight:600">WhatsApp</a>.</p>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Contact details -->
+      <div class="info-block">
+        <h3>Contact Details</h3>
+        <div class="info-row">
+          <div class="info-ico"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value"><a href="mailto:hello@futurax.co.za">hello@futurax.co.za</a></div>
+            <div class="info-sub">General enquiries & support</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-ico green"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <div class="info-label">WhatsApp</div>
+            <div class="info-value"><a href="https://wa.me/27500233610" target="_blank">+27 (0) 50 023 3610</a></div>
+            <div class="info-sub">Fastest way to reach us</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-ico"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="info-label">Telephone</div>
+            <div class="info-value"><a href="tel:+27100146131">+27 (0) 10 014 6131</a></div>
+            <div class="info-sub">Business hours only</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-ico"><i class="fas fa-building"></i></div>
+          <div>
+            <div class="info-label">Company</div>
+            <div class="info-value">FuturaX Technologies</div>
+            <div class="info-sub">A Miracle Vision Holdings Company</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office hours -->
+      <div class="info-block">
+        <h3>Office Hours</h3>
+        <div class="hours-grid">
+          <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">08:00 – 18:00 <span class="open-badge">Open</span></span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">09:00 – 13:00 <span class="open-badge">Open</span></span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time"><span class="closed-badge">Closed</span></span></div>
+          <div class="hours-row"><span class="day">Public Holidays</span><span class="time"><span class="closed-badge">Closed</span></span></div>
+        </div>
+        <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-muted);line-height:1.6">
+          <i class="fas fa-info-circle" style="color:var(--blue)"></i>&nbsp; All times are in <strong>SAST (UTC+2)</strong>. WhatsApp support is available after hours for urgent issues.
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="info-block">
+        <h3>Follow Us</h3>
+        <div class="social-row">
+          <a class="soc-btn fb" href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i> Facebook</a>
+          <a class="soc-btn tw" href="https://x.com" target="_blank"><i class="fab fa-twitter"></i> Twitter/X</a>
+          <a class="soc-btn li" href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ STRIP -->
+<section class="faq-strip">
+  <div class="container">
+    <div class="s-label" style="text-align:center">Quick Answers</div>
+    <div style="text-align:center;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--text-dark);letter-spacing:-.03em;margin-bottom:0">Before you message us, check these</div>
+    <div class="faq-strip-grid">
+      <div class="faq-chip">
+        <h4><span class="q-ico"><i class="fas fa-circle-question"></i></span> Do I need a credit card for the trial?</h4>
+        <p>No. Start your 14-day free trial on any plan with zero payment details required. Upgrade only when you're ready.</p>
+      </div>
+      <div class="faq-chip">
+        <h4><span class="q-ico"><i class="fas fa-circle-question"></i></span> How quickly can I go live on WhatsApp?</h4>
+        <p>Most businesses are live within 24–48 hours. We handle the WhatsApp Business API setup for you on Business and Enterprise plans.</p>
+      </div>
+      <div class="faq-chip">
+        <h4><span class="q-ico"><i class="fas fa-circle-question"></i></span> Can I see a demo before signing up?</h4>
+        <p>Absolutely. Select "Book a Demo" above and we'll schedule a personalised walkthrough of RoboX for your business.</p>
+      </div>
+      <div class="faq-chip">
+        <h4><span class="q-ico"><i class="fas fa-circle-question"></i></span> What industries does RoboX work for?</h4>
+        <p>RoboX works for any business that uses WhatsApp — retail, healthcare, logistics, education, real estate, hospitality and more.</p>
+      </div>
+      <div class="faq-chip">
+        <h4><span class="q-ico"><i class="fas fa-circle-question"></i></span> Is my customer data safe?</h4>
+        <p>Yes. All data is encrypted at rest and in transit, stored on secure servers, and processed in full compliance with POPIA.</p>
+      </div>
+      <div class="faq-chip">
+        <h4><span class="q-ico"><i class="fas fa-circle-question"></i></span> Do you offer custom Enterprise solutions?</h4>
+        <p>Yes — email <a href="mailto:sales@futurax.co.za" style="color:var(--blue)">sales@futurax.co.za</a> or select "Enterprise Sales" above. We'll build a tailored solution around your business needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="fl-logo">Futura<span>X</span> Technologies</div>
+    <div class="fl-links">
+      <a href="index-2.html#about">About</a>
+      <a href="index-2.html#vision">Vision</a>
+      <a href="index-2.html#solution">Solutions</a>
+      <a href="index-2.html#why">Why Us</a>
+      <a href="pricing-details.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="legal-notice.html">Legal Notice</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div class="fl-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://x.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div style="width:100%; text-align:center; margin-top:50px; font-size:14px; color:#666;">
+      © 2026 FuturaX Technologies — A Miracle Vision Holdings Company. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function setDept(btn) {
+    document.querySelectorAll('.dept-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function updateCount(el) {
+    const count = el.value.length;
+    document.getElementById('charCount').textContent = count;
+    if (count > 1000) el.value = el.value.substring(0, 1000);
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+    form.style.opacity = '0';
+    form.style.transform = 'translateY(10px)';
+    form.style.transition = 'all .3s ease';
+    setTimeout(() => {
+      form.style.display = 'none';
+      success.style.display = 'block';
+      success.style.animation = 'fadeUp .4s ease forwards';
+    }, 300);
+  }
+</script>
+
+</body>
+</html>

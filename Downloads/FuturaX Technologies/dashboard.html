@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue: #0967d2; --blue-dark: #0550a8; --blue-light: #e8f1fc; --blue-mid: #1a78e4;
+  --cyan: #22c9d8; --white: #ffffff; --off-white: #f5f7fa; --border: #e0e5ef;
+  --text-muted: #6b7a99; --text-body: #374151; --text-dark: #0f1729;
+  --green: #059669; --green-light: #d1fae5; --red: #dc2626; --red-light: #fee2e2;
+  --amber: #d97706; --amber-light: #fef3c7;
+  --sidebar-bg: #0a1628; --sidebar-w: 260px;
+  --sidebar-item-hover: rgba(255,255,255,.06); --sidebar-item-active: rgba(9,103,210,.25);
+  --sidebar-border: rgba(255,255,255,.07); --topbar-h: 64px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans','Segoe UI',sans-serif; background: var(--off-white); color: var(--text-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.app { display: flex; min-height: 100vh; }
+ 
+/* ─── SIDEBAR ─── */
+.sidebar { width: var(--sidebar-w); background: var(--sidebar-bg); position: fixed; top: 0; left: 0; bottom: 0; display: flex; flex-direction: column; z-index: 100; transition: transform .3s ease; overflow: hidden; }
+.sidebar::before { content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(9,103,210,.2) 0%, transparent 70%); pointer-events: none; }
+.sidebar-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 24px 24px; pointer-events: none; }
+.sb-top { padding: 1.5rem 1.25rem 1.25rem; border-bottom: 1px solid var(--sidebar-border); position: relative; z-index: 1; }
+.sb-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.sb-brand-ico { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; color: #fff; flex-shrink: 0; letter-spacing: -.02em; }
+.sb-brand-name { font-size: .9rem; font-weight: 700; color: #fff; letter-spacing: -.02em; line-height: 1.2; }
+.sb-brand-sub { font-size: .65rem; color: rgba(255,255,255,.4); margin-top: .1rem; }
+.sb-biz-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: .75rem 1rem; display: flex; align-items: center; gap: .7rem; cursor: pointer; transition: background .2s; }
+.sb-biz-card:hover { background: rgba(255,255,255,.1); }
+.sb-biz-av { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #0967d2, #22c9d8); display: flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 800; color: #fff; flex-shrink: 0; letter-spacing: -.02em; }
+.sb-biz-name { font-size: .8rem; font-weight: 600; color: #fff; }
+.sb-biz-plan { font-size: .6rem; color: rgba(255,255,255,.45); margin-top: .1rem; }
+.sb-biz-arrow { margin-left: auto; color: rgba(255,255,255,.3); font-size: .65rem; }
+.sb-nav { flex: 1; overflow-y: auto; padding: 1rem 0; position: relative; z-index: 1; }
+.sb-nav::-webkit-scrollbar { width: 0; }
+.sb-section-label { font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.25); padding: .6rem 1.4rem .3rem; }
+.sb-item { display: flex; align-items: center; gap: .75rem; padding: .65rem 1.25rem; margin: .1rem .75rem; border-radius: 9px; cursor: pointer; transition: background .2s, color .2s; color: rgba(255,255,255,.55); font-size: .84rem; font-weight: 500; position: relative; text-decoration: none; border: 1px solid transparent; }
+.sb-item:hover { background: var(--sidebar-item-hover); color: rgba(255,255,255,.9); }
+.sb-item.active { background: var(--sidebar-item-active); color: #fff; border-color: rgba(9,103,210,.4); }
+.sb-item.active .sb-ico { color: var(--cyan); }
+.sb-ico { width: 18px; text-align: center; font-size: .85rem; flex-shrink: 0; }
+.sb-badge { margin-left: auto; background: var(--blue); color: #fff; border-radius: 100px; font-size: .58rem; font-weight: 700; padding: .12rem .45rem; min-width: 18px; text-align: center; }
+.sb-badge.green { background: var(--green); }
+.sb-badge.amber { background: var(--amber); }
+.sb-bottom { padding: 1rem .75rem 1.5rem; border-top: 1px solid var(--sidebar-border); position: relative; z-index: 1; }
+.sb-user { display: flex; align-items: center; gap: .75rem; padding: .6rem .5rem; border-radius: 9px; cursor: pointer; transition: background .2s; }
+.sb-user:hover { background: var(--sidebar-item-hover); }
+.sb-user-av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0967d2, #22c9d8); display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+.sb-user-name { font-size: .8rem; font-weight: 600; color: #fff; }
+.sb-user-role { font-size: .65rem; color: rgba(255,255,255,.4); margin-top: .1rem; }
+.sb-logout { margin-left: auto; color: rgba(255,255,255,.3); font-size: .75rem; transition: color .2s; }
+.sb-user:hover .sb-logout { color: rgba(255,255,255,.7); }
+ 
+/* ─── MAIN ─── */
+.main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+.topbar { height: var(--topbar-h); background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 2rem; gap: 1rem; position: sticky; top: 0; z-index: 50; }
+.topbar-title { font-size: 1rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.02em; }
+.topbar-title span { color: var(--blue); }
+.topbar-search { flex: 1; max-width: 320px; margin-left: 1.5rem; position: relative; }
+.topbar-search input { width: 100%; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 9px; padding: .55rem 1rem .55rem 2.4rem; font-family: inherit; font-size: .82rem; color: var(--text-dark); outline: none; transition: border-color .2s, background .2s; }
+.topbar-search input:focus { border-color: var(--blue); background: var(--white); }
+.topbar-search input::placeholder { color: #b0bad0; }
+.topbar-search i { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: .75rem; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: .75rem; }
+.tb-icon-btn { width: 36px; height: 36px; border-radius: 9px; background: var(--off-white); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); font-size: .85rem; transition: all .2s; position: relative; }
+.tb-icon-btn:hover { background: var(--blue-light); color: var(--blue); border-color: #bee3f8; }
+.tb-notif-dot { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); border: 2px solid var(--white); }
+.tb-date { font-size: .78rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+.tb-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 800; color: #fff; cursor: pointer; flex-shrink: 0; }
+ 
+/* ─── CONTENT / PAGES ─── */
+.content { flex: 1; padding: 2rem; overflow-y: auto; }
+.page { display: none; animation: fadeUp .4s ease both; }
+.page.active { display: block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.page-hdr { margin-bottom: 1.75rem; }
+.page-hdr h1 { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.035em; }
+.page-hdr p { font-size: .88rem; color: var(--text-muted); margin-top: .25rem; }
+ 
+/* ─── STATS ─── */
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.1rem; margin-bottom: 1.75rem; }
+.stat-card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem 1.5rem; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; animation: fadeUp .4s ease both; }
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(15,23,41,.08); }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.stat-card.blue::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+.stat-card.green::before { background: linear-gradient(90deg, #059669, #34d399); }
+.stat-card.amber::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.stat-card.purple::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.stat-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+.stat-ico { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.stat-ico.blue { background: var(--blue-light); } .stat-ico.green { background: var(--green-light); } .stat-ico.amber { background: var(--amber-light); } .stat-ico.purple { background: #ede9fe; }
+.stat-change { display: flex; align-items: center; gap: .3rem; font-size: .72rem; font-weight: 600; padding: .2rem .55rem; border-radius: 100px; }
+.stat-change.up { background: var(--green-light); color: var(--green); } .stat-change.down { background: var(--red-light); color: var(--red); }
+.stat-num { font-size: 1.9rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.04em; line-height: 1; }
+.stat-num span { color: var(--blue); font-size: 1.2rem; }
+.stat-lbl { font-size: .76rem; color: var(--text-muted); margin-top: .35rem; font-weight: 500; }
+ 
+/* ─── GRIDS ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+.grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+.grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+ 
+/* ─── CARD ─── */
+.card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: box-shadow .2s; }
+.card:hover { box-shadow: 0 4px 24px rgba(15,23,41,.06); }
+.card-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.card-title { font-size: .92rem; font-weight: 700; color: var(--text-dark); }
+.card-sub { font-size: .74rem; color: var(--text-muted); margin-top: .15rem; }
+.card-action { font-size: .75rem; font-weight: 600; color: var(--blue); cursor: pointer; text-decoration: none; transition: color .2s; background: none; border: none; font-family: inherit; padding: 0; }
+.card-action:hover { color: var(--blue-dark); }
+.chart-wrap { position: relative; height: 220px; }
+ 
+/* ─── FEED ─── */
+.feed-list { display: flex; flex-direction: column; gap: .6rem; }
+.feed-item { display: flex; align-items: center; gap: .85rem; padding: .7rem .9rem; border-radius: 10px; background: var(--off-white); border: 1px solid var(--border); cursor: pointer; transition: border-color .2s, background .2s; }
+.feed-item:hover { border-color: var(--blue); background: var(--blue-light); }
+.feed-av { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+.feed-name { font-size: .82rem; font-weight: 600; color: var(--text-dark); }
+.feed-msg { font-size: .73rem; color: var(--text-muted); margin-top: .08rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+.feed-meta { margin-left: auto; text-align: right; flex-shrink: 0; }
+.feed-time { font-size: .65rem; color: var(--text-muted); }
+.feed-badge { display: inline-block; margin-top: .2rem; padding: .1rem .45rem; border-radius: 100px; font-size: .6rem; font-weight: 700; }
+.feed-badge.bot { background: var(--blue-light); color: var(--blue); }
+.feed-badge.human { background: var(--amber-light); color: var(--amber); }
+.feed-badge.resolved { background: var(--green-light); color: var(--green); }
+ 
+/* ─── QUICK ACTIONS ─── */
+.qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.qa-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; padding: 1.1rem .75rem; border-radius: 12px; background: var(--off-white); border: 1.5px solid var(--border); cursor: pointer; transition: all .2s; text-align: center; }
+.qa-item:hover { border-color: var(--blue); background: var(--blue-light); transform: translateY(-2px); }
+.qa-ico { font-size: 1.4rem; } .qa-label { font-size: .74rem; font-weight: 600; color: var(--text-dark); }
+ 
+/* ─── BOT STATUS ─── */
+.bot-status-card { background: linear-gradient(135deg, var(--sidebar-bg) 0%, #0d2347 100%); border: 1px solid rgba(9,103,210,.3); border-radius: 14px; padding: 1.5rem; color: #fff; position: relative; overflow: hidden; }
+.bot-status-card::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, rgba(9,103,210,.25) 0%, transparent 70%); pointer-events: none; }
+.bot-status-top { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
+.bot-status-ico { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--cyan)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.bot-status-name { font-size: .95rem; font-weight: 700; }
+.bot-status-live { display: inline-flex; align-items: center; gap: .35rem; background: rgba(5,150,105,.2); border: 1px solid rgba(5,150,105,.35); color: #34d399; border-radius: 100px; padding: .2rem .65rem; font-size: .65rem; font-weight: 700; margin-left: auto; cursor: default; }
+.bot-status-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #34d399; animation: blink 1.4s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.bot-metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .6rem; }
+.bot-m { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 9px; padding: .7rem .85rem; text-align: center; }
+.bot-m-val { font-size: 1.2rem; font-weight: 800; letter-spacing: -.03em; }
+.bot-m-val span { color: var(--cyan); }
+.bot-m-lbl { font-size: .62rem; color: rgba(255,255,255,.5); margin-top: .1rem; }
+ 
+/* ─── TIMELINE ─── */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item { display: flex; gap: .85rem; padding-bottom: 1rem; position: relative; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 30px; bottom: 0; width: 1px; background: var(--border); }
+.tl-dot { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .7rem; z-index: 1; }
+.tl-dot.blue { background: var(--blue-light); color: var(--blue); border: 2px solid #bee3f8; }
+.tl-dot.green { background: var(--green-light); color: var(--green); border: 2px solid #a7f3d0; }
+.tl-dot.amber { background: var(--amber-light); color: var(--amber); border: 2px solid #fde68a; }
+.tl-dot.red { background: var(--red-light); color: var(--red); border: 2px solid #fca5a5; }
+.tl-text { padding-top: .3rem; }
+.tl-action { font-size: .82rem; font-weight: 600; color: var(--text-dark); }
+.tl-time { font-size: .7rem; color: var(--text-muted); margin-top: .1rem; }
+ 
+/* ─── CONVERSATIONS ─── */
+.conv-layout { display: grid; grid-template-columns: 320px 1fr; gap: 0; height: calc(100vh - var(--topbar-h) - 4rem); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--white); }
+.conv-list { border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+.conv-list-hdr { padding: 1rem 1.1rem; border-bottom: 1px solid var(--border); }
+.conv-search { position: relative; }
+.conv-search input { width: 100%; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 8px; padding: .55rem .9rem .55rem 2.2rem; font-family: inherit; font-size: .8rem; outline: none; transition: border-color .2s; }
+.conv-search input:focus { border-color: var(--blue); }
+.conv-search i { position: absolute; left: .7rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: .75rem; }
+.conv-tabs { display: flex; gap: .3rem; margin-top: .7rem; }
+.conv-tab { flex: 1; padding: .35rem; border-radius: 7px; text-align: center; font-size: .72rem; font-weight: 600; cursor: pointer; color: var(--text-muted); transition: all .2s; }
+.conv-tab.active { background: var(--blue-light); color: var(--blue); }
+.conv-tab:hover:not(.active) { background: var(--off-white); color: var(--text-dark); }
+.conv-items { flex: 1; overflow-y: auto; }
+.conv-items::-webkit-scrollbar { width: 4px; }
+.conv-items::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.conv-item { display: flex; align-items: center; gap: .75rem; padding: .85rem 1.1rem; cursor: pointer; border-bottom: 1px solid var(--border); transition: background .2s; }
+.conv-item:hover { background: var(--off-white); }
+.conv-item.active { background: var(--blue-light); border-left: 3px solid var(--blue); }
+.conv-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+.conv-name { font-size: .82rem; font-weight: 600; color: var(--text-dark); }
+.conv-preview { font-size: .72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; margin-top: .08rem; }
+.conv-time { margin-left: auto; font-size: .65rem; color: var(--text-muted); text-align: right; flex-shrink: 0; }
+.conv-unread { width: 17px; height: 17px; border-radius: 50%; background: var(--blue); color: #fff; font-size: .58rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: .3rem; margin-left: auto; }
+.chat-area { display: flex; flex-direction: column; }
+.chat-hdr { padding: .9rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: .85rem; }
+.chat-hdr-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+.chat-hdr-name { font-size: .9rem; font-weight: 700; color: var(--text-dark); }
+.chat-hdr-status { font-size: .7rem; color: var(--green); margin-top: .08rem; }
+.chat-hdr-actions { margin-left: auto; display: flex; gap: .5rem; }
+.chat-hdr-btn { width: 32px; height: 32px; border-radius: 8px; background: var(--off-white); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); font-size: .75rem; transition: all .2s; }
+.chat-hdr-btn:hover { background: var(--blue-light); color: var(--blue); }
+.chat-hdr-btn.active-btn { background: var(--blue-light); color: var(--blue); border-color: #bee3f8; }
+.chat-msgs { flex: 1; overflow-y: auto; padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; background: #f0f2f5; }
+.chat-msgs::-webkit-scrollbar { width: 4px; }
+.chat-msgs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.msg { max-width: 72%; padding: .65rem .95rem; border-radius: 12px; font-size: .82rem; line-height: 1.6; }
+.msg-in { background: var(--white); color: var(--text-dark); border-bottom-left-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.msg-bot { background: #d9fdd3; color: var(--text-dark); align-self: flex-end; border-bottom-right-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.msg-time { font-size: .6rem; color: var(--text-muted); margin-top: .25rem; }
+.msg-bot .msg-time { text-align: right; }
+.msg-label { display: inline-flex; align-items: center; gap: .3rem; font-size: .6rem; font-weight: 600; color: var(--blue); background: var(--blue-light); border-radius: 4px; padding: .1rem .4rem; margin-bottom: .3rem; }
+.chat-input-bar { padding: .85rem 1.1rem; border-top: 1px solid var(--border); display: flex; align-items: center; gap: .75rem; background: var(--white); }
+.chat-input { flex: 1; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 22px; padding: .6rem 1.1rem; font-family: inherit; font-size: .83rem; outline: none; transition: border-color .2s; }
+.chat-input:focus { border-color: var(--blue); }
+.chat-send { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: .8rem; transition: background .2s, transform .15s; }
+.chat-send:hover { background: var(--blue-dark); transform: scale(1.05); }
+.chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); gap: .5rem; }
+.chat-empty i { font-size: 2.5rem; opacity: .2; }
+.chat-empty p { font-size: .85rem; }
+ 
+/* ─── ANALYTICS ─── */
+.analytics-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 1.25rem; }
+.an-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; }
+.an-num { font-size: 1.6rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; }
+.an-num span { color: var(--blue); }
+.an-lbl { font-size: .72rem; color: var(--text-muted); margin-top: .2rem; }
+ 
+/* ─── BROADCAST ─── */
+.campaign-list { display: flex; flex-direction: column; gap: .85rem; }
+.camp-item { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1.1rem; transition: border-color .2s, box-shadow .2s; }
+.camp-item:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(9,103,210,.08); }
+.camp-ico { width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.camp-name { font-size: .88rem; font-weight: 700; color: var(--text-dark); }
+.camp-meta { font-size: .73rem; color: var(--text-muted); margin-top: .18rem; }
+.camp-stats { margin-left: auto; display: flex; gap: 1.75rem; }
+.camp-stat-val { font-size: .92rem; font-weight: 700; color: var(--text-dark); }
+.camp-stat-lbl { font-size: .65rem; color: var(--text-muted); margin-top: .1rem; }
+.camp-status { padding: .3rem .85rem; border-radius: 100px; font-size: .7rem; font-weight: 700; }
+.camp-status.sent { background: var(--green-light); color: var(--green); }
+.camp-status.scheduled { background: var(--amber-light); color: var(--amber); }
+.camp-status.draft { background: var(--border); color: var(--text-muted); }
+ 
+/* ─── SETTINGS ─── */
+.settings-layout { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; }
+.settings-nav { display: flex; flex-direction: column; gap: .25rem; }
+.s-nav-item { padding: .65rem .9rem; border-radius: 9px; font-size: .83rem; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: .7rem; }
+.s-nav-item:hover { background: var(--off-white); color: var(--text-dark); }
+.s-nav-item.active { background: var(--blue-light); color: var(--blue); font-weight: 600; }
+.s-panel { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; }
+.s-section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.s-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.s-section-title { font-size: .88rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.1rem; }
+.s-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.s-fg { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+.s-lbl { font-size: .74rem; font-weight: 600; color: var(--text-body); }
+.s-fi { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 9px; padding: .72rem 1rem; color: var(--text-dark); font-family: inherit; font-size: .875rem; outline: none; width: 100%; transition: border-color .2s; }
+.s-fi:focus { border-color: var(--blue); }
+.s-btn { padding: .72rem 1.6rem; background: var(--blue); color: #fff; border: none; border-radius: 9px; font-family: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s; }
+.s-btn:hover { background: var(--blue-dark); transform: translateY(-1px); }
+.s-btn.outline { background: transparent; color: var(--text-dark); border: 1.5px solid var(--border); }
+.s-btn.outline:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+ 
+/* ─── TOGGLES ─── */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0; border-bottom: 1px solid var(--border); }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-info .t-name { font-size: .85rem; font-weight: 600; color: var(--text-dark); }
+.toggle-info .t-desc { font-size: .73rem; color: var(--text-muted); margin-top: .1rem; }
+.toggle-switch { position: relative; width: 44px; height: 24px; cursor: pointer; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.toggle-track { position: absolute; inset: 0; background: var(--border); border-radius: 100px; transition: background .2s; }
+.toggle-switch input:checked + .toggle-track { background: var(--blue); }
+.toggle-thumb { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 3px; left: 3px; transition: transform .2s; box-shadow: 0 1px 4px rgba(0,0,0,.2); pointer-events: none; }
+.toggle-switch input:checked ~ .toggle-thumb { transform: translateX(20px); }
+ 
+/* ─── MODAL ─── */
+.modal-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(15,23,41,.45); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 2.25rem; width: 100%; max-width: 520px; box-shadow: 0 24px 80px rgba(15,23,41,.18); animation: slideUp .3s ease both; position: relative; max-height: 90vh; overflow-y: auto; }
+@keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+.modal-close { position: absolute; top: 1.25rem; right: 1.25rem; background: var(--off-white); border: 1px solid var(--border); border-radius: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); font-size: .8rem; transition: background .2s; }
+.modal-close:hover { background: var(--border); }
+.modal h3 { font-size: 1.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: .4rem; }
+.modal p { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+ 
+/* ─── NOTIFICATIONS PANEL ─── */
+.notif-panel { position: fixed; top: var(--topbar-h); right: 1.5rem; width: 320px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 16px 48px rgba(15,23,41,.14); z-index: 200; display: none; animation: slideUp .25s ease; }
+.notif-panel.open { display: block; }
+.notif-hdr { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.notif-hdr-title { font-size: .88rem; font-weight: 700; color: var(--text-dark); }
+.notif-clear { font-size: .72rem; color: var(--blue); cursor: pointer; font-weight: 600; background: none; border: none; font-family: inherit; }
+.notif-clear:hover { color: var(--blue-dark); }
+.notif-list { max-height: 340px; overflow-y: auto; }
+.notif-item { padding: .85rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; gap: .75rem; align-items: flex-start; cursor: pointer; transition: background .15s; }
+.notif-item:hover { background: var(--off-white); }
+.notif-item:last-child { border-bottom: none; }
+.notif-ico { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: .8rem; flex-shrink: 0; }
+.notif-text { font-size: .78rem; color: var(--text-body); line-height: 1.5; }
+.notif-time { font-size: .65rem; color: var(--text-muted); margin-top: .2rem; }
+.notif-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: .35rem; }
+ 
+/* ─── HELP PANEL ─── */
+.help-panel { position: fixed; top: var(--topbar-h); right: 1.5rem; width: 300px; background: var(--white); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 16px 48px rgba(15,23,41,.14); z-index: 200; display: none; animation: slideUp .25s ease; }
+.help-panel.open { display: block; }
+.help-hdr { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); font-size: .88rem; font-weight: 700; color: var(--text-dark); }
+.help-item { padding: .75rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: .75rem; cursor: pointer; font-size: .82rem; color: var(--text-body); transition: background .15s; }
+.help-item:hover { background: var(--off-white); color: var(--blue); }
+.help-item:last-child { border-bottom: none; }
+.help-item i { width: 16px; color: var(--text-muted); }
+ 
+/* ─── TOAST ─── */
+.toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999; display: flex; flex-direction: column; gap: .5rem; }
+.toast { background: var(--text-dark); color: #fff; border-radius: 10px; padding: .75rem 1.25rem; font-size: .82rem; font-weight: 500; display: flex; align-items: center; gap: .6rem; min-width: 220px; box-shadow: 0 8px 32px rgba(15,23,41,.25); animation: slideUp .3s ease; }
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red); }
+.toast.info { background: var(--blue); }
+ 
+/* ─── ADD CONTACT MODAL ─── */
+.modal-sm { max-width: 420px; }
+ 
+/* ─── MENU BUTTON (MOBILE) ─── */
+#menuBtn { display: none; }
+ 
+/* ─── OVERLAY FOR MOBILE SIDEBAR ─── */
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 99; }
+.sidebar-overlay.open { display: block; }
+ 
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(2,1fr); } .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .sidebar { transform: translateX(-100%); } .sidebar.open { transform: translateX(0); } .main { margin-left: 0; } .conv-layout { grid-template-columns: 1fr; } .settings-layout { grid-template-columns: 1fr; } .analytics-grid { grid-template-columns: repeat(2,1fr); } #menuBtn { display: flex !important; } }
+@media (max-width: 600px) { .stats-grid { grid-template-columns: 1fr; } .grid-2, .grid-3 { grid-template-columns: 1fr; } .content { padding: 1rem; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+ 
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-dots"></div>
+    <div class="sb-top">
+      <div class="sb-brand">
+        <div class="sb-brand-ico">FX</div>
+        <div><div class="sb-brand-name">FuturaX</div><div class="sb-brand-sub">RoboX v1.0</div></div>
+      </div>
+      <div class="sb-biz-card" onclick="showPage('settings', null); closeSidebar();">
+        <div class="sb-biz-av" id="sbBizAv">TN</div>
+        <div><div class="sb-biz-name" id="sbBizName">The Novara House</div><div class="sb-biz-plan" id="sbBizPlan">Business Plan · Active</div></div>
+        <i class="fas fa-chevron-right sb-biz-arrow"></i>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section-label">Main</div>
+      <a class="sb-item active" onclick="navTo('overview', this)"><i class="sb-ico fas fa-grid-2"></i> Overview</a>
+      <a class="sb-item" onclick="navTo('conversations', this)"><i class="sb-ico fas fa-message-dots"></i> Conversations<span class="sb-badge" id="convBadge">0</span></a>
+      <a class="sb-item" onclick="navTo('broadcast', this)"><i class="sb-ico fas fa-bullhorn"></i> Broadcast<span class="sb-badge amber">2</span></a>
+      <a class="sb-item" onclick="navTo('analytics', this)"><i class="sb-ico fas fa-chart-line"></i> Analytics</a>
+      <div class="sb-section-label" style="margin-top:.5rem">Bot Management</div>
+      <a class="sb-item" onclick="navTo('bot', this)"><i class="sb-ico fas fa-robot"></i> RoboX Config<span class="sb-badge green">Live</span></a>
+      <a class="sb-item" onclick="navTo('contacts', this)"><i class="sb-ico fas fa-address-book"></i> Contacts</a>
+      <a class="sb-item" onclick="navTo('templates', this)"><i class="sb-ico fas fa-file-lines"></i> Templates</a>
+      <div class="sb-section-label" style="margin-top:.5rem">Account</div>
+      <a class="sb-item" onclick="navTo('billing', this)"><i class="sb-ico fas fa-credit-card"></i> Billing</a>
+      <a class="sb-item" onclick="navTo('settings', this)"><i class="sb-ico fas fa-gear"></i> Settings</a>
+      <a class="sb-item" onclick="handleSignOut(event)" style="color:rgba(255,255,255,.35)"><i class="sb-ico fas fa-arrow-left"></i> Sign Out</a>
+    </nav>
+    <div class="sb-bottom">
+      <div class="sb-user" onclick="navTo('settings', null); closeSidebar();">
+        <div class="sb-user-av" id="sbUserAv">TN</div>
+        <div><div class="sb-user-name" id="sbUserName">Business Owner</div><div class="sb-user-role" id="sbUserRole">Admin · The Novara House</div></div>
+        <span class="sb-logout" title="Sign out" onclick="handleSignOut(event)"><i class="fas fa-arrow-right-from-bracket"></i></span>
+      </div>
+    </div>
+  </aside>
+ 
+  <div class="main">
+    <header class="topbar">
+      <button onclick="toggleSidebar()" style="background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:1rem;align-items:center;justify-content:center;" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title">Futura<span>X</span></div>
+      <div class="topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search conversations, contacts..." id="globalSearch" oninput="handleGlobalSearch(this.value)" onkeydown="if(event.key==='Escape')this.value=''">
+      </div>
+      <div class="topbar-right">
+        <div class="tb-date" id="tbDate"></div>
+        <div class="tb-icon-btn" id="notifBtn" title="Notifications" onclick="togglePanel('notifPanel', 'notifBtn')">
+          <i class="fas fa-bell"></i>
+          <div class="tb-notif-dot" id="notifDot"></div>
+        </div>
+        <div class="tb-icon-btn" id="helpBtn" title="Help" onclick="togglePanel('helpPanel', 'helpBtn')"><i class="fas fa-circle-question"></i></div>
+        <div class="tb-avatar" id="tbAvatar" onclick="navTo('settings', null)" title="Account settings">TN</div>
+      </div>
+    </header>
+ 
+    <div class="content">
+ 
+      <!-- ══════════ OVERVIEW ══════════ -->
+      <div class="page active" id="page-overview">
+        <div class="page-hdr">
+          <h1 id="overviewGreeting">Good morning 👋</h1>
+          <p>Here's what's happening with <strong id="overviewBiz">The Novara House</strong> today.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card blue" style="animation-delay:.05s">
+            <div class="stat-top"><div class="stat-ico blue">💬</div><div class="stat-change up"><i class="fas fa-arrow-up" style="font-size:.6rem"></i> 18%</div></div>
+            <div class="stat-num" id="statTotalMessages">0</div><div class="stat-lbl">Total Messages</div>
+          </div>
+          <div class="stat-card green" style="animation-delay:.1s">
+            <div class="stat-top"><div class="stat-ico green">📥</div><div class="stat-change up"><i class="fas fa-arrow-up" style="font-size:.6rem"></i> 4%</div></div>
+            <div class="stat-num" id="statInbound">0</div><div class="stat-lbl">Inbound Today</div>
+          </div>
+          <div class="stat-card amber" style="animation-delay:.15s">
+            <div class="stat-top"><div class="stat-ico amber">👥</div><div class="stat-change up"><i class="fas fa-arrow-up" style="font-size:.6rem"></i> 3</div></div>
+            <div class="stat-num" id="statUniqueCallers">0</div><div class="stat-lbl">Unique Contacts</div>
+          </div>
+          <div class="stat-card purple" style="animation-delay:.2s">
+            <div class="stat-top"><div class="stat-ico purple">⭐</div><div class="stat-change up"><i class="fas fa-arrow-up" style="font-size:.6rem"></i> 0.1</div></div>
+            <div class="stat-num">4.9<span>★</span></div><div class="stat-lbl">Satisfaction Score</div>
+          </div>
+        </div>
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-hdr">
+              <div><div class="card-title">Message Volume</div><div class="card-sub">Last 7 days</div></div>
+              <button class="card-action" onclick="navTo('analytics', null)">View Analytics →</button>
+            </div>
+            <div class="chart-wrap"><canvas id="msgChart"></canvas></div>
+          </div>
+          <div class="bot-status-card">
+            <div class="bot-status-top">
+              <div class="bot-status-ico">🤖</div>
+              <div><div class="bot-status-name">RoboX</div><div style="font-size:.7rem;color:rgba(255,255,255,.5);margin-top:.1rem">AI Engine v1.0</div></div>
+              <div class="bot-status-live">● LIVE</div>
+            </div>
+            <div class="bot-metrics">
+              <div class="bot-m"><div class="bot-m-val">24<span>/7</span></div><div class="bot-m-lbl">Uptime</div></div>
+              <div class="bot-m"><div class="bot-m-val">99<span>%</span></div><div class="bot-m-lbl">Accuracy</div></div>
+              <div class="bot-m"><div class="bot-m-val">3<span>ms</span></div><div class="bot-m-lbl">Latency</div></div>
+            </div>
+            <div style="height:.75rem"></div>
+            <div class="bot-metrics">
+              <div class="bot-m"><div class="bot-m-val" id="botHandled" style="font-size:.9rem">0</div><div class="bot-m-lbl">Handled today</div></div>
+              <div class="bot-m"><div class="bot-m-val" style="font-size:.9rem">0</div><div class="bot-m-lbl">Escalated</div></div>
+              <div class="bot-m"><div class="bot-m-val" style="font-size:.9rem">0</div><div class="bot-m-lbl">Errors</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-hdr">
+              <div><div class="card-title">Live Conversations</div><div class="card-sub">Happening now</div></div>
+              <button class="card-action" onclick="navTo('conversations', null)">View all →</button>
+            </div>
+            <div class="feed-list" id="liveFeed"><div style="text-align:center;color:var(--text-muted);font-size:.82rem;padding:1rem">No messages yet</div></div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div><div class="card-title">Quick Actions</div><div class="card-sub">Get things done fast</div></div></div>
+            <div class="qa-grid">
+              <div class="qa-item" onclick="openBroadcastModal()"><div class="qa-ico">📣</div><div class="qa-label">New Broadcast</div></div>
+              <div class="qa-item" onclick="navTo('conversations', null)"><div class="qa-ico">💬</div><div class="qa-label">View Chats</div></div>
+              <div class="qa-item" onclick="navTo('contacts', null); setTimeout(openAddContactModal, 200)"><div class="qa-ico">👥</div><div class="qa-label">Add Contact</div></div>
+              <div class="qa-item" onclick="navTo('templates', null)"><div class="qa-ico">📝</div><div class="qa-label">New Template</div></div>
+              <div class="qa-item" onclick="navTo('analytics', null)"><div class="qa-ico">📊</div><div class="qa-label">Analytics</div></div>
+              <div class="qa-item" onclick="navTo('settings', null)"><div class="qa-ico">⚙️</div><div class="qa-label">Settings</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div><div class="card-title">Recent Activity</div><div class="card-sub">System & bot events</div></div></div>
+            <div class="timeline">
+              <div class="tl-item"><div class="tl-dot green"><i class="fas fa-check"></i></div><div class="tl-text"><div class="tl-action">WhatsApp webhook connected</div><div class="tl-time">Live</div></div></div>
+              <div class="tl-item"><div class="tl-dot blue"><i class="fas fa-plug"></i></div><div class="tl-text"><div class="tl-action">API running on Railway</div><div class="tl-time">Active</div></div></div>
+              <div class="tl-item"><div class="tl-dot amber"><i class="fas fa-database"></i></div><div class="tl-text"><div class="tl-action">Supabase connected</div><div class="tl-time">Active</div></div></div>
+              <div class="tl-item"><div class="tl-dot green"><i class="fas fa-robot"></i></div><div class="tl-text"><div class="tl-action">RoboX AI Engine ready</div><div class="tl-time">Standby</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════════ CONVERSATIONS ══════════ -->
+      <div class="page" id="page-conversations">
+        <div class="page-hdr">
+          <h1>Conversations</h1>
+          <p>All real inbound WhatsApp messages from your customers.</p>
+        </div>
+        <div class="conv-layout">
+          <div class="conv-list">
+            <div class="conv-list-hdr">
+              <div class="conv-search"><i class="fas fa-search"></i><input type="text" placeholder="Search conversations..." id="convSearchInput" oninput="filterConvs(this.value)"></div>
+              <div class="conv-tabs">
+                <div class="conv-tab active" onclick="filterTab(this,'all')">All</div>
+                <div class="conv-tab" onclick="filterTab(this,'inbound')">Inbound</div>
+                <div class="conv-tab" onclick="filterTab(this,'outbound')">Sent</div>
+              </div>
+            </div>
+            <div class="conv-items" id="convList">
+              <div style="padding:2rem;text-align:center;color:var(--text-muted);font-size:.82rem">Loading messages...</div>
+            </div>
+          </div>
+          <div class="chat-area" id="chatArea">
+            <div class="chat-empty">
+              <i class="fas fa-message-dots"></i>
+              <p>Select a conversation to view messages</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════════ ANALYTICS ══════════ -->
+      <div class="page" id="page-analytics">
+        <div class="page-hdr"><h1>Analytics</h1><p>Deep dive into your bot and conversation performance.</p></div>
+        <div class="analytics-grid">
+          <div class="an-card"><div class="an-num" id="anTotal">0</div><div class="an-lbl">Total Messages</div></div>
+          <div class="an-card"><div class="an-num" id="anInbound">0</div><div class="an-lbl">Inbound Messages</div></div>
+          <div class="an-card"><div class="an-num" id="anContacts">0</div><div class="an-lbl">Unique Contacts</div></div>
+          <div class="an-card"><div class="an-num">4.9<span>★</span></div><div class="an-lbl">CSAT Score</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-hdr"><div><div class="card-title">Monthly Message Trend</div><div class="card-sub">Last 6 months</div></div></div><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div>
+          <div class="card"><div class="card-hdr"><div><div class="card-title">Response Time Distribution</div><div class="card-sub">Bot speed breakdown</div></div></div><div class="chart-wrap"><canvas id="responseChart"></canvas></div></div>
+        </div>
+        <div class="card"><div class="card-hdr"><div><div class="card-title">Hourly Traffic</div><div class="card-sub">When your customers message most</div></div></div><div class="chart-wrap"><canvas id="hourlyChart"></canvas></div></div>
+      </div>
+ 
+      <!-- ══════════ BROADCAST ══════════ -->
+      <div class="page" id="page-broadcast">
+        <div class="page-hdr" style="display:flex;align-items:center;justify-content:space-between">
+          <div><h1>Broadcast & Campaigns</h1><p>Send bulk messages to your customer segments.</p></div>
+          <button class="s-btn" onclick="openBroadcastModal()"><i class="fas fa-plus" style="margin-right:.5rem"></i>New Campaign</button>
+        </div>
+        <div class="campaign-list">
+          <div class="camp-item">
+            <div class="camp-ico" style="background:var(--green-light)">🎉</div>
+            <div><div class="camp-name">Weekend Sale — Éclat Soap</div><div class="camp-meta">Sent to 1,240 contacts · Jun 22, 2026</div></div>
+            <div class="camp-stats">
+              <div style="text-align:center"><div class="camp-stat-val">1,240</div><div class="camp-stat-lbl">Delivered</div></div>
+              <div style="text-align:center"><div class="camp-stat-val">68%</div><div class="camp-stat-lbl">Read Rate</div></div>
+              <div style="text-align:center"><div class="camp-stat-val">24%</div><div class="camp-stat-lbl">Replied</div></div>
+            </div>
+            <div class="camp-status sent">Sent</div>
+          </div>
+          <div class="camp-item">
+            <div class="camp-ico" style="background:var(--amber-light)">📦</div>
+            <div><div class="camp-name">New Product Drop — Restocking Alert</div><div class="camp-meta">Scheduled for Jun 28, 2026 · 09:00 AM</div></div>
+            <div class="camp-stats">
+              <div style="text-align:center"><div class="camp-stat-val">890</div><div class="camp-stat-lbl">Recipients</div></div>
+              <div style="text-align:center"><div class="camp-stat-val">—</div><div class="camp-stat-lbl">Read Rate</div></div>
+              <div style="text-align:center"><div class="camp-stat-val">—</div><div class="camp-stat-lbl">Replied</div></div>
+            </div>
+            <div class="camp-status scheduled">Scheduled</div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════════ BOT CONFIG ══════════ -->
+      <div class="page" id="page-bot">
+        <div class="page-hdr"><h1>RoboX Configuration</h1><p>Manage your AI bot's behaviour, flows, and triggers.</p></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-hdr"><div class="card-title">Bot Status</div></div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="t-name">Bot Active</div><div class="t-desc">RoboX is currently handling all incoming messages</div></div>
+              <label class="toggle-switch"><input type="checkbox" checked onchange="onToggle(this,'Bot Active')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="t-name">Auto-Escalation</div><div class="t-desc">Escalate to human agent after 3 failed responses</div></div>
+              <label class="toggle-switch"><input type="checkbox" checked onchange="onToggle(this,'Auto-Escalation')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="t-name">After-Hours Mode</div><div class="t-desc">Send auto-reply outside business hours</div></div>
+              <label class="toggle-switch"><input type="checkbox" checked onchange="onToggle(this,'After-Hours Mode')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-info"><div class="t-name">Lead Capture</div><div class="t-desc">Automatically capture and tag new leads</div></div>
+              <label class="toggle-switch"><input type="checkbox" onchange="onToggle(this,'Lead Capture')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hdr">
+              <div class="card-title">Bot Greeting</div>
+              <button class="card-action" onclick="openEditGreetingModal()">Edit</button>
+            </div>
+            <div id="botGreetingPreview" style="background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:1rem;font-size:.85rem;color:var(--text-body);line-height:1.7">
+              👋 Hi there! Welcome to <strong id="botBizName">The Novara House</strong>.<br><br>
+              I'm your AI assistant, here to help you 24/7. How can I assist you today?<br><br>
+              Reply with:<br>1️⃣ Track an order<br>2️⃣ Product enquiry<br>3️⃣ Place an order<br>4️⃣ Speak to a human
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════════ CONTACTS ══════════ -->
+      <div class="page" id="page-contacts">
+        <div class="page-hdr" style="display:flex;align-items:center;justify-content:space-between">
+          <div><h1>Contacts</h1><p>All your customers and leads in one place.</p></div>
+          <button class="s-btn" onclick="openAddContactModal()"><i class="fas fa-plus" style="margin-right:.5rem"></i>Add Contact</button>
+        </div>
+        <div class="card">
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;font-size:.83rem">
+              <thead><tr style="border-bottom:1px solid var(--border)">
+                <th style="padding:.75rem 1rem;text-align:left;font-size:.72rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em">Name</th>
+                <th style="padding:.75rem 1rem;text-align:left;font-size:.72rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em">Phone</th>
+                <th style="padding:.75rem 1rem;text-align:left;font-size:.72rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em">Tag</th>
+                <th style="padding:.75rem 1rem;text-align:left;font-size:.72rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em">Last Chat</th>
+                <th style="padding:.75rem 1rem;text-align:left;font-size:.72rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em">Status</th>
+              </tr></thead>
+              <tbody id="contactsTable">
+                <tr><td colspan="5" style="padding:1rem;text-align:center;color:#6b7a99;font-size:.82rem">No contacts yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════════ TEMPLATES ══════════ -->
+      <div class="page" id="page-templates">
+        <div class="page-hdr" style="display:flex;align-items:center;justify-content:space-between">
+          <div><h1>Message Templates</h1><p>Pre-approved WhatsApp message templates.</p></div>
+          <button class="s-btn" onclick="openNewTemplateModal()"><i class="fas fa-plus" style="margin-right:.5rem"></i>New Template</button>
+        </div>
+        <div class="grid-2" id="templatesGrid">
+          <div class="card"><div class="card-hdr"><div class="card-title">Order Confirmation</div><span style="padding:.2rem .7rem;border-radius:100px;font-size:.65rem;font-weight:700;background:var(--green-light);color:var(--green)">Approved</span></div><div style="background:var(--off-white);border-radius:9px;padding:1rem;font-size:.82rem;line-height:1.7;color:var(--text-body)">Hello {{1}}, your order #{{2}} has been confirmed! 🎉 Expected delivery: {{3}}. Track via WhatsApp anytime.</div></div>
+          <div class="card"><div class="card-hdr"><div class="card-title">Delivery Update</div><span style="padding:.2rem .7rem;border-radius:100px;font-size:.65rem;font-weight:700;background:var(--green-light);color:var(--green)">Approved</span></div><div style="background:var(--off-white);border-radius:9px;padding:1rem;font-size:.82rem;line-height:1.7;color:var(--text-body)">Hi {{1}} 🚚 Your order is out for delivery! Expected: {{2}}. Reply RESCHEDULE to change your delivery date.</div></div>
+          <div class="card"><div class="card-hdr"><div class="card-title">Payment Reminder</div><span style="padding:.2rem .7rem;border-radius:100px;font-size:.65rem;font-weight:700;background:var(--amber-light);color:var(--amber)">Pending</span></div><div style="background:var(--off-white);border-radius:9px;padding:1rem;font-size:.82rem;line-height:1.7;color:var(--text-body)">Hi {{1}}, your invoice #{{2}} of R{{3}} is due on {{4}}. Pay via EFT or reply PAY for our payment link.</div></div>
+          <div class="card"><div class="card-hdr"><div class="card-title">Welcome Message</div><span style="padding:.2rem .7rem;border-radius:100px;font-size:.65rem;font-weight:700;background:var(--green-light);color:var(--green)">Approved</span></div><div style="background:var(--off-white);border-radius:9px;padding:1rem;font-size:.82rem;line-height:1.7;color:var(--text-body)">Welcome to {{1}}! 👋 I'm your AI assistant available 24/7. How can I help you today? Reply MENU for options.</div></div>
+        </div>
+      </div>
+ 
+      <!-- ══════════ BILLING ══════════ -->
+      <div class="page" id="page-billing">
+        <div class="page-hdr"><h1>Billing</h1><p>Manage your subscription and payment details.</p></div>
+        <div class="grid-2">
+          <div class="bot-status-card" style="border-radius:14px">
+            <div style="position:relative;z-index:1">
+              <div style="font-size:.7rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Current Plan</div>
+              <div style="font-size:1.6rem;font-weight:800;color:#fff;letter-spacing:-.03em" id="billingPlan">Business Plan</div>
+              <div style="font-size:2rem;font-weight:800;color:#7dd3fc;margin:.5rem 0">R1,999<span style="font-size:1rem;font-weight:400;color:rgba(255,255,255,.5)">/month</span></div>
+              <div style="font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:1.5rem">Next billing date: 1 July 2026</div>
+              <button class="s-btn" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:#fff" onclick="openUpgradeModal()">Upgrade Plan</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:1.1rem">Usage This Month</div>
+            <div style="display:flex;flex-direction:column;gap:.85rem">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:.35rem"><span style="font-size:.8rem;color:var(--text-body)">Conversations</span><span style="font-size:.8rem;font-weight:700;color:var(--text-dark)" id="usageConv">0 / 10,000</span></div>
+                <div style="height:6px;background:var(--border);border-radius:100px;overflow:hidden"><div style="height:100%;width:1%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:100px;transition:width .5s ease" id="usageConvBar"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:.35rem"><span style="font-size:.8rem;color:var(--text-body)">Broadcast Messages</span><span style="font-size:.8rem;font-weight:700;color:var(--text-dark)">0 / 5,000</span></div>
+                <div style="height:6px;background:var(--border);border-radius:100px;overflow:hidden"><div style="height:100%;width:0%;background:linear-gradient(90deg,#059669,#34d399);border-radius:100px"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:.35rem"><span style="font-size:.8rem;color:var(--text-body)">WhatsApp Numbers</span><span style="font-size:.8rem;font-weight:700;color:var(--text-dark)">1 / 3</span></div>
+                <div style="height:6px;background:var(--border);border-radius:100px;overflow:hidden"><div style="height:100%;width:33%;background:linear-gradient(90deg,#d97706,#fbbf24);border-radius:100px"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ══════════ SETTINGS ══════════ -->
+      <div class="page" id="page-settings">
+        <div class="page-hdr"><h1>Settings</h1><p>Manage your account and business profile.</p></div>
+        <div class="settings-layout">
+          <div class="settings-nav">
+            <div class="s-nav-item active" onclick="switchSettingsTab(this,'s-profile')"><i class="fas fa-building" style="width:16px;text-align:center"></i> Business Profile</div>
+            <div class="s-nav-item" onclick="switchSettingsTab(this,'s-account')"><i class="fas fa-user" style="width:16px;text-align:center"></i> My Account</div>
+            <div class="s-nav-item" onclick="switchSettingsTab(this,'s-whatsapp')"><i class="fab fa-whatsapp" style="width:16px;text-align:center"></i> WhatsApp</div>
+            <div class="s-nav-item" onclick="switchSettingsTab(this,'s-notifications')"><i class="fas fa-bell" style="width:16px;text-align:center"></i> Notifications</div>
+            <div class="s-nav-item" onclick="switchSettingsTab(this,'s-team')"><i class="fas fa-users" style="width:16px;text-align:center"></i> Team</div>
+            <div class="s-nav-item" onclick="switchSettingsTab(this,'s-security')"><i class="fas fa-shield-halved" style="width:16px;text-align:center"></i> Security</div>
+          </div>
+          <div class="s-panel">
+            <div id="s-profile">
+              <div class="s-section">
+                <div class="s-section-title">Business Information</div>
+                <div class="s-row">
+                  <div class="s-fg"><label class="s-lbl">Business Name</label><input class="s-fi" id="settingBizName" value="The Novara House" oninput="updateBizName(this.value)"></div>
+                  <div class="s-fg"><label class="s-lbl">Industry</label><input class="s-fi" value="Beauty & Cosmetics"></div>
+                </div>
+                <div class="s-row">
+                  <div class="s-fg"><label class="s-lbl">Email</label><input class="s-fi" value="hello@novarahouse.co.za"></div>
+                  <div class="s-fg"><label class="s-lbl">Phone</label><input class="s-fi" value="+27 82 000 0000"></div>
+                </div>
+                <div class="s-fg"><label class="s-lbl">Business Address</label><input class="s-fi" value="Pretoria, Gauteng, South Africa"></div>
+              </div>
+              <div style="display:flex;gap:.75rem">
+                <button class="s-btn" onclick="saveBizSettings()">Save Changes</button>
+                <button class="s-btn outline" onclick="resetBizSettings()">Cancel</button>
+              </div>
+            </div>
+ 
+            <div id="s-account" style="display:none">
+              <div class="s-section">
+                <div class="s-section-title">Personal Details</div>
+                <div class="s-row">
+                  <div class="s-fg"><label class="s-lbl">First Name</label><input class="s-fi" id="settingFirstName" value="Business"></div>
+                  <div class="s-fg"><label class="s-lbl">Last Name</label><input class="s-fi" id="settingLastName" value="Owner"></div>
+                </div>
+                <div class="s-fg"><label class="s-lbl">Email Address</label><input class="s-fi" value="owner@novarahouse.co.za"></div>
+                <div class="s-fg"><label class="s-lbl">Role</label><input class="s-fi" value="Admin" readonly></div>
+              </div>
+              <button class="s-btn" onclick="saveAccountSettings()">Save Changes</button>
+            </div>
+ 
+            <div id="s-whatsapp" style="display:none">
+              <div class="s-section">
+                <div class="s-section-title">Connected WhatsApp Number</div>
+                <div style="background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;display:flex;align-items:center;gap:.85rem;margin-bottom:1rem">
+                  <div style="width:36px;height:36px;border-radius:9px;background:#d9fdd3;display:flex;align-items:center;justify-content:center;font-size:1rem">📱</div>
+                  <div><div style="font-size:.85rem;font-weight:600;color:var(--text-dark)">+27 50 023 3610</div><div style="font-size:.72rem;color:var(--green);margin-top:.1rem">● Connected · WhatsApp Business API</div></div>
+                  <button class="s-btn outline" style="margin-left:auto;font-size:.75rem;padding:.5rem 1rem" onclick="showToast('Reconnecting WhatsApp...','info')">Reconnect</button>
+                </div>
+                <div class="s-fg"><label class="s-lbl">Display Name (on WhatsApp)</label><input class="s-fi" value="The Novara House"></div>
+              </div>
+              <button class="s-btn" onclick="showToast('WhatsApp settings saved!','success')">Save WhatsApp Settings</button>
+            </div>
+ 
+            <div id="s-notifications" style="display:none">
+              <div class="s-section">
+                <div class="s-section-title">Notification Preferences</div>
+                <div class="toggle-row"><div class="toggle-info"><div class="t-name">New Conversation</div><div class="t-desc">Get notified when a new chat starts</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="onToggle(this,'New Conversation alerts')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+                <div class="toggle-row"><div class="toggle-info"><div class="t-name">Agent Escalation</div><div class="t-desc">Notify when bot escalates to human</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="onToggle(this,'Agent Escalation alerts')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+                <div class="toggle-row"><div class="toggle-info"><div class="t-name">Broadcast Reports</div><div class="t-desc">Email report after each broadcast</div></div><label class="toggle-switch"><input type="checkbox" checked onchange="onToggle(this,'Broadcast Reports')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+                <div class="toggle-row"><div class="toggle-info"><div class="t-name">Daily Summary</div><div class="t-desc">Receive a daily performance summary</div></div><label class="toggle-switch"><input type="checkbox" onchange="onToggle(this,'Daily Summary')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+              </div>
+            </div>
+ 
+            <div id="s-team" style="display:none">
+              <div class="s-section">
+                <div class="s-section-title" style="display:flex;align-items:center;justify-content:space-between">
+                  Team Members
+                  <button class="s-btn" style="font-size:.75rem;padding:.45rem 1rem" onclick="openInviteModal()">Invite Member</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:.65rem" id="teamList">
+                  <div style="display:flex;align-items:center;gap:.85rem;padding:.75rem;background:var(--off-white);border:1px solid var(--border);border-radius:10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;color:#fff">BO</div>
+                    <div><div style="font-size:.83rem;font-weight:600;color:var(--text-dark)">Business Owner</div><div style="font-size:.72rem;color:var(--text-muted)">owner@novarahouse.co.za</div></div>
+                    <span style="margin-left:auto;padding:.2rem .7rem;background:var(--blue-light);color:var(--blue);border-radius:100px;font-size:.65rem;font-weight:700">Admin</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+ 
+            <div id="s-security" style="display:none">
+              <div class="s-section">
+                <div class="s-section-title">Password</div>
+                <div class="s-fg"><label class="s-lbl">Current Password</label><input class="s-fi" type="password" id="currentPw" placeholder="••••••••"></div>
+                <div class="s-row">
+                  <div class="s-fg"><label class="s-lbl">New Password</label><input class="s-fi" type="password" id="newPw" placeholder="••••••••"></div>
+                  <div class="s-fg"><label class="s-lbl">Confirm Password</label><input class="s-fi" type="password" id="confirmPw" placeholder="••••••••"></div>
+                </div>
+              </div>
+              <div class="s-section">
+                <div class="s-section-title">Two-Factor Authentication</div>
+                <div class="toggle-row"><div class="toggle-info"><div class="t-name">Enable 2FA</div><div class="t-desc">Add an extra layer of security via authenticator app</div></div><label class="toggle-switch"><input type="checkbox" onchange="onToggle(this,'Two-Factor Authentication')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div>
+              </div>
+              <button class="s-btn" onclick="updatePassword()">Update Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── NOTIFICATIONS PANEL ─── -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-hdr">
+    <div class="notif-hdr-title">Notifications</div>
+    <button class="notif-clear" onclick="clearNotifications()">Mark all read</button>
+  </div>
+  <div class="notif-list" id="notifList">
+    <div class="notif-item">
+      <div class="notif-ico" style="background:var(--blue-light);color:var(--blue)"><i class="fas fa-robot"></i></div>
+      <div style="flex:1"><div class="notif-text">RoboX handled 12 new conversations today</div><div class="notif-time">2 minutes ago</div></div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-ico" style="background:var(--green-light);color:var(--green)"><i class="fas fa-check-circle"></i></div>
+      <div style="flex:1"><div class="notif-text">WhatsApp webhook connected successfully</div><div class="notif-time">15 minutes ago</div></div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-ico" style="background:var(--amber-light);color:var(--amber)"><i class="fas fa-bullhorn"></i></div>
+      <div style="flex:1"><div class="notif-text">Campaign "Weekend Sale" reached 68% read rate</div><div class="notif-time">1 hour ago</div></div>
+      <div class="notif-dot"></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── HELP PANEL ─── -->
+<div class="help-panel" id="helpPanel">
+  <div class="help-hdr">Help & Support</div>
+  <div class="help-item" onclick="showToast('Opening documentation...','info')"><i class="fas fa-book"></i> Documentation</div>
+  <div class="help-item" onclick="showToast('Opening tutorial videos...','info')"><i class="fas fa-play-circle"></i> Video Tutorials</div>
+  <div class="help-item" onclick="showToast('Opening live chat...','info')"><i class="fas fa-headset"></i> Live Support Chat</div>
+  <div class="help-item" onclick="showToast('Opening WhatsApp guide...','info')"><i class="fab fa-whatsapp"></i> WhatsApp Setup Guide</div>
+  <div class="help-item" onclick="showToast('Submitting feedback...','info')"><i class="fas fa-comment-dots"></i> Send Feedback</div>
+</div>
+ 
+<!-- ─── BROADCAST MODAL ─── -->
+<div class="modal-overlay" id="broadcastModal" onclick="handleOverlayClick(event,'broadcastModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('broadcastModal')"><i class="fas fa-xmark"></i></button>
+    <h3>New Broadcast Campaign</h3>
+    <p>Send a bulk message to your customer segments.</p>
+    <div class="s-fg"><label class="s-lbl">Campaign Name</label><input class="s-fi" id="broadcastName" placeholder="e.g. Weekend Sale Promo"></div>
+    <div class="s-fg"><label class="s-lbl">Recipient Segment</label>
+      <select class="s-fi"><option>All Contacts</option><option>Active Customers</option><option>Leads</option></select>
+    </div>
+    <div class="s-fg"><label class="s-lbl">Message Template</label>
+      <select class="s-fi"><option>Order Confirmation</option><option>Delivery Update</option><option>Payment Reminder</option><option>Welcome Message</option></select>
+    </div>
+    <div class="s-fg"><label class="s-lbl">Schedule</label>
+      <select class="s-fi" id="broadcastSchedule" onchange="toggleScheduleDate(this.value)">
+        <option value="now">Send Now</option>
+        <option value="later">Schedule for Later</option>
+      </select>
+    </div>
+    <div class="s-fg" id="scheduleDateFg" style="display:none">
+      <label class="s-lbl">Schedule Date & Time</label>
+      <input class="s-fi" type="datetime-local">
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:.5rem">
+      <button class="s-btn" style="flex:1" onclick="launchCampaign()">Launch Campaign →</button>
+      <button class="s-btn outline" onclick="saveDraft()">Save Draft</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── ADD CONTACT MODAL ─── -->
+<div class="modal-overlay" id="addContactModal" onclick="handleOverlayClick(event,'addContactModal')">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('addContactModal')"><i class="fas fa-xmark"></i></button>
+    <h3>Add Contact</h3>
+    <p>Add a new customer or lead to your contact list.</p>
+    <div class="s-fg"><label class="s-lbl">Full Name</label><input class="s-fi" id="newContactName" placeholder="e.g. Jane Doe"></div>
+    <div class="s-fg"><label class="s-lbl">Phone Number</label><input class="s-fi" id="newContactPhone" placeholder="+27 82 000 0000"></div>
+    <div class="s-fg"><label class="s-lbl">Tag / Segment</label>
+      <select class="s-fi" id="newContactTag"><option>Customer</option><option>Lead</option><option>VIP</option><option>Wholesale</option></select>
+    </div>
+    <button class="s-btn" style="width:100%" onclick="addContact()">Add Contact</button>
+  </div>
+</div>
+ 
+<!-- ─── NEW TEMPLATE MODAL ─── -->
+<div class="modal-overlay" id="newTemplateModal" onclick="handleOverlayClick(event,'newTemplateModal')">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('newTemplateModal')"><i class="fas fa-xmark"></i></button>
+    <h3>New Template</h3>
+    <p>Create a new WhatsApp message template.</p>
+    <div class="s-fg"><label class="s-lbl">Template Name</label><input class="s-fi" id="newTplName" placeholder="e.g. Refund Confirmation"></div>
+    <div class="s-fg"><label class="s-lbl">Message</label><textarea class="s-fi" id="newTplMsg" rows="4" placeholder="Hi {{1}}, your refund of R{{2}} has been processed..."></textarea></div>
+    <div class="s-fg"><label class="s-lbl">Category</label>
+      <select class="s-fi"><option>Transactional</option><option>Marketing</option><option>Utility</option></select>
+    </div>
+    <button class="s-btn" style="width:100%" onclick="submitTemplate()">Submit for Approval</button>
+  </div>
+</div>
+ 
+<!-- ─── EDIT GREETING MODAL ─── -->
+<div class="modal-overlay" id="editGreetingModal" onclick="handleOverlayClick(event,'editGreetingModal')">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('editGreetingModal')"><i class="fas fa-xmark"></i></button>
+    <h3>Edit Bot Greeting</h3>
+    <p>Customize what RoboX says when a new conversation starts.</p>
+    <div class="s-fg"><label class="s-lbl">Greeting Message</label><textarea class="s-fi" id="greetingText" rows="6"></textarea></div>
+    <div style="display:flex;gap:.75rem">
+      <button class="s-btn" style="flex:1" onclick="saveGreeting()">Save Greeting</button>
+      <button class="s-btn outline" onclick="closeModal('editGreetingModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── INVITE MEMBER MODAL ─── -->
+<div class="modal-overlay" id="inviteModal" onclick="handleOverlayClick(event,'inviteModal')">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('inviteModal')"><i class="fas fa-xmark"></i></button>
+    <h3>Invite Team Member</h3>
+    <p>Send an invitation to join your FuturaX workspace.</p>
+    <div class="s-fg"><label class="s-lbl">Email Address</label><input class="s-fi" id="inviteEmail" placeholder="colleague@example.com"></div>
+    <div class="s-fg"><label class="s-lbl">Role</label>
+      <select class="s-fi"><option>Agent</option><option>Manager</option><option>Admin</option></select>
+    </div>
+    <button class="s-btn" style="width:100%" onclick="sendInvite()">Send Invitation</button>
+  </div>
+</div>
+ 
+<!-- ─── UPGRADE MODAL ─── -->
+<div class="modal-overlay" id="upgradeModal" onclick="handleOverlayClick(event,'upgradeModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('upgradeModal')"><i class="fas fa-xmark"></i></button>
+    <h3>Upgrade Your Plan</h3>
+    <p>Get more conversations, contacts, and features.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+      <div style="border:2px solid var(--border);border-radius:12px;padding:1.25rem;cursor:pointer;transition:border-color .2s" onclick="selectPlan(this,'Enterprise')">
+        <div style="font-size:.88rem;font-weight:700;color:var(--text-dark);margin-bottom:.3rem">Enterprise</div>
+        <div style="font-size:1.4rem;font-weight:800;color:var(--blue)">R3,999<span style="font-size:.8rem;font-weight:400;color:var(--text-muted)">/mo</span></div>
+        <div style="font-size:.72rem;color:var(--text-muted);margin-top:.5rem">Unlimited conversations · 5 numbers · Priority support</div>
+      </div>
+      <div style="border:2px solid var(--border);border-radius:12px;padding:1.25rem;cursor:pointer;transition:border-color .2s" onclick="selectPlan(this,'Scale')">
+        <div style="font-size:.88rem;font-weight:700;color:var(--text-dark);margin-bottom:.3rem">Scale</div>
+        <div style="font-size:1.4rem;font-weight:800;color:var(--blue)">R6,999<span style="font-size:.8rem;font-weight:400;color:var(--text-muted)">/mo</span></div>
+        <div style="font-size:.72rem;color:var(--text-muted);margin-top:.5rem">Custom flows · Dedicated account manager · API access</div>
+      </div>
+    </div>
+    <button class="s-btn" style="width:100%" id="upgradePlanBtn" onclick="confirmUpgrade()">Upgrade Now →</button>
+  </div>
+</div>
+ 
+<!-- ─── SIGN OUT CONFIRM MODAL ─── -->
+<div class="modal-overlay" id="signOutModal" onclick="handleOverlayClick(event,'signOutModal')">
+  <div class="modal modal-sm">
+    <button class="modal-close" onclick="closeModal('signOutModal')"><i class="fas fa-xmark"></i></button>
+    <h3>Sign Out</h3>
+    <p>Are you sure you want to sign out of FuturaX?</p>
+    <div style="display:flex;gap:.75rem">
+      <button class="s-btn" style="flex:1;background:var(--red)" onclick="confirmSignOut()">Yes, Sign Out</button>
+      <button class="s-btn outline" style="flex:1" onclick="closeModal('signOutModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ─── TOAST CONTAINER ─── -->
+<div class="toast-container" id="toastContainer"></div>
+ 
+<script>
+const API = 'https://api.futurax.co.za';
+ 
+// ─── STATE ───
+const BIZ = { name: 'The Novara House', plan: 'Business Plan · Active', userName: 'Business Owner' };
+let allMessages = [];
+let activeContact = null;
+let selectedPlan = '';
+let localContacts = [];
+ 
+// ─── AVATAR COLORS ───
+const COLORS = ['linear-gradient(135deg,#0967d2,#22c9d8)','linear-gradient(135deg,#7c3aed,#a78bfa)','linear-gradient(135deg,#059669,#34d399)','linear-gradient(135deg,#d97706,#fbbf24)','linear-gradient(135deg,#dc2626,#f87171)','linear-gradient(135deg,#0891b2,#22d3ee)','linear-gradient(135deg,#be185d,#f472b6)'];
+function colorFor(str) { let h=0; for(let c of (str||'?')) h=c.charCodeAt(0)+((h<<5)-h); return COLORS[Math.abs(h)%COLORS.length]; }
+function initialsFor(str) { if(!str) return '?'; const parts=str.trim().split(' '); return (parts[0][0]+(parts[1]?parts[1][0]:'')).toUpperCase(); }
+function timeAgo(ts) {
+  const diff = Date.now() - new Date(ts).getTime();
+  const m = Math.floor(diff/60000);
+  if (m<1) return 'Just now'; if (m<60) return `${m}m ago`;
+  const h = Math.floor(m/60); if (h<24) return `${h}h ago`;
+  return `${Math.floor(h/24)}d ago`;
+}
+ 
+// ─── TOAST ───
+function showToast(msg, type='info', duration=3000) {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  const icons = { success:'fas fa-check-circle', error:'fas fa-times-circle', info:'fas fa-info-circle' };
+  t.innerHTML = `<i class="${icons[type]||icons.info}"></i> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateY(8px)'; t.style.transition='all .3s'; setTimeout(()=>t.remove(),300); }, duration);
+}
+ 
+// ─── BIZ PERSONALISATION ───
+function applyBiz() {
+  const n = BIZ.name;
+  const ini = n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('sbBizName').textContent = n;
+  document.getElementById('sbBizPlan').textContent = BIZ.plan;
+  document.getElementById('sbBizAv').textContent = ini;
+  document.getElementById('sbUserAv').textContent = ini;
+  document.getElementById('tbAvatar').textContent = ini;
+  document.getElementById('sbUserName').textContent = BIZ.userName;
+  document.getElementById('sbUserRole').textContent = `Admin · ${n}`;
+  document.getElementById('overviewBiz').textContent = n;
+  if (document.getElementById('botBizName')) document.getElementById('botBizName').textContent = n;
+  if (document.getElementById('billingPlan')) document.getElementById('billingPlan').textContent = BIZ.plan.split(' ·')[0];
+}
+applyBiz();
+ 
+function updateBizName(val) { if (!val.trim()) return; BIZ.name = val.trim(); applyBiz(); }
+ 
+function saveBizSettings() {
+  const val = document.getElementById('settingBizName').value.trim();
+  if (val) { BIZ.name = val; applyBiz(); }
+  showToast('Business settings saved!', 'success');
+}
+ 
+function resetBizSettings() {
+  document.getElementById('settingBizName').value = BIZ.name;
+  showToast('Changes discarded', 'info');
+}
+ 
+function saveAccountSettings() {
+  const fn = document.getElementById('settingFirstName').value.trim();
+  const ln = document.getElementById('settingLastName').value.trim();
+  if (fn||ln) { BIZ.userName = `${fn} ${ln}`.trim(); applyBiz(); }
+  showToast('Account settings saved!', 'success');
+}
+ 
+function updatePassword() {
+  const cur = document.getElementById('currentPw').value;
+  const np = document.getElementById('newPw').value;
+  const cp = document.getElementById('confirmPw').value;
+  if (!cur) { showToast('Enter your current password', 'error'); return; }
+  if (!np || np.length < 8) { showToast('New password must be 8+ characters', 'error'); return; }
+  if (np !== cp) { showToast('Passwords do not match', 'error'); return; }
+  document.getElementById('currentPw').value = '';
+  document.getElementById('newPw').value = '';
+  document.getElementById('confirmPw').value = '';
+  showToast('Password updated successfully!', 'success');
+}
+ 
+// ─── DATE & GREETING ───
+function setDate() {
+  const now = new Date();
+  document.getElementById('tbDate').textContent = now.toLocaleDateString('en-ZA',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const h = now.getHours();
+  document.getElementById('overviewGreeting').textContent = `${h<12?'Good morning':h<17?'Good afternoon':'Good evening'} 👋`;
+}
+setDate();
+ 
+// ─── NAVIGATION ───
+function navTo(id, el) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const p = document.getElementById(`page-${id}`);
+  if (p) p.classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if (el) el.classList.add('active');
+  else {
+    // Try to find matching sidebar item by page name
+    document.querySelectorAll('.sb-item').forEach(item => {
+      if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(`'${id}'`)) {
+        item.classList.add('active');
+      }
+    });
+  }
+  window.scrollTo(0,0);
+  closeSidebar();
+  closeAllPanels();
+  if (id === 'conversations') loadConversations();
+  if (id === 'contacts') loadContacts();
+  if (id === 'analytics') initAnalyticsCharts();
+}
+ 
+// Keep original showPage as alias
+window.showPage = navTo;
+ 
+// ─── SIDEBAR TOGGLE (MOBILE) ───
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('sidebarOverlay');
+  sb.classList.toggle('open');
+  ov.classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+ 
+// ─── PANELS (notifications, help) ───
+function togglePanel(panelId, btnId) {
+  const panel = document.getElementById(panelId);
+  const isOpen = panel.classList.contains('open');
+  closeAllPanels();
+  if (!isOpen) {
+    panel.classList.add('open');
+    if (btnId) document.getElementById(btnId)?.classList.add('active-btn');
+  }
+}
+function closeAllPanels() {
+  document.getElementById('notifPanel').classList.remove('open');
+  document.getElementById('helpPanel').classList.remove('open');
+  document.getElementById('notifBtn')?.classList.remove('active-btn');
+  document.getElementById('helpBtn')?.classList.remove('active-btn');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#notifPanel') && !e.target.closest('#notifBtn') &&
+      !e.target.closest('#helpPanel') && !e.target.closest('#helpBtn')) {
+    closeAllPanels();
+  }
+});
+ 
+function clearNotifications() {
+  document.querySelectorAll('.notif-dot').forEach(d => d.remove());
+  document.getElementById('notifDot').style.display = 'none';
+  showToast('All notifications marked as read', 'success');
+}
+ 
+// ─── SETTINGS TABS ───
+function switchSettingsTab(el, tabId) {
+  document.querySelectorAll('.settings-nav .s-nav-item').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+  ['s-profile','s-account','s-whatsapp','s-notifications','s-team','s-security'].forEach(t=>{
+    const e = document.getElementById(t);
+    if (e) e.style.display = t===tabId?'block':'none';
+  });
+}
+ 
+// ─── MODALS ───
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function handleOverlayClick(e, modalId) { if (e.target === e.currentTarget) closeModal(modalId); }
+ 
+function openBroadcastModal() { openModal('broadcastModal'); }
+function openAddContactModal() { openModal('addContactModal'); }
+function openNewTemplateModal() { openModal('newTemplateModal'); }
+function openUpgradeModal() { openModal('upgradeModal'); }
+function openInviteModal() { openModal('inviteModal'); }
+ 
+function openEditGreetingModal() {
+  const preview = document.getElementById('botGreetingPreview');
+  document.getElementById('greetingText').value = preview.innerText;
+  openModal('editGreetingModal');
+}
+ 
+function saveGreeting() {
+  const text = document.getElementById('greetingText').value.trim();
+  if (!text) { showToast('Greeting cannot be empty', 'error'); return; }
+  const preview = document.getElementById('botGreetingPreview');
+  preview.innerText = text;
+  closeModal('editGreetingModal');
+  showToast('Bot greeting updated!', 'success');
+}
+ 
+function toggleScheduleDate(val) {
+  document.getElementById('scheduleDateFg').style.display = val === 'later' ? 'flex' : 'none';
+}
+ 
+function launchCampaign() {
+  const name = document.getElementById('broadcastName').value.trim();
+  if (!name) { showToast('Enter a campaign name', 'error'); return; }
+  closeModal('broadcastModal');
+  document.getElementById('broadcastName').value = '';
+  showToast(`Campaign "${name}" launched!`, 'success');
+}
+ 
+function saveDraft() {
+  const name = document.getElementById('broadcastName').value.trim() || 'Untitled';
+  closeModal('broadcastModal');
+  showToast(`Draft "${name}" saved`, 'info');
+}
+ 
+function addContact() {
+  const name = document.getElementById('newContactName').value.trim();
+  const phone = document.getElementById('newContactPhone').value.trim();
+  const tag = document.getElementById('newContactTag').value;
+  if (!name) { showToast('Enter a contact name', 'error'); return; }
+  if (!phone) { showToast('Enter a phone number', 'error'); return; }
+  localContacts.push({ name, phone, tag, status: 'Active', created_at: new Date().toISOString() });
+  document.getElementById('newContactName').value = '';
+  document.getElementById('newContactPhone').value = '';
+  closeModal('addContactModal');
+  renderContacts(localContacts);
+  showToast(`${name} added to contacts!`, 'success');
+}
+ 
+function submitTemplate() {
+  const name = document.getElementById('newTplName').value.trim();
+  const msg = document.getElementById('newTplMsg').value.trim();
+  if (!name) { showToast('Enter a template name', 'error'); return; }
+  if (!msg) { showToast('Enter a template message', 'error'); return; }
+  const grid = document.getElementById('templatesGrid');
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<div class="card-hdr"><div class="card-title">${name}</div><span style="padding:.2rem .7rem;border-radius:100px;font-size:.65rem;font-weight:700;background:var(--amber-light);color:var(--amber)">Pending</span></div><div style="background:var(--off-white);border-radius:9px;padding:1rem;font-size:.82rem;line-height:1.7;color:var(--text-body)">${msg}</div>`;
+  grid.appendChild(card);
+  document.getElementById('newTplName').value = '';
+  document.getElementById('newTplMsg').value = '';
+  closeModal('newTemplateModal');
+  showToast(`Template "${name}" submitted for approval!`, 'success');
+}
+ 
+function selectPlan(el, plan) {
+  selectedPlan = plan;
+  document.querySelectorAll('#upgradeModal .modal [onclick^="selectPlan"]').forEach(c => c.style.borderColor = 'var(--border)');
+  el.style.borderColor = 'var(--blue)';
+  document.getElementById('upgradePlanBtn').textContent = `Upgrade to ${plan} →`;
+}
+ 
+function confirmUpgrade() {
+  if (!selectedPlan) { showToast('Select a plan first', 'error'); return; }
+  closeModal('upgradeModal');
+  showToast(`Upgraded to ${selectedPlan} plan! 🎉`, 'success');
+}
+ 
+function sendInvite() {
+  const email = document.getElementById('inviteEmail').value.trim();
+  if (!email || !email.includes('@')) { showToast('Enter a valid email address', 'error'); return; }
+  document.getElementById('inviteEmail').value = '';
+  closeModal('inviteModal');
+  showToast(`Invitation sent to ${email}!`, 'success');
+}
+ 
+// ─── SIGN OUT ───
+function handleSignOut(e) {
+  e.preventDefault(); e.stopPropagation();
+  openModal('signOutModal');
+}
+function confirmSignOut() {
+  closeModal('signOutModal');
+  showToast('Signing out...', 'info');
+  setTimeout(() => { window.location.href = 'signin.html'; }, 1200);
+}
+ 
+// ─── TOGGLE HANDLER ───
+function onToggle(input, name) {
+  const on = input.checked;
+  showToast(`${name} ${on ? 'enabled' : 'disabled'}`, on ? 'success' : 'info');
+}
+ 
+// ─── GLOBAL SEARCH ───
+function handleGlobalSearch(q) {
+  if (!q.trim()) return;
+  // If on conversations page, filter
+  if (document.getElementById('page-conversations').classList.contains('active')) {
+    filterConvs(q);
+  } else if (q.length > 2) {
+    // Navigate to conversations and filter
+    navTo('conversations', null);
+    setTimeout(() => { filterConvs(q); document.getElementById('convSearchInput').value = q; }, 300);
+  }
+}
+ 
+// ─── STATS UPDATE ───
+function updateStats(msgs) {
+  const inbound = msgs.filter(m=>m.direction==='inbound');
+  const unique = new Set(inbound.map(m=>m.sender)).size;
+  document.getElementById('statTotalMessages').textContent = msgs.length;
+  document.getElementById('statInbound').textContent = inbound.length;
+  document.getElementById('statUniqueCallers').textContent = unique;
+  document.getElementById('convBadge').textContent = inbound.length;
+  if (document.getElementById('anTotal')) document.getElementById('anTotal').textContent = msgs.length;
+  if (document.getElementById('anInbound')) document.getElementById('anInbound').textContent = inbound.length;
+  if (document.getElementById('anContacts')) document.getElementById('anContacts').textContent = unique;
+  if (document.getElementById('botHandled')) document.getElementById('botHandled').textContent = inbound.length;
+  if (document.getElementById('usageConv')) document.getElementById('usageConv').textContent = `${msgs.length} / 10,000`;
+  if (document.getElementById('usageConvBar')) document.getElementById('usageConvBar').style.width = Math.min(100, (msgs.length/10000)*100) + '%';
+  renderLiveFeed(inbound.slice(0,5));
+}
+ 
+function renderLiveFeed(msgs) {
+  const feed = document.getElementById('liveFeed');
+  if (!msgs.length) { feed.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:.82rem;padding:1rem">No messages yet</div>'; return; }
+  feed.innerHTML = msgs.map(m => {
+    const name = m.profile_name || m.sender || 'Unknown';
+    const ini = initialsFor(name); const col = colorFor(name);
+    return `<div class="feed-item" onclick="navTo('conversations',null);setTimeout(()=>openChat('${m.sender}'),200)">
+      <div class="feed-av" style="background:${col}">${ini}</div>
+      <div><div class="feed-name">${name}</div><div class="feed-msg">${m.message||''}</div></div>
+      <div class="feed-meta"><div class="feed-time">${timeAgo(m.created_at)}</div><div class="feed-badge bot">Inbound</div></div>
+    </div>`;
+  }).join('');
+}
+ 
+// ─── CONVERSATIONS ───
+async function loadConversations() {
+  const list = document.getElementById('convList');
+  list.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);font-size:.82rem">Loading...</div>';
+  try {
+    const res = await fetch(`${API}/whatsapp/messages/inbound`);
+    if (!res.ok) throw new Error('API error');
+    allMessages = await res.json();
+  } catch(e) {
+    list.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);font-size:.82rem">No messages yet.<br><small>Send a WhatsApp message to your number.</small></div>';
+    return;
+  }
+  updateStats(allMessages);
+  renderConvList(allMessages);
+}
+ 
+function renderConvList(msgs) {
+  const list = document.getElementById('convList');
+  const grouped = {};
+  msgs.forEach(m => { const key = m.sender||m.recipient||'unknown'; if(!grouped[key]) grouped[key]=[]; grouped[key].push(m); });
+  const contacts = Object.entries(grouped);
+  if (!contacts.length) {
+    list.innerHTML = '<div style="padding:2rem;text-align:center;color:var(--text-muted);font-size:.82rem">No messages found.</div>';
+    return;
+  }
+  list.innerHTML = contacts.map(([sender, smsgs]) => {
+    const last = smsgs[smsgs.length-1];
+    const name = last.profile_name || sender || 'Unknown';
+    const ini = initialsFor(name); const col = colorFor(name);
+    const unread = smsgs.filter(m=>m.direction==='inbound').length;
+    return `<div class="conv-item" id="conv-${sender}" onclick="openChat('${sender}')">
+      <div class="conv-av" style="background:${col}">${ini}</div>
+      <div style="flex:1;min-width:0"><div class="conv-name">${name}</div><div class="conv-preview">${last.message||''}</div></div>
+      <div style="flex-shrink:0;text-align:right"><div class="conv-time">${timeAgo(last.created_at)}</div>${unread?`<div class="conv-unread">${unread}</div>`:''}</div>
+    </div>`;
+  }).join('');
+}
+ 
+function openChat(sender) {
+  activeContact = sender;
+  document.querySelectorAll('.conv-item').forEach(i=>i.classList.remove('active'));
+  const el = document.getElementById(`conv-${sender}`);
+  if (el) el.classList.add('active');
+  const msgs = allMessages.filter(m=>m.sender===sender||m.recipient===sender);
+  const last = msgs[msgs.length-1];
+  const name = last?.profile_name || sender || 'Unknown';
+  const ini = initialsFor(name); const col = colorFor(name);
+  const chatArea = document.getElementById('chatArea');
+  chatArea.innerHTML = `
+    <div class="chat-hdr">
+      <div class="chat-hdr-av" style="background:${col}">${ini}</div>
+      <div><div class="chat-hdr-name">${name}</div><div class="chat-hdr-status">● ${sender}</div></div>
+      <div class="chat-hdr-actions">
+        <div class="chat-hdr-btn" title="Toggle Bot" onclick="toggleChatBtn(this,'Bot')" title="Bot Mode"><i class="fas fa-robot"></i></div>
+        <div class="chat-hdr-btn" title="Assign Agent" onclick="showToast('Assigned to agent','success')"><i class="fas fa-user-headset"></i></div>
+        <div class="chat-hdr-btn" title="Mark Resolved" onclick="markResolved(this)"><i class="fas fa-check-double"></i></div>
+        <div class="chat-hdr-btn" title="More Options" onclick="toggleChatBtn(this,'Options')"><i class="fas fa-ellipsis-v"></i></div>
+      </div>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      ${msgs.length ? msgs.map(m => {
+        const isOut = m.direction === 'outbound';
+        const t = new Date(m.created_at).toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'});
+        if (isOut) return `<div style="align-self:flex-end"><div class="msg-label"><i class="fas fa-user"></i> You</div><div class="msg msg-bot">${m.message||''}<div class="msg-time">${t}</div></div></div>`;
+        return `<div class="msg msg-in">${m.message||''}<div class="msg-time">${t}</div></div>`;
+      }).join('') : '<div style="text-align:center;color:var(--text-muted);font-size:.8rem;padding:2rem">No messages in this thread yet</div>'}
+    </div>
+    <div class="chat-input-bar">
+      <input class="chat-input" type="text" placeholder="Type a message..." id="chatInput" onkeypress="if(event.key==='Enter')sendMsg()">
+      <div class="tb-icon-btn" style="flex-shrink:0;cursor:pointer" title="Attach file" onclick="showToast('File attachment coming soon','info')"><i class="fas fa-paperclip"></i></div>
+      <button class="chat-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>`;
+  const cm = document.getElementById('chatMsgs');
+  if (cm) cm.scrollTop = cm.scrollHeight;
+}
+ 
+function toggleChatBtn(el, name) {
+  el.classList.toggle('active-btn');
+  showToast(`${name} ${el.classList.contains('active-btn') ? 'enabled' : 'disabled'}`, 'info');
+}
+ 
+function markResolved(el) {
+  el.classList.add('active-btn');
+  showToast('Conversation marked as resolved ✓', 'success');
+}
+ 
+async function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const val = input.value.trim();
+  if (!val || !activeContact) return;
+  input.value = '';
+  const msgs = document.getElementById('chatMsgs');
+  const t = new Date().toLocaleTimeString('en-ZA',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.style.alignSelf = 'flex-end';
+  div.innerHTML = `<div class="msg-label"><i class="fas fa-user"></i> You</div><div class="msg msg-bot">${val}<div class="msg-time">${t} <i class="fas fa-clock" style="font-size:.55rem;opacity:.5"></i></div></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  try {
+    await fetch(`${API}/whatsapp/send?to=${activeContact}&message=${encodeURIComponent(val)}`, { method:'POST' });
+  } catch(e) {}
+}
+ 
+function filterTab(el, type) {
+  document.querySelectorAll('.conv-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  if (type==='all') renderConvList(allMessages);
+  else renderConvList(allMessages.filter(m=>m.direction===type));
+}
+ 
+function filterConvs(q) {
+  const filtered = allMessages.filter(m=>(m.message||'').toLowerCase().includes(q.toLowerCase())||(m.sender||'').includes(q)||(m.profile_name||'').toLowerCase().includes(q.toLowerCase()));
+  renderConvList(filtered);
+}
+ 
+// ─── CONTACTS ───
+async function loadContacts() {
+  if (localContacts.length) { renderContacts(localContacts); return; }
+  const tbody = document.getElementById('contactsTable');
+  tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem;text-align:center;color:#6b7a99;font-size:.82rem">Loading contacts...</td></tr>';
+  try {
+    const res = await fetch(API + '/contacts');
+    if (!res.ok) throw new Error();
+    const contacts = await res.json();
+    localContacts = contacts;
+    renderContacts(contacts);
+  } catch(e) {
+    tbody.innerHTML = '<tr><td colspan="5" style="padding:1.5rem;text-align:center;color:#6b7a99;font-size:.82rem">No contacts yet.<br><small style="margin-top:.3rem;display:block">Add your first contact using the button above.</small></td></tr>';
+  }
+}
+ 
+function renderContacts(contacts) {
+  const tbody = document.getElementById('contactsTable');
+  if (!contacts.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="padding:1.5rem;text-align:center;color:#6b7a99;font-size:.82rem">No contacts yet.<br><small style="margin-top:.3rem;display:block">Add your first contact using the button above.</small></td></tr>';
+    return;
+  }
+  tbody.innerHTML = contacts.map(c => {
+    const name = c.name || c.full_name || 'Unknown';
+    const phone = c.phone || c.phone_number || c.whatsapp_number || '';
+    const tag = c.tag || c.segment || 'Customer';
+    const lastChat = c.last_interaction_at || c.created_at || '';
+    const status = c.status || 'Active';
+    return `<tr style="border-bottom:1px solid var(--border)">
+      <td style="padding:.65rem 1rem">${name}</td>
+      <td style="padding:.65rem 1rem">${phone}</td>
+      <td style="padding:.65rem 1rem;font-size:.75rem"><span style="padding:.15rem .6rem;border-radius:999px;background:var(--blue-light);color:var(--blue);font-weight:600">${tag}</span></td>
+      <td style="padding:.65rem 1rem;font-size:.78rem;color:var(--text-muted)">${lastChat ? new Date(lastChat).toLocaleDateString('en-ZA') : '—'}</td>
+      <td style="padding:.65rem 1rem;font-size:.78rem;color:var(--green)">${status}</td>
+    </tr>`;
+  }).join('');
+}
+ 
+// ─── CHARTS ───
+let chartsInited = false;
+let analyticsInited = false;
+ 
+function initCharts() {
+  if (chartsInited) return;
+  chartsInited = true;
+  const blue='#0967d2', cyan='#22c9d8', green='#059669';
+  const baseCfg = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{grid:{color:'#f0f2f5'},ticks:{font:{size:11}}}} };
+  new Chart(document.getElementById('msgChart'), {
+    type:'line',
+    data:{ labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets:[{data:[12,8,19,7,24,11,6],borderColor:blue,backgroundColor:'rgba(9,103,210,.08)',borderWidth:2.5,pointBackgroundColor:blue,pointRadius:4,fill:true,tension:.4}] },
+    options:baseCfg
+  });
+}
+ 
+function initAnalyticsCharts() {
+  if (analyticsInited) return;
+  analyticsInited = true;
+  const blue='#0967d2', cyan='#22c9d8', green='#059669';
+  const baseCfg = { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{grid:{color:'#f0f2f5'},ticks:{font:{size:11}}}} };
+  new Chart(document.getElementById('trendChart'), {
+    type:'bar',
+    data:{ labels:['Nov','Dec','Jan','Feb','Mar','Apr'], datasets:[{data:[42,87,63,110,95,138],backgroundColor:blue,borderRadius:6}] },
+    options:baseCfg
+  });
+  new Chart(document.getElementById('responseChart'), {
+    type:'doughnut',
+    data:{ labels:['<1s','1-2s','2-5s','>5s'], datasets:[{data:[70,20,8,2],backgroundColor:[green,blue,cyan,'#d97706'],borderWidth:0}] },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}}}
+  });
+  new Chart(document.getElementById('hourlyChart'), {
+    type:'bar',
+    data:{ labels:Array.from({length:24},(_,i)=>`${i}:00`), datasets:[{data:[2,1,0,0,1,3,8,14,22,19,17,21,18,15,20,16,12,9,7,5,4,3,2,1],backgroundColor:blue,borderRadius:4}] },
+    options:baseCfg
+  });
+}
+initCharts();
+ 
+// ─── INIT ───
+(async function init() {
+  try {
+    const res = await fetch(`${API}/whatsapp/messages/inbound`);
+    if (res.ok) { allMessages = await res.json(); updateStats(allMessages); }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
+ 

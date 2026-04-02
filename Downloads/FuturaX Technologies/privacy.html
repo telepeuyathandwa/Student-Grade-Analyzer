@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #eef1f6;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --green: #059669;
+  --green-light: #dcfce7;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--text-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex; align-items: center; padding: 0 5vw;
+}
+.nav-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; text-decoration: none; }
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a { display: block; padding: .5rem .95rem; font-size: .875rem; font-weight: 500; color: var(--text-body); text-decoration: none; border-radius: 6px; transition: color .2s, background .2s; }
+.nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.btn-ghost { background: none; border: none; font-family: inherit; font-size: .875rem; font-weight: 500; color: var(--text-body); padding: .5rem .9rem; border-radius: 6px; cursor: pointer; transition: background .2s, color .2s; }
+.btn-ghost:hover { background: var(--light-gray); color: var(--text-dark); }
+.btn-nav-primary { background: var(--blue); color: var(--white); border: none; border-radius: 6px; padding: .55rem 1.25rem; font-family: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 2px 8px rgba(9,103,210,.25); }
+.btn-nav-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.page-hero {
+  padding: 120px 5vw 72px;
+  background: var(--white);
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 1000px; height: 600px;
+  background: radial-gradient(ellipse at center, #dbeafe 0%, #eff6ff 40%, transparent 70%);
+  pointer-events: none;
+}
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, #c7d9f0 1px, transparent 1px);
+  background-size: 32px 32px; opacity: .18; pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 280px; align-items: start; gap: 3rem; }
+.hero-pills { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.pill { display: inline-flex; align-items: center; gap: .4rem; background: var(--blue-light); border: 1px solid #bee3f8; color: var(--blue); border-radius: 100px; padding: .3rem .85rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pill.green { background: var(--green-light); border-color: #bbf7d0; color: var(--green); }
+.page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.04em; color: var(--text-dark); line-height: 1.1; margin-bottom: 1rem; }
+.page-hero h1 span { color: var(--blue); }
+.page-hero p { font-size: 1rem; color: var(--text-muted); line-height: 1.8; max-width: 580px; margin-bottom: 2rem; }
+.date-badge { display: inline-flex; align-items: center; gap: .6rem; background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: .65rem 1.1rem; font-size: .8rem; color: var(--text-muted); font-weight: 500; }
+.date-badge strong { color: var(--text-dark); }
+
+/* Summary chips row */
+.summary-strip { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+.summary-chip { display: flex; align-items: center; gap: .5rem; background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: .6rem 1rem; font-size: .78rem; font-weight: 600; color: var(--text-dark); box-shadow: 0 2px 8px rgba(15,23,41,.04); }
+.summary-chip .chip-ico { width: 26px; height: 26px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: .85rem; flex-shrink: 0; }
+.chip-ico.blue { background: var(--blue-light); }
+.chip-ico.green { background: var(--green-light); }
+.chip-ico.amber { background: var(--amber-light); }
+
+/* TOC card */
+.toc-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 1.75rem; position: sticky; top: 88px; box-shadow: 0 4px 24px rgba(15,23,41,.06); }
+.toc-card h3 { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: .15rem; }
+.toc-list a { display: flex; align-items: center; gap: .6rem; padding: .45rem .7rem; font-size: .8rem; font-weight: 500; color: var(--text-muted); text-decoration: none; border-radius: 8px; transition: all .2s; line-height: 1.35; }
+.toc-list a:hover { background: var(--blue-light); color: var(--blue); }
+.toc-num { font-size: .65rem; font-weight: 800; color: var(--blue); background: var(--blue-light); border: 1px solid #bee3f8; min-width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* ── PAGE LAYOUT ── */
+.page-layout { max-width: 1280px; margin: 0 auto; padding: 0 5vw 96px; display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: start; }
+.page-content { min-width: 0; }
+.divider { height: 1px; background: var(--border); margin: 0 5vw; }
+
+/* ── SECTIONS ── */
+.policy-section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+.policy-section:last-child { border-bottom: none; }
+.section-eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .5rem; }
+.section-badge { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: var(--blue); color: #fff; border-radius: 9px; font-size: .75rem; font-weight: 800; margin-bottom: 1rem; }
+.policy-section h2 { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; margin-bottom: 1.1rem; line-height: 1.25; }
+.policy-section p { font-size: .93rem; color: var(--text-body); line-height: 1.85; margin-bottom: 1rem; }
+.policy-section p:last-child { margin-bottom: 0; }
+.policy-section a { color: var(--blue); text-decoration: none; font-weight: 500; }
+.policy-section a:hover { text-decoration: underline; }
+
+/* Lists */
+.policy-section ul, .policy-section ol { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .6rem; margin: 1rem 0; }
+.policy-section li { display: flex; align-items: flex-start; gap: .75rem; font-size: .9rem; color: var(--text-body); line-height: 1.7; }
+.li-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: .58rem; }
+.li-green { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: .58rem; }
+
+/* Sub-heading */
+.sub-heading { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin: 1.5rem 0 .6rem; letter-spacing: -.01em; }
+
+/* Cards */
+.info-card { background: var(--blue-light); border: 1px solid #bee3f8; border-radius: 14px; padding: 1.4rem 1.6rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+.info-card .ico { font-size: 1.2rem; flex-shrink: 0; margin-top: .05rem; }
+.info-card p { font-size: .88rem; color: var(--text-body); line-height: 1.75; margin: 0; }
+.info-card strong { color: var(--blue); }
+
+.green-card { background: var(--green-light); border: 1px solid #bbf7d0; border-radius: 14px; padding: 1.4rem 1.6rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+.green-card p { font-size: .88rem; color: #065f46; line-height: 1.75; margin: 0; }
+
+.warn-card { background: var(--amber-light); border: 1px solid #fde68a; border-radius: 14px; padding: 1.4rem 1.6rem; margin: 1.5rem 0; display: flex; gap: 1rem; align-items: flex-start; }
+.warn-card p { font-size: .88rem; color: #92400e; line-height: 1.75; margin: 0; }
+
+/* Rights grid */
+.rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+.right-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem; transition: border-color .2s, box-shadow .2s; }
+.right-card:hover { border-color: #bee3f8; box-shadow: 0 4px 16px rgba(9,103,210,.07); }
+.right-card .rc-ico { font-size: 1.3rem; margin-bottom: .65rem; }
+.right-card h4 { font-size: .88rem; font-weight: 700; color: var(--text-dark); margin-bottom: .35rem; }
+.right-card p { font-size: .8rem; color: var(--text-muted); line-height: 1.65; margin: 0; }
+
+/* Data table */
+.data-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.data-table thead { background: var(--off-white); }
+.data-table thead th { padding: .85rem 1.1rem; font-size: .78rem; font-weight: 700; color: var(--text-muted); text-align: left; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+.data-table tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
+.data-table tbody tr:last-child { border-bottom: none; }
+.data-table tbody tr:hover { background: var(--off-white); }
+.data-table td { padding: .85rem 1.1rem; font-size: .85rem; color: var(--text-body); vertical-align: top; line-height: 1.6; }
+.data-table td:first-child { font-weight: 600; color: var(--text-dark); }
+
+/* Contact table */
+.contact-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.contact-table tr { border-bottom: 1px solid var(--border); }
+.contact-table tr:last-child { border-bottom: none; }
+.contact-table td { padding: .9rem 1.25rem; font-size: .88rem; }
+.contact-table td:first-child { font-weight: 600; color: var(--text-dark); width: 180px; background: var(--off-white); }
+.contact-table a { color: var(--blue); text-decoration: none; }
+.contact-table a:hover { text-decoration: underline; }
+
+/* ── FOOTER ── */
+footer { background: var(--text-dark); color: rgba(255,255,255,.85); padding: 3rem 5vw; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+.fl-logo { font-size: 1.2rem; font-weight: 800; color: #fff; }
+.fl-logo span { color: #60a5fa; }
+.fl-links { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+.fl-links a { font-size: .83rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+.fl-links a:hover { color: #fff; }
+
+@media (max-width: 960px) {
+  .hero-inner, .page-layout { grid-template-columns: 1fr; }
+  .toc-card { display: none; }
+  .nav-links { display: none; }
+  .rights-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .summary-strip { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index-2.html">Futura<span>X</span> Technologies</a>
+    <ul class="nav-links">
+      <li><a href="index-2.html#about">About</a></li>
+      <li><a href="index-2.html#vision">Vision</a></li>
+      <li><a href="index-2.html#solution">Solutions</a></li>
+      <li><a href="index-2.html#why">Why Us</a></li>
+      <li><a href="pricing-details.html">Pricing</a></li>
+      <li><a href="index-2.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-ghost" onclick="location.href='signin-3.html'">Sign in</button>
+      <button class="btn-nav-primary" onclick="location.href='signup-4.html'">Get Started</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-glow"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pills">
+        <span class="pill"><i class="fas fa-shield-halved"></i>&nbsp; Privacy Policy</span>
+        <span class="pill green"><i class="fas fa-check-circle"></i>&nbsp; POPIA Compliant</span>
+        <span class="pill"><i class="fas fa-flag"></i>&nbsp; South Africa</span>
+      </div>
+      <h1>Your Privacy <span>Matters</span> to Us</h1>
+      <p>FuturaX Technologies is committed to protecting your personal information. This Privacy Policy explains what data we collect, why we collect it, how we use it, and the rights you have under South African law — including POPIA.</p>
+      <div class="date-badge">
+        <i class="fas fa-calendar-check" style="color:var(--blue)"></i>
+        <span>Effective: <strong>1 January 2026</strong> &nbsp;·&nbsp; Last updated: <strong>26 March 2026</strong></span>
+      </div>
+      <div class="summary-strip">
+        <div class="summary-chip"><div class="chip-ico blue">🔒</div> We never sell your data</div>
+        <div class="summary-chip"><div class="chip-ico green">✅</div> Full POPIA compliance</div>
+        <div class="summary-chip"><div class="chip-ico blue">🛡️</div> SSL encrypted storage</div>
+        <div class="summary-chip"><div class="chip-ico amber">📋</div> 15 clear sections</div>
+      </div>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc-card">
+      <h3><i class="fas fa-list-ul" style="color:var(--blue)"></i> Contents</h3>
+      <ul class="toc-list">
+        <li><a href="#who-we-are"><span class="toc-num">1</span> Who We Are</a></li>
+        <li><a href="#what-we-collect"><span class="toc-num">2</span> What We Collect</a></li>
+        <li><a href="#how-we-collect"><span class="toc-num">3</span> How We Collect It</a></li>
+        <li><a href="#why-we-process"><span class="toc-num">4</span> Why We Process Data</a></li>
+        <li><a href="#how-we-use"><span class="toc-num">5</span> How We Use It</a></li>
+        <li><a href="#sharing"><span class="toc-num">6</span> Sharing Your Data</a></li>
+        <li><a href="#whatsapp-data"><span class="toc-num">7</span> WhatsApp &amp; RoboX Data</a></li>
+        <li><a href="#retention"><span class="toc-num">8</span> Data Retention</a></li>
+        <li><a href="#your-rights"><span class="toc-num">9</span> Your POPIA Rights</a></li>
+        <li><a href="#cookies"><span class="toc-num">10</span> Cookies &amp; Tracking</a></li>
+        <li><a href="#security"><span class="toc-num">11</span> Security</a></li>
+        <li><a href="#children"><span class="toc-num">12</span> Children's Privacy</a></li>
+        <li><a href="#transfers"><span class="toc-num">13</span> Cross-Border Transfers</a></li>
+        <li><a href="#changes"><span class="toc-num">14</span> Policy Changes</a></li>
+        <li><a href="#contact-io"><span class="toc-num">15</span> Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAGE LAYOUT -->
+<div class="page-layout">
+  <div class="page-content">
+
+    <!-- 1. Who We Are -->
+    <div class="policy-section" id="who-we-are">
+      <div class="section-eyebrow">Section 01</div>
+      <div class="section-badge">1</div>
+      <h2>Who We Are</h2>
+      <p>This Privacy Policy is published by <strong>FuturaX Technologies</strong>, a company registered in the Republic of South Africa and a subsidiary of <strong>Miracle Vision Holdings</strong>. For the purposes of POPIA, FuturaX Technologies is the <strong>Responsible Party</strong> — meaning we determine the purpose and means of processing your personal information.</p>
+      <table class="contact-table">
+        <tr><td>Responsible Party</td><td>FuturaX Technologies — A Miracle Vision Holdings Company</td></tr>
+        <tr><td>Registered Address</td><td>Pretoria, Gauteng, Republic of South Africa</td></tr>
+        <tr><td>Email</td><td><a href="mailto:hello@futurax.co.za">hello@futurax.co.za</a></td></tr>
+        <tr><td>Telephone</td><td><a href="tel:+27100146131">+27 (0) 10 014 6131</a></td></tr>
+        <tr><td>WhatsApp</td><td><a href="https://wa.me/27500233610" target="_blank">+27 (0) 50 023 3610</a></td></tr>
+      </table>
+    </div>
+
+    <!-- 2. What We Collect -->
+    <div class="policy-section" id="what-we-collect">
+      <div class="section-eyebrow">Section 02</div>
+      <div class="section-badge">2</div>
+      <h2>What Personal Information We Collect</h2>
+      <p>We collect only the minimum personal information necessary to provide our services. The categories of information we may collect are described below.</p>
+
+      <div class="sub-heading">Account &amp; Identity Information</div>
+      <ul>
+        <li><span class="li-dot"></span>Full name, email address, and password (hashed — never stored in plain text)</li>
+        <li><span class="li-dot"></span>Business name, business address, and industry type</li>
+        <li><span class="li-dot"></span>WhatsApp Business phone number(s) connected to the RoboX platform</li>
+      </ul>
+
+      <div class="sub-heading">Billing &amp; Payment Information</div>
+      <ul>
+        <li><span class="li-dot"></span>Subscription plan selected and billing cycle</li>
+        <li><span class="li-dot"></span>Payment method details — processed securely by our payment provider (we do not store full card numbers)</li>
+        <li><span class="li-dot"></span>Transaction history and invoice records</li>
+      </ul>
+
+      <div class="sub-heading">Platform Usage Data</div>
+      <ul>
+        <li><span class="li-dot"></span>Number of conversations, messages sent and received, bot flow interactions</li>
+        <li><span class="li-dot"></span>Login activity, session timestamps, and IP addresses</li>
+        <li><span class="li-dot"></span>Feature usage within the dashboard (analytics, broadcasts, templates, etc.)</li>
+      </ul>
+
+      <div class="sub-heading">End-Customer Data (via RoboX)</div>
+      <p>When you use the RoboX platform to communicate with your customers on WhatsApp, we process the following on your behalf as a <strong>data operator</strong>:</p>
+      <ul>
+        <li><span class="li-dot"></span>Phone numbers of your customers who message your WhatsApp number</li>
+        <li><span class="li-dot"></span>Message content exchanged between your business and your customers</li>
+        <li><span class="li-dot"></span>Customer profile names as provided by WhatsApp</li>
+      </ul>
+      <div class="info-card">
+        <span class="ico">ℹ️</span>
+        <p><strong>Important:</strong> As a FuturaX client, you are the Responsible Party for your customers' data processed through RoboX. You are responsible for ensuring your customers are aware that their messages may be processed by an automated platform.</p>
+      </div>
+    </div>
+
+    <!-- 3. How We Collect -->
+    <div class="policy-section" id="how-we-collect">
+      <div class="section-eyebrow">Section 03</div>
+      <div class="section-badge">3</div>
+      <h2>How We Collect Information</h2>
+      <p>We collect personal information through the following means:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Method</th><th>What is collected</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sign-up &amp; onboarding forms</td><td>Name, email, business details, phone number, plan selection</td></tr>
+          <tr><td>Payment checkout</td><td>Billing details passed securely to our payment provider</td></tr>
+          <tr><td>Dashboard interactions</td><td>Usage events, feature clicks, session data</td></tr>
+          <tr><td>WhatsApp Cloud API</td><td>Inbound/outbound messages from your connected WhatsApp number</td></tr>
+          <tr><td>Browser cookies &amp; local storage</td><td>Session tokens, preferences, analytics (see Section 10)</td></tr>
+          <tr><td>Support communications</td><td>Content of emails, chats, or calls with our support team</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4. Why We Process -->
+    <div class="policy-section" id="why-we-process">
+      <div class="section-eyebrow">Section 04</div>
+      <div class="section-badge">4</div>
+      <h2>Lawful Basis for Processing</h2>
+      <p>Under POPIA, we are required to have a lawful ground (justification condition) for every instance of personal information processing. We rely on the following grounds:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lawful Basis</th><th>When we rely on it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Contractual necessity</td><td>Processing required to deliver the services you subscribed to</td></tr>
+          <tr><td>Consent</td><td>Marketing emails, optional analytics tracking, cookie consent</td></tr>
+          <tr><td>Legitimate interest</td><td>Security monitoring, fraud prevention, product improvement</td></tr>
+          <tr><td>Legal obligation</td><td>Tax records, compliance with POPIA, court orders, or regulatory requests</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 5. How We Use -->
+    <div class="policy-section" id="how-we-use">
+      <div class="section-eyebrow">Section 05</div>
+      <div class="section-badge">5</div>
+      <h2>How We Use Your Information</h2>
+      <p>We use the personal information we collect strictly for the following purposes:</p>
+      <ul>
+        <li><span class="li-dot"></span><strong>Service delivery:</strong> To create and manage your account, provision your WhatsApp numbers, and operate the RoboX bot on your behalf.</li>
+        <li><span class="li-dot"></span><strong>Billing &amp; subscriptions:</strong> To process payments, issue invoices, and manage plan upgrades or downgrades.</li>
+        <li><span class="li-dot"></span><strong>Customer support:</strong> To respond to your queries, resolve technical issues, and improve our service.</li>
+        <li><span class="li-dot"></span><strong>Platform analytics:</strong> To generate usage dashboards and reports for your business within the RoboX dashboard.</li>
+        <li><span class="li-dot"></span><strong>Security &amp; fraud prevention:</strong> To detect, prevent, and address technical issues or abusive behaviour.</li>
+        <li><span class="li-dot"></span><strong>Legal compliance:</strong> To comply with applicable South African laws and respond to lawful requests from authorities.</li>
+        <li><span class="li-dot"></span><strong>Marketing communications</strong> (with your consent only): Service updates, feature announcements, and offers — you may unsubscribe at any time.</li>
+      </ul>
+      <div class="green-card">
+        <span class="ico">✅</span>
+        <p>We will <strong>never</strong> use your personal information or your customers' data for purposes other than those listed above, and we will <strong>never sell</strong> personal information to third parties under any circumstances.</p>
+      </div>
+    </div>
+
+    <!-- 6. Sharing -->
+    <div class="policy-section" id="sharing">
+      <div class="section-eyebrow">Section 06</div>
+      <div class="section-badge">6</div>
+      <h2>Sharing Your Personal Information</h2>
+      <p>We do not sell, trade, or rent your personal information. We may share it only in the following limited circumstances:</p>
+
+      <div class="sub-heading">Service Providers (Operators)</div>
+      <p>We engage trusted third-party service providers who process data on our behalf, bound by contractual data processing agreements:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Provider Type</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Meta / WhatsApp Cloud API</td><td>Delivery of WhatsApp messages via the RoboX platform</td></tr>
+          <tr><td>Payment Processor (e.g. Paystack/Stripe)</td><td>Secure processing of subscription payments</td></tr>
+          <tr><td>Cloud Hosting Provider</td><td>Secure storage and delivery of platform infrastructure</td></tr>
+          <tr><td>Email Service Provider</td><td>Transactional emails (receipts, onboarding, alerts)</td></tr>
+          <tr><td>Analytics Tools</td><td>Aggregated, anonymised platform usage analytics</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-heading">Legal Disclosures</div>
+      <p>We may disclose your information where required by law, including to comply with a legal obligation, court order, or request from a competent South African authority — including the Information Regulator.</p>
+
+      <div class="sub-heading">Business Transfers</div>
+      <p>In the event of a merger, acquisition, or sale of company assets, personal information may be transferred as a business asset, subject to the same protections afforded under this Privacy Policy.</p>
+    </div>
+
+    <!-- 7. WhatsApp & RoboX Data -->
+    <div class="policy-section" id="whatsapp-data">
+      <div class="section-eyebrow">Section 07</div>
+      <div class="section-badge">7</div>
+      <h2>WhatsApp &amp; RoboX Message Data</h2>
+      <p>The RoboX platform operates through the <strong>WhatsApp Business Cloud API</strong> provided by Meta Platforms, Inc. When your customers message your business on WhatsApp, those messages are routed through Meta's infrastructure and processed by RoboX to generate automated responses.</p>
+      <ul>
+        <li><span class="li-dot"></span>Message content is stored encrypted and used solely to deliver bot responses and populate your analytics dashboard.</li>
+        <li><span class="li-dot"></span>Conversation data is retained for the period specified in your plan or as set in your dashboard retention settings.</li>
+        <li><span class="li-dot"></span>You can export or delete conversation logs at any time from your dashboard.</li>
+        <li><span class="li-dot"></span>FuturaX staff do not read customer conversation content unless you explicitly request technical support assistance.</li>
+      </ul>
+      <div class="info-card">
+        <span class="ico">📱</span>
+        <p>Use of WhatsApp through RoboX is also governed by <a href="https://www.whatsapp.com/legal/business-policy" target="_blank"><strong>WhatsApp's Business Policy</strong></a> and Meta's <a href="https://www.facebook.com/privacy/policy/" target="_blank"><strong>Privacy Policy</strong></a>. As a platform operator, you are responsible for ensuring your WhatsApp messaging complies with these policies.</p>
+      </div>
+    </div>
+
+    <!-- 8. Retention -->
+    <div class="policy-section" id="retention">
+      <div class="section-eyebrow">Section 08</div>
+      <div class="section-badge">8</div>
+      <h2>Data Retention</h2>
+      <p>We retain personal information only for as long as necessary to fulfil the purposes for which it was collected, or as required by law. Our retention periods are as follows:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Data Type</th><th>Retention Period</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Account &amp; profile data</td><td>Duration of your account + 12 months after closure</td></tr>
+          <tr><td>Billing &amp; transaction records</td><td>5 years (as required by SA tax law)</td></tr>
+          <tr><td>WhatsApp conversation logs</td><td>90 days (Starter) · 12 months (Business) · Custom (Enterprise)</td></tr>
+          <tr><td>Platform usage analytics</td><td>24 months, then anonymised and aggregated</td></tr>
+          <tr><td>Support communications</td><td>24 months after ticket resolution</td></tr>
+          <tr><td>Server &amp; access logs</td><td>90 days for security review purposes</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem">You may request early deletion of your data at any time, subject to legal retention obligations. See Section 9 for your rights.</p>
+    </div>
+
+    <!-- 9. Your Rights -->
+    <div class="policy-section" id="your-rights">
+      <div class="section-eyebrow">Section 09</div>
+      <div class="section-badge">9</div>
+      <h2>Your Rights Under POPIA</h2>
+      <p>As a data subject under the Protection of Personal Information Act (POPIA), you have the following rights in relation to your personal information:</p>
+      <div class="rights-grid">
+        <div class="right-card">
+          <div class="rc-ico">📋</div>
+          <h4>Right to Access</h4>
+          <p>Request a copy of the personal information we hold about you at any time.</p>
+        </div>
+        <div class="right-card">
+          <div class="rc-ico">✏️</div>
+          <h4>Right to Correction</h4>
+          <p>Request that we correct inaccurate or outdated personal information.</p>
+        </div>
+        <div class="right-card">
+          <div class="rc-ico">🗑️</div>
+          <h4>Right to Deletion</h4>
+          <p>Request that we delete your personal information where there is no lawful reason to retain it.</p>
+        </div>
+        <div class="right-card">
+          <div class="rc-ico">🚫</div>
+          <h4>Right to Object</h4>
+          <p>Object to the processing of your personal information for direct marketing or profiling purposes.</p>
+        </div>
+        <div class="right-card">
+          <div class="rc-ico">📦</div>
+          <h4>Right to Portability</h4>
+          <p>Request your personal information in a structured, machine-readable format for transfer to another service.</p>
+        </div>
+        <div class="right-card">
+          <div class="rc-ico">⚖️</div>
+          <h4>Right to Complain</h4>
+          <p>Lodge a complaint with the <a href="https://www.justice.gov.za/inforeg/" target="_blank">Information Regulator of South Africa</a> if you believe your rights have been violated.</p>
+        </div>
+      </div>
+      <div class="info-card" style="margin-top:1.5rem">
+        <span class="ico">📧</span>
+        <p>To exercise any of your rights, contact our Information Officer at <strong><a href="mailto:hello@futurax.co.za">hello@futurax.co.za</a></strong>. We will respond within <strong>30 days</strong> in accordance with POPIA requirements.</p>
+      </div>
+    </div>
+
+    <!-- 10. Cookies -->
+    <div class="policy-section" id="cookies">
+      <div class="section-eyebrow">Section 10</div>
+      <div class="section-badge">10</div>
+      <h2>Cookies &amp; Tracking Technologies</h2>
+      <p>Our website and platform use cookies and similar tracking technologies to improve your experience. The types of cookies we use are:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Cookie Type</th><th>Purpose</th><th>Can you opt out?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Strictly Necessary</td><td>Authentication, session management, security tokens</td><td>No — required for the platform to function</td></tr>
+          <tr><td>Functional</td><td>Remember your preferences (language, billing cycle toggle)</td><td>Yes — via browser settings</td></tr>
+          <tr><td>Analytics</td><td>Aggregated, anonymised usage data to improve the platform</td><td>Yes — on cookie consent banner</td></tr>
+          <tr><td>Marketing</td><td>Relevant ads on third-party platforms (only if consented)</td><td>Yes — on cookie consent banner</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem">You can manage your cookie preferences at any time through the cookie settings banner on our website, or through your browser settings.</p>
+    </div>
+
+    <!-- 11. Security -->
+    <div class="policy-section" id="security">
+      <div class="section-eyebrow">Section 11</div>
+      <div class="section-badge">11</div>
+      <h2>Security of Your Data</h2>
+      <p>FuturaX Technologies implements appropriate technical and organisational measures to protect your personal information against unauthorised access, disclosure, alteration, or destruction. These measures include:</p>
+      <ul>
+        <li><span class="li-green"></span>TLS/SSL encryption for all data transmitted to and from the platform</li>
+        <li><span class="li-green"></span>AES-256 encryption for data stored at rest</li>
+        <li><span class="li-green"></span>Bcrypt hashing for all stored passwords</li>
+        <li><span class="li-green"></span>JWT-based authentication with short expiry windows</li>
+        <li><span class="li-green"></span>Role-based access controls limiting staff access to personal data</li>
+        <li><span class="li-green"></span>Regular security audits and penetration testing</li>
+        <li><span class="li-green"></span>Multi-factor authentication available for all dashboard accounts</li>
+      </ul>
+      <div class="warn-card">
+        <span class="ico">⚠️</span>
+        <p>While we take every reasonable precaution, no method of internet transmission or electronic storage is 100% secure. In the event of a data breach that affects your personal information, we will notify you and the Information Regulator as required by POPIA within 72 hours of becoming aware of the breach.</p>
+      </div>
+    </div>
+
+    <!-- 12. Children -->
+    <div class="policy-section" id="children">
+      <div class="section-eyebrow">Section 12</div>
+      <div class="section-badge">12</div>
+      <h2>Children's Privacy</h2>
+      <p>The FuturaX platform and RoboX services are intended solely for use by businesses and individuals who are <strong>18 years of age or older</strong>. We do not knowingly collect personal information from anyone under the age of 18.</p>
+      <p>If you are a parent or guardian and believe your child has provided personal information to FuturaX, please contact us immediately at <a href="mailto:hello@futurax.co.za">hello@futurax.co.za</a> and we will promptly delete such information from our records.</p>
+    </div>
+
+    <!-- 13. Transfers -->
+    <div class="policy-section" id="transfers">
+      <div class="section-eyebrow">Section 13</div>
+      <div class="section-badge">13</div>
+      <h2>Cross-Border Data Transfers</h2>
+      <p>Some of our third-party service providers — including Meta (WhatsApp Cloud API) and cloud hosting infrastructure — may be located outside of South Africa. Where personal information is transferred across borders, we ensure that such transfers comply with Section 72 of POPIA, which requires that the recipient country provides adequate protection for personal information, or that appropriate safeguards are in place.</p>
+      <div class="info-card">
+        <span class="ico">🌍</span>
+        <p>All cross-border data transfers are governed by written data processing agreements with our service providers that meet POPIA's requirements for transborder information flows.</p>
+      </div>
+    </div>
+
+    <!-- 14. Changes -->
+    <div class="policy-section" id="changes">
+      <div class="section-eyebrow">Section 14</div>
+      <div class="section-badge">14</div>
+      <h2>Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or for other operational reasons. The "Last Updated" date at the top of this page will always reflect the most recent revision.</p>
+      <p>For material changes that significantly affect how we process your personal information, we will notify you by:</p>
+      <ul>
+        <li><span class="li-dot"></span>Sending an email notification to your registered address, and/or</li>
+        <li><span class="li-dot"></span>Displaying a prominent in-platform notice in your dashboard.</li>
+      </ul>
+      <p>Your continued use of the FuturaX platform after any changes to this Privacy Policy constitutes your acceptance of the updated terms.</p>
+    </div>
+
+    <!-- 15. Contact -->
+    <div class="policy-section" id="contact-io">
+      <div class="section-eyebrow">Section 15</div>
+      <div class="section-badge">15</div>
+      <h2>Contact Our Information Officer</h2>
+      <p>For all privacy-related queries, data subject requests, or complaints, please contact our Information Officer using any of the details below. We are committed to resolving all requests within 30 days as required by POPIA.</p>
+      <table class="contact-table">
+        <tr><td>Organisation</td><td>FuturaX Technologies — A Miracle Vision Holdings Company</td></tr>
+        <tr><td>Information Officer</td><td>FuturaX Technologies (IO registration in progress)</td></tr>
+        <tr><td>Registered Address</td><td>Pretoria, Gauteng, Republic of South Africa</td></tr>
+        <tr><td>Privacy Email</td><td><a href="mailto:hello@futurax.co.za">hello@futurax.co.za</a></td></tr>
+        <tr><td>General Enquiries</td><td><a href="tel:+27100146131">+27 (0) 10 014 6131</a></td></tr>
+        <tr><td>WhatsApp</td><td><a href="https://wa.me/27500233610" target="_blank">+27 (0) 50 023 3610</a></td></tr>
+      </table>
+      <div class="info-card" style="margin-top:1.5rem">
+        <span class="ico">⚖️</span>
+        <p>If you are not satisfied with how we have handled your personal information, you have the right to lodge a complaint with the <strong>Information Regulator of South Africa</strong>:<br><br>
+        Website: <a href="https://www.justice.gov.za/inforeg/" target="_blank">www.justice.gov.za/inforeg</a><br>
+        Email: <a href="mailto:inforeg@justice.gov.za">inforeg@justice.gov.za</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT STICKY TOC -->
+  <div>
+    <div class="toc-card" style="display:block">
+      <h3><i class="fas fa-list-ul" style="color:var(--blue)"></i> On This Page</h3>
+      <ul class="toc-list">
+        <li><a href="#who-we-are"><span class="toc-num">1</span> Who We Are</a></li>
+        <li><a href="#what-we-collect"><span class="toc-num">2</span> What We Collect</a></li>
+        <li><a href="#how-we-collect"><span class="toc-num">3</span> How We Collect It</a></li>
+        <li><a href="#why-we-process"><span class="toc-num">4</span> Why We Process Data</a></li>
+        <li><a href="#how-we-use"><span class="toc-num">5</span> How We Use It</a></li>
+        <li><a href="#sharing"><span class="toc-num">6</span> Sharing Your Data</a></li>
+        <li><a href="#whatsapp-data"><span class="toc-num">7</span> WhatsApp &amp; RoboX</a></li>
+        <li><a href="#retention"><span class="toc-num">8</span> Data Retention</a></li>
+        <li><a href="#your-rights"><span class="toc-num">9</span> Your POPIA Rights</a></li>
+        <li><a href="#cookies"><span class="toc-num">10</span> Cookies</a></li>
+        <li><a href="#security"><span class="toc-num">11</span> Security</a></li>
+        <li><a href="#children"><span class="toc-num">12</span> Children's Privacy</a></li>
+        <li><a href="#transfers"><span class="toc-num">13</span> Cross-Border Transfers</a></li>
+        <li><a href="#changes"><span class="toc-num">14</span> Policy Changes</a></li>
+        <li><a href="#contact-io"><span class="toc-num">15</span> Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="fl-logo">Futura<span>X</span> Technologies</div>
+    <div class="fl-links">
+      <a href="index-2.html#about">About</a>
+      <a href="index-2.html#vision">Vision</a>
+      <a href="index-2.html#solution">Solutions</a>
+      <a href="index-2.html#why">Why Us</a>
+      <a href="pricing-details.html">Pricing</a>
+      <a href="index-2.html#contact">Contact</a>
+      <a href="legal-notice.html">Legal Notice</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div class="fl-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://x.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div style="width:100%; text-align:center; margin-top:50px; font-size:14px; color:#666;">
+      © 2026 FuturaX Technologies — A Miracle Vision Holdings Company. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found | FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #eef1f6;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --green: #059669;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex; align-items: center; padding: 0 5vw;
+}
+.nav-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; text-decoration: none; }
+.nav-logo span { color: var(--blue); }
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.btn-ghost { background: none; border: none; font-family: inherit; font-size: .875rem; font-weight: 500; color: var(--text-body); padding: .5rem .9rem; border-radius: 6px; cursor: pointer; transition: background .2s, color .2s; text-decoration: none; display: inline-block; }
+.btn-ghost:hover { background: var(--light-gray); color: var(--text-dark); }
+.btn-nav-primary { background: var(--blue); color: var(--white); border: none; border-radius: 6px; padding: .55rem 1.25rem; font-family: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .15s, box-shadow .2s; box-shadow: 0 2px 8px rgba(9,103,210,.25); text-decoration: none; display: inline-block; }
+.btn-nav-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+/* ── MAIN 404 ── */
+.page-wrap {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 100px 5vw 60px;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+
+/* Background glows */
+.bg-glow-1 {
+  position: absolute; top: -120px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(ellipse at center, #dbeafe 0%, #eff6ff 35%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+.bg-glow-2 {
+  position: absolute; bottom: -80px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(ellipse at center, #f0f9ff 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+.bg-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, #c7d9f0 1px, transparent 1px);
+  background-size: 32px 32px; opacity: .15; pointer-events: none; z-index: 0;
+}
+
+.content { position: relative; z-index: 1; max-width: 620px; }
+
+/* Floating 404 number */
+.num-404 {
+  font-size: clamp(7rem, 18vw, 14rem);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  line-height: 1;
+  margin-bottom: .25rem;
+  background: linear-gradient(135deg, #0967d2 0%, #22c9d8 50%, #0550a8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: floatNum 4s ease-in-out infinite;
+  position: relative;
+  display: inline-block;
+}
+@keyframes floatNum {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Robot icon inside the 0 */
+.num-404 .zero-wrap { position: relative; display: inline-block; }
+.bot-face {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -54%);
+  font-size: clamp(2rem, 5vw, 4rem);
+  animation: blink-bot 3s infinite;
+  -webkit-text-fill-color: initial;
+}
+@keyframes blink-bot { 0%,90%,100%{opacity:1} 95%{opacity:0} }
+
+/* Status badge */
+.status-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: #fef2f2; border: 1px solid #fecaca; color: #dc2626;
+  border-radius: 100px; padding: .35rem 1.1rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #dc2626; animation: blink-red 1.4s infinite; }
+@keyframes blink-red { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+h1 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 800; letter-spacing: -.04em;
+  color: var(--text-dark); line-height: 1.15;
+  margin-bottom: .85rem;
+}
+h1 span { color: var(--blue); }
+
+.sub-text {
+  font-size: 1rem; color: var(--text-muted); line-height: 1.8;
+  max-width: 480px; margin: 0 auto 2.5rem;
+}
+
+/* CTA buttons */
+.cta-row { display: flex; gap: .85rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+.btn-primary {
+  background: var(--blue); color: #fff; border: none;
+  border-radius: 10px; padding: .85rem 1.75rem;
+  font-family: inherit; font-size: .9rem; font-weight: 700;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+  transition: all .2s; box-shadow: 0 4px 18px rgba(9,103,210,.3);
+}
+.btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(9,103,210,.4); }
+.btn-outline {
+  background: transparent; color: var(--text-dark); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: .85rem 1.75rem;
+  font-family: inherit; font-size: .9rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+  transition: all .2s;
+}
+.btn-outline:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+
+/* Quick links */
+.quick-links-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+.quick-links { display: flex; gap: .65rem; justify-content: center; flex-wrap: wrap; }
+.quick-link {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: .55rem 1rem;
+  font-size: .8rem; font-weight: 600; color: var(--text-body);
+  text-decoration: none; transition: all .2s;
+  box-shadow: 0 2px 8px rgba(15,23,41,.05);
+}
+.quick-link:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(9,103,210,.1); }
+.quick-link i { font-size: .75rem; color: var(--blue); }
+
+/* Search bar */
+.search-wrap {
+  max-width: 420px; margin: 2.5rem auto 0;
+  display: flex; background: var(--off-white); border: 1.5px solid var(--border);
+  border-radius: 12px; overflow: hidden; transition: border-color .2s, box-shadow .2s;
+}
+.search-wrap:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(9,103,210,.1); }
+.search-wrap input {
+  flex: 1; background: none; border: none; outline: none;
+  padding: .8rem 1rem; font-family: inherit; font-size: .875rem; color: var(--text-dark);
+}
+.search-wrap input::placeholder { color: #aab4c8; }
+.search-wrap button {
+  background: var(--blue); color: #fff; border: none;
+  padding: .8rem 1.2rem; cursor: pointer; font-size: .85rem;
+  transition: background .2s;
+}
+.search-wrap button:hover { background: var(--blue-dark); }
+
+/* ── FOOTER ── */
+footer { background: var(--text-dark); color: rgba(255,255,255,.85); padding: 3rem 5vw; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+.fl-logo { font-size: 1.2rem; font-weight: 800; color: #fff; }
+.fl-logo span { color: #60a5fa; }
+.fl-links { display: flex; gap: 1.8rem; flex-wrap: wrap; }
+.fl-links a { font-size: .83rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color .2s; }
+.fl-links a:hover { color: #fff; }
+
+@media (max-width: 600px) {
+  .cta-row { flex-direction: column; align-items: center; }
+  .num-404 { font-size: clamp(5rem, 22vw, 8rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index-2.html">Futura<span>X</span> Technologies</a>
+    <div class="nav-right">
+      <a class="btn-ghost" href="signin-3.html">Sign in</a>
+      <a class="btn-nav-primary" href="signup-4.html">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 404 MAIN -->
+<div class="page-wrap">
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+  <div class="bg-dots"></div>
+
+  <div class="content">
+
+    <!-- Status pill -->
+    <div class="status-badge">404 Error</div>
+
+    <!-- Big floating number -->
+    <div class="num-404">
+      4<span class="zero-wrap">0<span class="bot-face">🤖</span></span>4
+    </div>
+
+    <h1>Oops! This page <span>doesn't exist</span></h1>
+    <p class="sub-text">Looks like RoboX couldn't find what you're looking for. The page may have been moved, deleted, or you might have mistyped the URL.</p>
+
+    <!-- CTAs -->
+    <div class="cta-row">
+      <a class="btn-primary" href="index-2.html">
+        <i class="fas fa-house"></i> Back to Home
+      </a>
+      <a class="btn-outline" href="contact.html">
+        <i class="fas fa-headset"></i> Contact Support
+      </a>
+    </div>
+
+    <!-- Quick links -->
+    <div class="quick-links-label">Or jump to a page</div>
+    <div class="quick-links">
+      <a class="quick-link" href="pricing-details.html"><i class="fas fa-tag"></i> Pricing</a>
+      <a class="quick-link" href="signup-4.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+      <a class="quick-link" href="signin-3.html"><i class="fas fa-right-to-bracket"></i> Sign In</a>
+      <a class="quick-link" href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      <a class="quick-link" href="legal-notice.html"><i class="fas fa-scale-balanced"></i> Legal</a>
+      <a class="quick-link" href="privacy.html"><i class="fas fa-shield-halved"></i> Privacy</a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <input type="text" placeholder="Search for something..." id="searchInput" onkeydown="handleSearch(event)">
+      <button onclick="doSearch()"><i class="fas fa-magnifying-glass"></i></button>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="fl-logo">Futura<span>X</span> Technologies</div>
+    <div class="fl-links">
+      <a href="index-2.html#about">About</a>
+      <a href="index-2.html#vision">Vision</a>
+      <a href="index-2.html#solution">Solutions</a>
+      <a href="index-2.html#why">Why Us</a>
+      <a href="pricing-details.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="legal-notice.html">Legal Notice</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+    <div class="fl-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://x.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div style="width:100%; text-align:center; margin-top:50px; font-size:14px; color:#666;">
+      © 2026 FuturaX Technologies — A Miracle Vision Holdings Company. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSearch(e) {
+    if (e.key === 'Enter') doSearch();
+  }
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (!q) return;
+    // Map common searches to pages
+    const routes = {
+      'pricing': 'pricing-details.html',
+      'price': 'pricing-details.html',
+      'plans': 'pricing-details.html',
+      'signup': 'signup-4.html',
+      'sign up': 'signup-4.html',
+      'register': 'signup-4.html',
+      'login': 'signin-3.html',
+      'signin': 'signin-3.html',
+      'sign in': 'signin-3.html',
+      'contact': 'contact.html',
+      'support': 'contact.html',
+      'legal': 'legal-notice.html',
+      'privacy': 'privacy.html',
+      'home': 'index-2.html',
+      'dashboard': 'dashboard.html',
+    };
+    const match = Object.keys(routes).find(k => q.toLowerCase().includes(k));
+    if (match) {
+      window.location.href = routes[match];
+    } else {
+      window.location.href = `index-2.html?q=${encodeURIComponent(q)}`;
+    }
+  }
+</script>
+
+</body>
+</html>

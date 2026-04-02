@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --light-gray: #eef1f6;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --cyan: #22c9d8;
+  --green: #059669;
+  --green-light: #d1fae5;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --red: #dc2626;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,.97); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px; display: flex; align-items: center; padding: 0 5vw;
+}
+.nav-inner { max-width: 1280px; width: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--text-dark); letter-spacing: -.03em; text-decoration: none; }
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a { display: block; padding: .5rem .9rem; font-size: .85rem; font-weight: 500; color: var(--text-body); text-decoration: none; border-radius: 6px; transition: all .2s; }
+.nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+.nav-right { display: flex; align-items: center; gap: .75rem; }
+.btn-ghost { background: none; border: none; font-family: inherit; font-size: .85rem; font-weight: 500; color: var(--text-body); padding: .5rem .9rem; border-radius: 6px; cursor: pointer; transition: all .2s; text-decoration: none; }
+.btn-ghost:hover { background: var(--light-gray); color: var(--text-dark); }
+.btn-nav { background: var(--blue); color: #fff; border: none; border-radius: 6px; padding: .55rem 1.25rem; font-family: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; transition: all .2s; text-decoration: none; box-shadow: 0 2px 8px rgba(9,103,210,.25); }
+.btn-nav:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.pricing-hero {
+  padding: 120px 5vw 80px; background: var(--white);
+  text-align: center; position: relative; overflow: hidden;
+}
+.hero-bg-shape {
+  position: absolute; top: -150px; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 600px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, #dbeafe 0%, #eff6ff 50%, transparent 75%);
+  pointer-events: none;
+}
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, #c7d9f0 1px, transparent 1px);
+  background-size: 32px 32px; opacity: .25; pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--blue-light); border: 1px solid #bee3f8;
+  color: var(--blue); border-radius: 100px;
+  padding: .35rem 1.1rem; font-size: .72rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.5rem;
+  animation: fadeUp .5s ease .1s both;
+}
+.hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: blink 1.6s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.2} }
+.hero-h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800;
+  letter-spacing: -.045em; line-height: 1.06; color: var(--text-dark);
+  animation: fadeUp .5s ease .2s both;
+}
+.hero-h1 .blue { color: var(--blue); }
+.hero-p {
+  margin-top: 1.25rem; font-size: 1.05rem; color: var(--text-muted);
+  line-height: 1.8; max-width: 560px; margin-left: auto; margin-right: auto;
+  animation: fadeUp .5s ease .35s both;
+}
+
+/* ─── BILLING TOGGLE ─── */
+.billing-toggle {
+  display: inline-flex; align-items: center; gap: 1rem;
+  margin-top: 2.5rem; padding: .5rem .75rem;
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: 100px; animation: fadeUp .5s ease .45s both;
+}
+.toggle-label { font-size: .85rem; font-weight: 600; color: var(--text-muted); transition: color .2s; cursor: pointer; }
+.toggle-label.active { color: var(--text-dark); }
+.toggle-switch-outer {
+  width: 48px; height: 26px; background: var(--blue);
+  border-radius: 100px; position: relative; cursor: pointer;
+  transition: background .2s;
+}
+.toggle-switch-thumb {
+  position: absolute; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; top: 3px; left: 3px;
+  transition: transform .25s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+}
+.toggle-switch-outer.annual .toggle-switch-thumb { transform: translateX(22px); }
+.save-badge {
+  background: var(--green-light); color: var(--green);
+  border-radius: 100px; padding: .2rem .75rem;
+  font-size: .7rem; font-weight: 700; letter-spacing: .04em;
+}
+
+/* ─── PRICING SECTION ─── */
+.pricing-section { padding: 0 5vw 80px; background: var(--white); }
+.pricing-grid {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; align-items: start;
+}
+
+/* Price card */
+.price-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 22px; padding: 2.25rem 2rem;
+  position: relative; transition: transform .25s, box-shadow .25s;
+  animation: fadeUp .5s ease both;
+}
+.price-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(15,23,41,.1); }
+.price-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 22px 22px 0 0; }
+.price-card.starter::before { background: linear-gradient(90deg, #6b7a99, #9ca3af); }
+.price-card.business::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+.price-card.enterprise::before { background: linear-gradient(90deg, #0a1628, #0967d2); }
+
+/* Featured card */
+.price-card.featured {
+  background: var(--text-dark); border-color: transparent;
+  box-shadow: 0 20px 70px rgba(9,103,210,.35);
+  transform: translateY(-12px);
+}
+.price-card.featured:hover { transform: translateY(-18px); box-shadow: 0 28px 80px rgba(9,103,210,.4); }
+.price-card.featured::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+
+.feat-badge-wrap {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  color: #fff; padding: .3rem 1.2rem; border-radius: 100px;
+  font-size: .68rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(9,103,210,.4);
+}
+
+.plan-name {
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--blue); margin-bottom: .7rem;
+}
+.price-card.featured .plan-name { color: var(--cyan); }
+
+.price-amount {
+  display: flex; align-items: flex-start; gap: .2rem;
+  margin-bottom: .3rem;
+}
+.price-currency { font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin-top: .5rem; }
+.price-card.featured .price-currency { color: rgba(255,255,255,.7); }
+.price-num { font-size: 3.2rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--text-dark); }
+.price-card.featured .price-num { color: #fff; }
+.price-period { font-size: .85rem; color: var(--text-muted); align-self: flex-end; margin-bottom: .4rem; font-weight: 400; }
+.price-card.featured .price-period { color: rgba(255,255,255,.5); }
+
+.price-save {
+  display: inline-block; background: var(--green-light); color: var(--green);
+  border-radius: 6px; padding: .2rem .6rem; font-size: .68rem; font-weight: 700;
+  margin-bottom: .75rem; display: none;
+}
+.price-save.show { display: inline-block; }
+.price-card.featured .price-save { background: rgba(5,150,105,.2); color: #34d399; }
+
+.price-tagline { font-size: .85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.5rem; }
+.price-card.featured .price-tagline { color: rgba(255,255,255,.55); }
+
+.price-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
+.price-card.featured .price-divider { background: rgba(255,255,255,.12); }
+
+.feat-list { list-style: none; display: flex; flex-direction: column; gap: .7rem; margin-bottom: 2rem; }
+.feat-list li { display: flex; align-items: flex-start; gap: .65rem; font-size: .84rem; color: var(--text-body); line-height: 1.5; }
+.price-card.featured .feat-list li { color: rgba(255,255,255,.8); }
+.feat-list li.off { opacity: .35; }
+.check-ico {
+  width: 19px; height: 19px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .62rem; margin-top: 1px;
+}
+.check-ico.yes { background: var(--blue-light); border: 1px solid #bee3f8; color: var(--blue); }
+.check-ico.no { background: var(--off-white); border: 1px solid var(--border); color: var(--text-muted); }
+.price-card.featured .check-ico.yes { background: rgba(9,103,210,.3); border-color: rgba(9,103,210,.4); color: #7dd3fc; }
+.price-card.featured .check-ico.no { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); color: rgba(255,255,255,.3); }
+
+.btn-plan {
+  width: 100%; padding: .9rem; border-radius: 11px;
+  font-family: inherit; font-size: .9rem; font-weight: 700;
+  cursor: pointer; transition: all .2s; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+}
+.btn-plan.outline {
+  background: transparent; color: var(--text-dark);
+  border: 1.5px solid var(--border);
+}
+.btn-plan.outline:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.btn-plan.fill {
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  color: #fff; border: none;
+  box-shadow: 0 4px 18px rgba(9,103,210,.35);
+}
+.btn-plan.fill:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(9,103,210,.45); }
+.btn-plan.white {
+  background: #fff; color: var(--blue); border: none;
+  box-shadow: 0 4px 18px rgba(255,255,255,.2);
+}
+.btn-plan.white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,255,255,.3); }
+
+/* ─── TRUST ROW ─── */
+.trust-row {
+  max-width: 1280px; margin: 2.5rem auto 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 2rem; flex-wrap: wrap;
+}
+.trust-item { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--text-muted); font-weight: 500; }
+.trust-item i { color: var(--green); font-size: .85rem; }
+
+/* ─── DIVIDER ─── */
+.divider { height: 1px; background: var(--border); margin: 0 5vw; }
+
+/* ─── COMPARISON TABLE ─── */
+.comparison-section { padding: 96px 5vw; background: var(--white); }
+.section-hdr { text-align: center; margin-bottom: 3.5rem; }
+.s-label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin-bottom: .75rem; }
+.s-title { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -.035em; color: var(--text-dark); line-height: 1.15; }
+.s-title .blue { color: var(--blue); }
+.s-sub { margin-top: .9rem; font-size: .95rem; color: var(--text-muted); line-height: 1.75; }
+
+.comp-table-wrap { max-width: 1100px; margin: 0 auto; overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(15,23,41,.06); }
+.comp-table { width: 100%; border-collapse: collapse; background: var(--white); }
+
+.comp-table thead tr { border-bottom: 2px solid var(--border); }
+.comp-table th { padding: 1.5rem 1.25rem; font-size: .8rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+.comp-table th:first-child { text-align: left; width: 35%; }
+.comp-table th.featured-col { background: var(--text-dark); color: #fff; position: relative; }
+.comp-table th.featured-col::before { content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg,var(--blue),var(--cyan)); color: #fff; font-size: .6rem; font-weight: 800; padding: .2rem .8rem; border-radius: 100px; white-space: nowrap; letter-spacing: .06em; text-transform: uppercase; }
+.comp-table th .col-plan { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: .15rem; }
+.comp-table th .col-price { font-size: .8rem; color: rgba(255,255,255,.5); font-weight: 400; }
+.comp-table th.starter-col { background: var(--off-white); }
+.comp-table th.starter-col .col-plan { color: var(--text-dark); }
+.comp-table th.starter-col .col-price { color: var(--text-muted); }
+.comp-table th.enterprise-col { background: #0a1628; }
+
+.comp-table tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
+.comp-table tbody tr:last-child { border-bottom: none; }
+.comp-table tbody tr:hover td:first-child { color: var(--blue); }
+
+.comp-table td { padding: 1rem 1.25rem; font-size: .84rem; text-align: center; vertical-align: middle; }
+.comp-table td:first-child { text-align: left; font-weight: 500; color: var(--text-dark); }
+.comp-table td.featured-col { background: rgba(9,103,210,.04); }
+
+.section-row td { background: var(--off-white) !important; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); padding: .6rem 1.25rem; }
+.section-row td.featured-col { background: rgba(9,103,210,.06) !important; }
+
+.check { color: var(--blue); font-size: .9rem; }
+.check-g { color: var(--green); font-size: .9rem; }
+.cross { color: #d1d5db; font-size: .8rem; }
+.val { color: var(--text-dark); font-weight: 600; font-size: .84rem; }
+.val-blue { color: var(--blue); font-weight: 700; }
+
+/* ─── ADD-ONS ─── */
+.addons-section { padding: 96px 5vw; background: var(--off-white); }
+.addons-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin-top: 3rem; }
+.addon-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 1.75rem;
+  transition: all .25s; display: flex; gap: 1.1rem; align-items: flex-start;
+}
+.addon-card:hover { border-color: var(--blue); box-shadow: 0 8px 30px rgba(9,103,210,.1); transform: translateY(-3px); }
+.addon-ico { width: 46px; height: 46px; border-radius: 12px; background: var(--blue-light); border: 1px solid #bee3f8; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.addon-name { font-size: .9rem; font-weight: 700; color: var(--text-dark); margin-bottom: .25rem; }
+.addon-desc { font-size: .78rem; color: var(--text-muted); line-height: 1.6; margin-bottom: .65rem; }
+.addon-price { font-size: .82rem; font-weight: 700; color: var(--blue); }
+
+/* ─── FAQ ─── */
+.faq-section { padding: 96px 5vw; background: var(--white); }
+.faq-wrap { max-width: 780px; margin: 3rem auto 0; }
+.faq-item {
+  border: 1.5px solid var(--border); border-radius: 12px;
+  margin-bottom: .75rem; overflow: hidden;
+  transition: border-color .2s;
+}
+.faq-item.open { border-color: var(--blue); }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 1.4rem; cursor: pointer;
+  font-size: .9rem; font-weight: 600; color: var(--text-dark);
+  background: var(--white); transition: background .2s;
+  gap: 1rem;
+}
+.faq-item.open .faq-q { background: var(--blue-light); color: var(--blue); }
+.faq-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--off-white); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--text-muted); flex-shrink: 0; transition: all .2s; }
+.faq-item.open .faq-icon { background: var(--blue); border-color: var(--blue); color: #fff; transform: rotate(45deg); }
+.faq-a {
+  padding: 0 1.4rem; max-height: 0; overflow: hidden;
+  font-size: .86rem; color: var(--text-muted); line-height: 1.8;
+  transition: max-height .3s ease, padding .3s ease;
+}
+.faq-item.open .faq-a { max-height: 300px; padding: 1rem 1.4rem 1.25rem; }
+
+/* ─── TESTIMONIALS ─── */
+.testi-section { padding: 96px 5vw; background: var(--off-white); }
+.testi-grid { max-width: 1280px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+.testi-card {
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 16px; padding: 2rem; position: relative; overflow: hidden;
+  transition: all .25s;
+}
+.testi-card:hover { border-color: #bee3f8; box-shadow: 0 12px 40px rgba(9,103,210,.08); transform: translateY(-3px); }
+.testi-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+.testi-stars { color: #fbbf24; font-size: .85rem; letter-spacing: 2px; margin-bottom: .85rem; }
+.testi-quote { font-size: .88rem; color: var(--text-body); line-height: 1.75; margin-bottom: 1.25rem; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: .75rem; }
+.testi-av { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .68rem; font-weight: 800; color: #fff; flex-shrink: 0; }
+.testi-name { font-size: .83rem; font-weight: 700; color: var(--text-dark); }
+.testi-role { font-size: .7rem; color: var(--text-muted); margin-top: .08rem; }
+.testi-plan { font-size: .65rem; font-weight: 700; color: var(--blue); background: var(--blue-light); padding: .15rem .55rem; border-radius: 100px; margin-left: auto; }
+
+/* ─── CTA ─── */
+.cta-section {
+  padding: 96px 5vw; text-align: center;
+  background: linear-gradient(135deg, #0a1628 0%, #0967d2 60%, #22c9d8 100%);
+  position: relative; overflow: hidden;
+}
+.cta-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(255,255,255,.1) 1px, transparent 1px); background-size: 28px 28px; pointer-events: none; }
+.cta-blob { position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 700px; height: 500px; border-radius: 50%; background: rgba(255,255,255,.04); pointer-events: none; }
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-eyebrow { display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); color: #bfdbfe; border-radius: 100px; padding: .35rem 1.1rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.cta-h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: #fff; letter-spacing: -.04em; line-height: 1.1; margin-bottom: 1rem; }
+.cta-h2 span { color: #7dd3fc; }
+.cta-p { font-size: 1rem; color: rgba(255,255,255,.7); line-height: 1.8; margin-bottom: 2.5rem; }
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-cta-w { background: #fff; color: var(--blue); border: none; border-radius: 10px; padding: .95rem 2.2rem; font-family: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all .2s; box-shadow: 0 4px 20px rgba(0,0,0,.15); display: inline-flex; align-items: center; gap: .5rem; }
+.btn-cta-w:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.btn-cta-g { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.25); border-radius: 10px; padding: .95rem 2.2rem; font-family: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all .2s; display: inline-flex; align-items: center; gap: .5rem; }
+.btn-cta-g:hover { background: rgba(255,255,255,.2); }
+
+/* ─── FOOTER ─── */
+footer { background: var(--text-dark); color: rgba(255,255,255,.85); padding: 2.5rem 5vw; }
+.footer-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.fl-logo { font-size: 1.1rem; font-weight: 800; color: #fff; }
+.fl-logo span { color: #60a5fa; }
+.fl-copy { font-size: .78rem; color: rgba(255,255,255,.35); }
+.fl-links { display: flex; gap: 1.5rem; }
+.fl-links a { font-size: .8rem; color: rgba(255,255,255,.45); text-decoration: none; transition: color .2s; }
+.fl-links a:hover { color: #fff; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .price-card.featured { transform: none; }
+  .price-card.featured:hover { transform: translateY(-6px); }
+  .addons-grid { grid-template-columns: 1fr 1fr; }
+  .testi-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .addons-grid { grid-template-columns: 1fr; }
+  .cta-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Futura<span>X</span> Technologies</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="demo.html">Demo</a></li>
+      <li><a href="index.html#why">Why Us</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="btn-ghost" href="signin.html">Sign In</a>
+      <a class="btn-nav" href="signup.html">Start Free Trial</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="pricing-hero">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Simple Transparent Pricing</div>
+    <h1 class="hero-h1">The Right Plan for<br>Every <span class="blue">Business</span></h1>
+    <p class="hero-p">No hidden fees. No lock-in contracts. Scale up or down at any time. All plans include a 14-day free trial — no credit card required.</p>
+
+    <!-- Billing toggle -->
+    <div class="billing-toggle">
+      <span class="toggle-label active" id="monthlyLabel" onclick="setBilling('monthly')">Monthly</span>
+      <div class="toggle-switch-outer" id="billingSwitch" onclick="toggleBilling()">
+        <div class="toggle-switch-thumb"></div>
+      </div>
+      <span class="toggle-label" id="annualLabel" onclick="setBilling('annual')">Annual</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING CARDS ─── -->
+<section class="pricing-section">
+  <div class="pricing-grid">
+
+    <!-- Starter -->
+    <div class="price-card starter" style="animation-delay:.1s">
+      <div class="plan-name">Starter</div>
+      <div class="price-amount">
+        <span class="price-currency">R</span>
+        <span class="price-num" id="starterPrice">799</span>
+        <span class="price-period">/mo</span>
+      </div>
+      <div class="price-save" id="starterSave">Save R1,918/yr</div>
+      <p class="price-tagline">Perfect for small businesses getting started with WhatsApp automation.</p>
+      <div class="price-divider"></div>
+      <ul class="feat-list">
+        <li><span class="check-ico yes">✓</span> 1 WhatsApp Number</li>
+        <li><span class="check-ico yes">✓</span> Up to 500 conversations/mo</li>
+        <li><span class="check-ico yes">✓</span> Basic bot flows & FAQ builder</li>
+        <li><span class="check-ico yes">✓</span> Analytics dashboard</li>
+        <li><span class="check-ico yes">✓</span> Email support</li>
+        <li><span class="check-ico yes">✓</span> 14-day free trial</li>
+        <li class="off"><span class="check-ico no">✕</span> CRM Integration</li>
+        <li class="off"><span class="check-ico no">✕</span> Broadcast campaigns</li>
+        <li class="off"><span class="check-ico no">✕</span> Priority support</li>
+      </ul>
+      <a class="btn-plan outline" href="signup.html?plan=starter">Get Started Free <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Business (Featured) -->
+    <div class="price-card business featured" style="animation-delay:.2s">
+      <div class="feat-badge-wrap">Most Popular</div>
+      <div class="plan-name">Business</div>
+      <div class="price-amount">
+        <span class="price-currency">R</span>
+        <span class="price-num" id="businessPrice">1,999</span>
+        <span class="price-period">/mo</span>
+      </div>
+      <div class="price-save" id="businessSave">Save R4,798/yr</div>
+      <p class="price-tagline">For growing businesses that need power, automation, and integrations.</p>
+      <div class="price-divider"></div>
+      <ul class="feat-list">
+        <li><span class="check-ico yes">✓</span> 3 WhatsApp Numbers</li>
+        <li><span class="check-ico yes">✓</span> Up to 5,000 conversations/mo</li>
+        <li><span class="check-ico yes">✓</span> Advanced AI bot flows</li>
+        <li><span class="check-ico yes">✓</span> CRM Integration</li>
+        <li><span class="check-ico yes">✓</span> Broadcast campaigns</li>
+        <li><span class="check-ico yes">✓</span> Priority support</li>
+        <li><span class="check-ico yes">✓</span> Advanced analytics & reports</li>
+        <li><span class="check-ico yes">✓</span> Lead capture & qualification</li>
+        <li><span class="check-ico yes">✓</span> 14-day free trial</li>
+      </ul>
+      <a class="btn-plan white" href="signup.html?plan=business">Start Free Trial <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="price-card enterprise" style="animation-delay:.3s">
+      <div class="plan-name">Enterprise</div>
+      <div class="price-amount">
+        <span class="price-num" style="font-size:2.4rem;color:var(--text-dark)">Custom</span>
+      </div>
+      <div style="height:1.5rem"></div>
+      <p class="price-tagline">Tailored solutions for large organisations with complex, high-volume requirements.</p>
+      <div class="price-divider"></div>
+      <ul class="feat-list">
+        <li><span class="check-ico yes">✓</span> Unlimited WhatsApp numbers</li>
+        <li><span class="check-ico yes">✓</span> Unlimited conversations</li>
+        <li><span class="check-ico yes">✓</span> Custom AI model training</li>
+        <li><span class="check-ico yes">✓</span> Full API access</li>
+        <li><span class="check-ico yes">✓</span> Dedicated account manager</li>
+        <li><span class="check-ico yes">✓</span> SLA guarantee (99.9% uptime)</li>
+        <li><span class="check-ico yes">✓</span> On-premise deployment option</li>
+        <li><span class="check-ico yes">✓</span> Custom integrations</li>
+        <li><span class="check-ico yes">✓</span> POPIA compliance support</li>
+      </ul>
+      <a class="btn-plan fill" href="index.html#contact">Contact Sales <i class="fas fa-arrow-right"></i></a>
+    </div>
+
+  </div>
+
+  <!-- Trust -->
+  <div class="trust-row">
+    <div class="trust-item"><i class="fas fa-shield-halved"></i> POPIA & GDPR Compliant</div>
+    <div class="trust-item"><i class="fas fa-lock"></i> SSL Encrypted</div>
+    <div class="trust-item"><i class="fas fa-credit-card"></i> No Card for Trial</div>
+    <div class="trust-item"><i class="fas fa-rotate-left"></i> Cancel Anytime</div>
+    <div class="trust-item"><i class="fas fa-headset"></i> 24/7 Support</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── COMPARISON TABLE ─── -->
+<section class="comparison-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-hdr">
+      <div class="s-label">Full Breakdown</div>
+      <h2 class="s-title">Compare All <span class="blue">Features</span></h2>
+      <p class="s-sub">Everything side by side so you can make the right call.</p>
+    </div>
+
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="starter-col"><div class="col-plan">Starter</div><div class="col-price">R799/mo</div></th>
+            <th class="featured-col"><div class="col-plan">Business</div><div class="col-price">R1,999/mo</div></th>
+            <th class="enterprise-col"><div class="col-plan" style="color:#fff">Enterprise</div><div class="col-price">Custom</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Core -->
+          <tr class="section-row"><td colspan="4">Core Features</td></tr>
+          <tr><td>WhatsApp Numbers</td><td><span class="val">1</span></td><td class="featured-col"><span class="val-blue">3</span></td><td><span class="val">Unlimited</span></td></tr>
+          <tr><td>Conversations / Month</td><td><span class="val">1,000</span></td><td class="featured-col"><span class="val-blue">10,000</span></td><td><span class="val">Unlimited</span></td></tr>
+          <tr><td>Bot Flows</td><td><span class="val">Basic</span></td><td class="featured-col"><span class="val-blue">Advanced AI</span></td><td><span class="val">Custom</span></td></tr>
+          <tr><td>Response Time</td><td><span class="val">&lt; 2s</span></td><td class="featured-col"><span class="val-blue">&lt; 1.2s</span></td><td><span class="val">&lt; 500ms</span></td></tr>
+          <tr><td>Uptime SLA</td><td><span class="val">99%</span></td><td class="featured-col"><span class="val-blue">99.5%</span></td><td><span class="val">99.9%</span></td></tr>
+          <!-- Automation -->
+          <tr class="section-row"><td colspan="4">Automation</td></tr>
+          <tr><td>FAQ Auto-Reply</td><td><i class="fas fa-check check"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Order Tracking</td><td><i class="fas fa-check check"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Lead Capture</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Broadcast Campaigns</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>After-Hours Auto-Reply</td><td><i class="fas fa-check check"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Human Escalation</td><td><i class="fas fa-check check"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <!-- Integrations -->
+          <tr class="section-row"><td colspan="4">Integrations</td></tr>
+          <tr><td>Analytics Dashboard</td><td><i class="fas fa-check check"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>CRM Integration</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Webhook / API Access</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Full API Access</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-times cross"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Custom Integrations</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-times cross"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <!-- Support -->
+          <tr class="section-row"><td colspan="4">Support</td></tr>
+          <tr><td>Email Support</td><td><i class="fas fa-check check"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Priority Support</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-check check-g"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Dedicated Account Manager</td><td><i class="fas fa-times cross"></i></td><td class="featured-col"><i class="fas fa-times cross"></i></td><td><i class="fas fa-check check-g"></i></td></tr>
+          <tr><td>Onboarding Assistance</td><td><span class="val">Self-serve</span></td><td class="featured-col"><span class="val-blue">Guided</span></td><td><span class="val">White-glove</span></td></tr>
+          <!-- CTA row -->
+          <tr>
+            <td></td>
+            <td style="padding:1.5rem 1.25rem"><a class="btn-plan outline" href="signup.html?plan=starter" style="font-size:.78rem;padding:.65rem 1rem">Get Started</a></td>
+            <td class="featured-col" style="padding:1.5rem 1.25rem"><a class="btn-plan fill" href="signup.html?plan=business" style="font-size:.78rem;padding:.65rem 1rem">Start Free Trial</a></td>
+            <td style="padding:1.5rem 1.25rem"><a class="btn-plan outline" href="index.html#contact" style="font-size:.78rem;padding:.65rem 1rem">Contact Sales</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── ADD-ONS ─── -->
+<section class="addons-section">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="section-hdr">
+      <div class="s-label">Optional Add-Ons</div>
+      <h2 class="s-title">Supercharge Your <span class="blue">Plan</span></h2>
+      <p class="s-sub">Bolt on exactly what you need. Add-ons work with any plan.</p>
+    </div>
+    <div class="addons-grid">
+      <div class="addon-card">
+        <div class="addon-ico">📱</div>
+        <div>
+          <div class="addon-name">Extra WhatsApp Number</div>
+          <div class="addon-desc">Add additional WhatsApp numbers to your account for separate brands or departments.</div>
+          <div class="addon-price">+ R350/mo per number</div>
+        </div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-ico">💬</div>
+        <div>
+          <div class="addon-name">Conversation Top-Up</div>
+          <div class="addon-desc">Need more conversations this month? Top up without upgrading your plan.</div>
+          <div class="addon-price">+ R180 per 1,000 conversations</div>
+        </div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-ico">🌐</div>
+        <div>
+          <div class="addon-name">Multilingual Bot</div>
+          <div class="addon-desc">Add Zulu, Afrikaans, Sepedi, Xhosa or any SA language to your bot's reply engine.</div>
+          <div class="addon-price">+ R299/mo per language</div>
+        </div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-ico">🔗</div>
+        <div>
+          <div class="addon-name">Custom CRM Integration</div>
+          <div class="addon-desc">Connect RoboX to your existing CRM, ERP, or internal database via custom webhook.</div>
+          <div class="addon-price">From R1,500 once-off setup</div>
+        </div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-ico">📊</div>
+        <div>
+          <div class="addon-name">Advanced Reporting</div>
+          <div class="addon-desc">Custom PDF reports, exported CSV data, and scheduled email summaries for your team.</div>
+          <div class="addon-price">+ R450/mo</div>
+        </div>
+      </div>
+      <div class="addon-card">
+        <div class="addon-ico">🧑‍💼</div>
+        <div>
+          <div class="addon-name">Dedicated Onboarding</div>
+          <div class="addon-desc">A FuturaX specialist sets everything up for you — bot flows, templates, and testing included.</div>
+          <div class="addon-price">R2,500 once-off</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testi-section">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="section-hdr">
+      <div class="s-label">What Customers Say</div>
+      <h2 class="s-title">Real Results from Real <span class="blue">Businesses</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"RoboX handled over 3,000 queries in our first week. Our support costs dropped 60% and customers love the instant responses — even at 2AM."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#0967d2,#22c9d8)">TM</div>
+          <div><div class="testi-name">Thabo Mokoena</div><div class="testi-role">CEO · Mokoena Retail Group, JHB</div></div>
+          <div class="testi-plan">Business</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"We were sceptical at first but within 48 hours of going live, RoboX had already qualified 12 leads and booked 4 appointments without us touching anything."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">LN</div>
+          <div><div class="testi-name">Lerato Nkosi</div><div class="testi-role">Founder · Nkosi Beauty Studio, PTA</div></div>
+          <div class="testi-plan">Starter</div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The Enterprise plan gave us exactly what we needed — custom API hooks, our own account manager, and a bot that speaks Zulu to our customers in KZN."</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#059669,#34d399)">BM</div>
+          <div><div class="testi-name">Bongani Mkhize</div><div class="testi-role">CTO · Mkhize Group Holdings</div></div>
+          <div class="testi-plan">Enterprise</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── FAQ ─── -->
+<section class="faq-section">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="section-hdr">
+      <div class="s-label">Questions</div>
+      <h2 class="s-title">Frequently Asked <span class="blue">Questions</span></h2>
+      <p class="s-sub">Everything you need to know before signing up.</p>
+    </div>
+    <div class="faq-wrap">
+
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do I need a credit card to start the free trial?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">No credit card required. You get full access to your chosen plan for 14 days completely free. We'll only ask for payment details if you decide to continue after the trial.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Can I switch plans after signing up?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">Yes, absolutely. You can upgrade or downgrade your plan at any time from your dashboard. Upgrades take effect immediately. Downgrades take effect at the start of your next billing cycle.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What is a "conversation" exactly?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">A conversation is a 24-hour messaging window with a single customer. Once a customer messages your WhatsApp number, a conversation window opens for 24 hours. All messages within that window count as one conversation — not per message sent.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Is RoboX POPIA compliant?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">Yes. FuturaX is fully compliant with the Protection of Personal Information Act (POPIA) and GDPR. All data is encrypted in transit and at rest. We are registered as an Operator under POPIA and can provide a Data Processing Agreement upon request.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Do I need technical knowledge to set up RoboX?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">Not at all. RoboX is designed to be set up by anyone. Our no-code bot builder guides you through creating flows, adding FAQs, and connecting your WhatsApp number step by step. Most businesses are live within a few hours.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What happens if I exceed my conversation limit?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">We'll notify you at 80% and 95% of your limit. If you exceed it, your bot will continue working — we'll never cut you off mid-month. You'll simply be billed for the overage at R180 per 1,000 additional conversations, or you can upgrade your plan.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Can I cancel anytime?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">Yes. There are no lock-in contracts. You can cancel your subscription at any time from your dashboard settings. You'll retain access until the end of your current billing period.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What's the difference between the Cloud API and a BSP?
+          <div class="faq-icon"><i class="fas fa-plus"></i></div>
+        </div>
+        <div class="faq-a">FuturaX connects via the free Meta WhatsApp Cloud API — there's no additional per-message cost from a Business Solution Provider (BSP). You only pay your FuturaX subscription. This keeps your costs significantly lower compared to BSP-based platforms.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+  <div class="cta-dots"></div>
+  <div class="cta-blob"></div>
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Start Today — Free</div>
+    <h2 class="cta-h2">14 Days Free.<br>No Card. <span>No Risk.</span></h2>
+    <p class="cta-p">Join 500+ South African businesses already running smarter with RoboX. Full plan access from day one. Cancel anytime.</p>
+    <div class="cta-btns">
+      <a class="btn-cta-w" href="signup.html"><i class="fas fa-rocket"></i> Start Free Trial</a>
+      <a class="btn-cta-g" href="demo.html"><i class="fas fa-play"></i> Watch Demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+      <div class="fl-logo">Futura<span>X</span> Technologies</div>
+      <div class="fl-links">
+        <a href="index-2.html#about">About</a>
+        <a href="index-2.html#vision">Vision</a>
+        <a href="index-2.html#solution">Solutions</a>
+        <a href="index-2.html#why">Why Us</a>
+        <a href="pricing-details.html">Pricing</a>
+        <a href="index-2.html#contact">Contact</a>
+        <a href="legal.html">Legal Notice</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+      <div class="fl-links">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://x.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <div style="width:100%; text-align:center; margin-top:50px; font-size:14px; color:#666;">
+        © 2026 FuturaX Technologies. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+<script>
+// ── Billing Toggle ──
+let isAnnual = false;
+const prices = { starter: { monthly: 799, annual: 639 }, business: { monthly: 1999, annual: 1599 } };
+
+function toggleBilling() {
+  isAnnual = !isAnnual;
+  applyBilling();
+}
+function setBilling(mode) {
+  isAnnual = mode === 'annual';
+  applyBilling();
+}
+function applyBilling() {
+  const sw = document.getElementById('billingSwitch');
+  const mLabel = document.getElementById('monthlyLabel');
+  const aLabel = document.getElementById('annualLabel');
+
+  sw.classList.toggle('annual', isAnnual);
+  mLabel.classList.toggle('active', !isAnnual);
+  aLabel.classList.toggle('active', isAnnual);
+
+  const sp = prices.starter[isAnnual ? 'annual' : 'monthly'];
+  const bp = prices.business[isAnnual ? 'annual' : 'monthly'];
+
+  document.getElementById('starterPrice').textContent = sp.toLocaleString('en-ZA');
+  document.getElementById('businessPrice').textContent = bp.toLocaleString('en-ZA');
+
+  // Show/hide savings badge
+  document.getElementById('starterSave').classList.toggle('show', isAnnual);
+  document.getElementById('businessSave').classList.toggle('show', isAnnual);
+
+  // Update comparison table prices
+  document.querySelector('.starter-col .col-price').textContent = `R${sp.toLocaleString('en-ZA')}/mo`;
+  document.querySelector('.featured-col .col-price').textContent = `R${bp.toLocaleString('en-ZA')}/mo`;
+}
+
+// ── FAQ Toggle ──
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  // Open clicked if it was closed
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+
+</body>
+</html>

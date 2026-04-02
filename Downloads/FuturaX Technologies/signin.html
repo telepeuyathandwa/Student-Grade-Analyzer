@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — FuturaX Technologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f7fa;
+  --border: #e0e5ef;
+  --text-muted: #6b7a99;
+  --text-body: #374151;
+  --text-dark: #0f1729;
+  --blue: #0967d2;
+  --blue-dark: #0550a8;
+  --blue-light: #e8f1fc;
+  --green: #059669;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--text-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ─── LAYOUT ─── */
+.page-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ─── LEFT PANEL ─── */
+.left-panel {
+  background: linear-gradient(160deg, #0a1a3a 0%, #0967d2 60%, #22c9d8 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3rem 3rem;
+  overflow: hidden;
+}
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 480px; height: 480px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  pointer-events: none;
+}
+.left-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  pointer-events: none;
+}
+.left-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+}
+
+.lp-logo {
+  position: relative; z-index: 1;
+  font-size: 1.35rem; font-weight: 800;
+  color: #fff; letter-spacing: -.03em;
+  text-decoration: none;
+  animation: fadeUp .5s ease .1s both;
+}
+.lp-logo span { color: #7dd3fc; }
+
+.lp-content {
+  position: relative; z-index: 1;
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2rem 0;
+}
+
+.lp-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #bfdbfe; border-radius: 100px;
+  padding: .35rem 1rem;
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .5s ease .2s both;
+}
+.lp-eyebrow::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; background: #7dd3fc;
+  animation: blink 1.6s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.lp-h1 {
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 800; color: #fff;
+  letter-spacing: -.04em; line-height: 1.1;
+  margin-bottom: 1.2rem;
+  animation: fadeUp .5s ease .3s both;
+}
+.lp-h1 span { color: #7dd3fc; }
+
+.lp-sub {
+  font-size: .95rem; color: rgba(255,255,255,.75);
+  line-height: 1.75; max-width: 400px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp .5s ease .4s both;
+}
+
+/* Stats strip */
+.lp-stats {
+  display: flex; gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  animation: fadeUp .5s ease .45s both;
+}
+.lp-stat {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  padding: .9rem 1.2rem;
+  flex: 1;
+  text-align: center;
+}
+.lp-stat-num {
+  font-size: 1.4rem; font-weight: 800;
+  color: #fff; letter-spacing: -.03em;
+}
+.lp-stat-num span { color: #7dd3fc; }
+.lp-stat-lbl {
+  font-size: .65rem; color: rgba(255,255,255,.6);
+  margin-top: .15rem; font-weight: 500;
+}
+
+/* Feature cards */
+.lp-features {
+  display: flex; flex-direction: column; gap: .75rem;
+  animation: fadeUp .5s ease .5s both;
+}
+.lp-feat {
+  display: flex; align-items: center; gap: .85rem;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  padding: .85rem 1rem;
+  transition: background .2s;
+}
+.lp-feat:hover { background: rgba(255,255,255,.12); }
+.lp-feat-ico {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: rgba(255,255,255,.13);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem; flex-shrink: 0;
+}
+.lp-feat-text { font-size: .82rem; color: rgba(255,255,255,.85); font-weight: 500; }
+.lp-feat-text strong { color: #fff; }
+
+/* Bottom brand strip */
+.lp-bottom {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: .75rem;
+  animation: fadeUp .5s ease .6s both;
+}
+.lp-bottom-line { flex: 1; height: 1px; background: rgba(255,255,255,.15); }
+.lp-bottom-text { font-size: .7rem; color: rgba(255,255,255,.4); white-space: nowrap; }
+
+/* ─── RIGHT PANEL ─── */
+.right-panel {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 3rem 4rem;
+  background: var(--white);
+  overflow-y: auto;
+}
+
+.back-link {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .8rem; font-weight: 600;
+  color: var(--text-muted); text-decoration: none;
+  margin-bottom: 2.5rem;
+  transition: color .2s;
+  animation: fadeUp .5s ease .1s both;
+}
+.back-link:hover { color: var(--blue); }
+
+.form-header { margin-bottom: 2rem; animation: fadeUp .5s ease .2s both; }
+.form-header .tag {
+  display: inline-block;
+  background: var(--blue-light); color: var(--blue);
+  border-radius: 6px; padding: .25rem .75rem;
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  margin-bottom: .75rem;
+}
+.form-header h2 {
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 800; color: var(--text-dark);
+  letter-spacing: -.035em; line-height: 1.15;
+  margin-bottom: .6rem;
+}
+.form-header p { font-size: .9rem; color: var(--text-muted); line-height: 1.7; }
+
+/* Alert box */
+.alert-box {
+  display: none;
+  align-items: center; gap: .75rem;
+  padding: .85rem 1rem;
+  border-radius: 10px;
+  font-size: .82rem; font-weight: 500;
+  margin-bottom: 1.25rem;
+  animation: fadeUp .3s ease both;
+}
+.alert-box.error {
+  display: flex;
+  background: var(--red-light);
+  border: 1px solid #fca5a5;
+  color: var(--red);
+}
+.alert-box.success {
+  display: flex;
+  background: #d1fae5;
+  border: 1px solid #a7f3d0;
+  color: var(--green);
+}
+.alert-box i { font-size: .9rem; flex-shrink: 0; }
+
+/* Form */
+.signin-form { animation: fadeUp .5s ease .3s both; }
+
+.fg { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.1rem; }
+.fl {
+  font-size: .74rem; font-weight: 600; color: var(--text-body);
+  display: flex; align-items: center; gap: .4rem;
+}
+.fl .req { color: var(--blue); }
+
+.input-wrap { position: relative; }
+.input-ico {
+  position: absolute; left: .9rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted); font-size: .8rem; pointer-events: none;
+}
+.fi {
+  width: 100%;
+  background: var(--off-white);
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  padding: .78rem 1rem .78rem 2.5rem;
+  color: var(--text-dark);
+  font-family: inherit; font-size: .875rem;
+  outline: none;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.fi:focus {
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(9,103,210,.1);
+}
+.fi::placeholder { color: #b0bad0; }
+.fi.error { border-color: var(--red); background: var(--red-light); }
+.fi.success { border-color: var(--green); }
+
+.pw-wrap { position: relative; }
+.pw-toggle {
+  position: absolute; right: .9rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted); cursor: pointer;
+  font-size: .8rem; background: none; border: none; padding: 0;
+  transition: color .2s;
+}
+.pw-toggle:hover { color: var(--blue); }
+
+/* Remember + Forgot row */
+.remember-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: .25rem 0 1.5rem;
+}
+.remember-left { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
+.custom-cb {
+  width: 17px; height: 17px;
+  border: 1.5px solid var(--border);
+  border-radius: 4px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s; background: var(--off-white);
+  font-size: .6rem; cursor: pointer;
+}
+.custom-cb.checked { background: var(--blue); border-color: var(--blue); color: #fff; }
+.remember-label { font-size: .8rem; color: var(--text-body); font-weight: 500; user-select: none; }
+.forgot-link {
+  font-size: .8rem; font-weight: 600;
+  color: var(--blue); text-decoration: none;
+  transition: color .2s;
+}
+.forgot-link:hover { color: var(--blue-dark); text-decoration: underline; }
+
+/* Submit */
+.btn-submit {
+  width: 100%; padding: .95rem;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 10px;
+  font-family: inherit; font-size: .95rem; font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 4px 20px rgba(9,103,210,.3);
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+}
+.btn-submit:hover:not(:disabled) {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(9,103,210,.38);
+}
+.btn-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Divider */
+.or-divider {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 1.5rem 0;
+}
+.or-line { flex: 1; height: 1px; background: var(--border); }
+.or-text { font-size: .72rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+
+/* Bottom links */
+.signup-link {
+  text-align: center; margin-top: 1.25rem;
+  font-size: .82rem; color: var(--text-muted);
+}
+.signup-link a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.signup-link a:hover { text-decoration: underline; }
+
+/* Trust row */
+.trust-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; margin-top: 1.75rem;
+  padding-top: 1.5rem; border-top: 1px solid var(--border);
+}
+.trust-item {
+  display: flex; align-items: center; gap: .4rem;
+  font-size: .7rem; color: var(--text-muted); font-weight: 500;
+}
+.trust-item i { color: var(--green); font-size: .75rem; }
+
+/* ─── FORGOT PASSWORD OVERLAY ─── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(15,23,41,.45);
+  backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+  animation: fadeIn .2s ease both;
+}
+.modal-overlay.open { display: flex; }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.modal {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 100%; max-width: 420px;
+  box-shadow: 0 24px 80px rgba(15,23,41,.18);
+  animation: slideUp .3s ease both;
+  position: relative;
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+.modal-close {
+  position: absolute; top: 1.25rem; right: 1.25rem;
+  background: var(--off-white); border: 1px solid var(--border);
+  border-radius: 8px; width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-muted); font-size: .8rem;
+  transition: background .2s, color .2s;
+}
+.modal-close:hover { background: var(--border); color: var(--text-dark); }
+
+.modal-ico {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: var(--blue-light); border: 1px solid #bee3f8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.25rem;
+}
+.modal h3 {
+  font-size: 1.3rem; font-weight: 800;
+  color: var(--text-dark); letter-spacing: -.03em;
+  margin-bottom: .5rem;
+}
+.modal p { font-size: .85rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+.modal .fg { margin-bottom: 1.25rem; }
+.btn-modal {
+  width: 100%; padding: .85rem;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 9px;
+  font-family: inherit; font-size: .9rem; font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  box-shadow: 0 4px 16px rgba(9,103,210,.25);
+  display: flex; align-items: center; justify-content: center; gap: .6rem;
+}
+.btn-modal:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+.modal-sent {
+  display: none; flex-direction: column; align-items: center;
+  text-align: center; padding: .5rem 0;
+}
+.modal-sent-ico {
+  font-size: 2.5rem; margin-bottom: 1rem;
+}
+.modal-sent h4 {
+  font-size: 1.1rem; font-weight: 800; color: var(--text-dark);
+  margin-bottom: .5rem;
+}
+.modal-sent p { font-size: .85rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .page-wrap { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+  .right-panel { padding: 2.5rem 2rem; justify-content: flex-start; padding-top: 3rem; }
+}
+@media (max-width: 500px) {
+  .right-panel { padding: 2rem 1.25rem; }
+  .trust-row { flex-direction: column; gap: .75rem; }
+  .remember-row { flex-direction: column; align-items: flex-start; gap: .75rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ─── LEFT PANEL ─── -->
+  <div class="left-panel">
+    <div class="left-dots"></div>
+
+    <a class="lp-logo" href="index.html">Futura<span>X</span> Technologies</a>
+
+    <div class="lp-content">
+      <div class="lp-eyebrow">Welcome Back</div>
+      <h1 class="lp-h1">Your Business<br>Never <span>Sleeps.</span><br>Neither Do We.</h1>
+      <p class="lp-sub">Sign back in and pick up right where you left off. Your RoboX dashboard, live conversations, and analytics are all waiting for you.</p>
+
+      <div class="lp-stats">
+        <div class="lp-stat">
+          <div class="lp-stat-num">24<span>/7</span></div>
+          <div class="lp-stat-lbl">Always Online</div>
+        </div>
+        <div class="lp-stat">
+          <div class="lp-stat-num">1.2<span>s</span></div>
+          <div class="lp-stat-lbl">Avg Response</div>
+        </div>
+        <div class="lp-stat">
+          <div class="lp-stat-num">99<span>%</span></div>
+          <div class="lp-stat-lbl">Uptime SLA</div>
+        </div>
+      </div>
+
+      <div class="lp-features">
+        <div class="lp-feat">
+          <div class="lp-feat-ico">📊</div>
+          <div class="lp-feat-text"><strong>Live Dashboard</strong> — real-time metrics, conversation logs & analytics</div>
+        </div>
+        <div class="lp-feat">
+          <div class="lp-feat-ico">🤖</div>
+          <div class="lp-feat-text"><strong>RoboX Control</strong> — manage your AI bot flows, replies & triggers</div>
+        </div>
+        <div class="lp-feat">
+          <div class="lp-feat-ico">📣</div>
+          <div class="lp-feat-text"><strong>Broadcast Centre</strong> — send campaigns to your customer segments</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-bottom">
+      <div class="lp-bottom-line"></div>
+      <div class="lp-bottom-text">© 2026 FuturaX Technologies</div>
+      <div class="lp-bottom-line"></div>
+    </div>
+  </div>
+
+  <!-- ─── RIGHT PANEL ─── -->
+  <div class="right-panel">
+
+    <a class="back-link" href="index.html">
+      <i class="fas fa-arrow-left"></i> Back to FuturaX
+    </a>
+
+    <div class="form-header">
+      <div class="tag">Sign In</div>
+      <h2>Welcome Back 👋</h2>
+      <p>Enter your credentials to access your RoboX dashboard.</p>
+    </div>
+
+    <!-- Alert box (shown on error) -->
+    <div class="alert-box" id="alertBox">
+      <i class="fas fa-circle-exclamation"></i>
+      <span id="alertMsg">Invalid email or password. Please try again.</span>
+    </div>
+
+    <div class="signin-form">
+
+      <!-- Email -->
+      <div class="fg">
+        <label class="fl">Email Address <span class="req">*</span></label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope input-ico"></i>
+          <input class="fi" id="email" type="email" placeholder="john@company.com" oninput="validateEmail(this)" autocomplete="email">
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="fg">
+        <label class="fl">Password <span class="req">*</span></label>
+        <div class="input-wrap pw-wrap">
+          <i class="fas fa-lock input-ico"></i>
+          <input class="fi" id="password" type="password" placeholder="Enter your password" oninput="checkFormReady()" style="padding-right:2.5rem" autocomplete="current-password">
+          <button class="pw-toggle" onclick="togglePw()" type="button">
+            <i class="fas fa-eye" id="pwIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Remember me + Forgot password -->
+      <div class="remember-row">
+        <div class="remember-left" onclick="toggleRemember()">
+          <div class="custom-cb" id="rememberCb"></div>
+          <span class="remember-label">Remember me for 30 days</span>
+        </div>
+        <a class="forgot-link" href="#" onclick="openForgot(event)">Forgot password?</a>
+      </div>
+
+      <button class="btn-submit" id="submitBtn" onclick="handleSignIn()" disabled>
+        <span id="btnText">Sign In →</span>
+      </button>
+
+      <div class="or-divider">
+        <div class="or-line"></div>
+        <span class="or-text">Don't have an account?</span>
+        <div class="or-line"></div>
+      </div>
+
+      <p class="signup-link">
+        New to FuturaX? <a href="signup.html">Start your free 14-day trial</a>
+      </p>
+
+      <div class="trust-row">
+        <div class="trust-item"><i class="fas fa-shield-halved"></i> POPIA Compliant</div>
+        <div class="trust-item"><i class="fas fa-lock"></i> SSL Encrypted</div>
+        <div class="trust-item"><i class="fas fa-user-shield"></i> Secure Login</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── FORGOT PASSWORD MODAL ─── -->
+<div class="modal-overlay" id="forgotModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeForgot()">
+      <i class="fas fa-xmark"></i>
+    </button>
+
+    <!-- Step 1: Enter email -->
+    <div id="forgotStep1">
+      <div class="modal-ico">🔑</div>
+      <h3>Reset Your Password</h3>
+      <p>Enter the email address linked to your FuturaX account and we'll send you a reset link.</p>
+      <div class="fg">
+        <label class="fl">Email Address</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope input-ico"></i>
+          <input class="fi" id="resetEmail" type="email" placeholder="john@company.com">
+        </div>
+      </div>
+      <button class="btn-modal" onclick="sendReset()">
+        <span id="resetBtnText">Send Reset Link</span>
+      </button>
+    </div>
+
+    <!-- Step 2: Sent confirmation -->
+    <div class="modal-sent" id="forgotStep2">
+      <div class="modal-sent-ico">📬</div>
+      <h4>Check Your Inbox</h4>
+      <p>We've sent a password reset link to <strong id="sentEmail"></strong>. It expires in 30 minutes. Check your spam folder if you don't see it.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let rememberMe = false;
+
+  function validateEmail(el) {
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+    el.classList.toggle('success', ok);
+    el.classList.toggle('error', !ok && el.value.length > 5);
+    checkFormReady();
+  }
+
+  function togglePw() {
+    const pw = document.getElementById('password');
+    const icon = document.getElementById('pwIcon');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+    icon.className = pw.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+  }
+
+  function toggleRemember() {
+    rememberMe = !rememberMe;
+    const cb = document.getElementById('rememberCb');
+    cb.classList.toggle('checked', rememberMe);
+    cb.textContent = rememberMe ? '✓' : '';
+  }
+
+  function checkFormReady() {
+    const email = document.getElementById('email').value;
+    const pw = document.getElementById('password').value;
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && pw.length >= 6;
+    document.getElementById('submitBtn').disabled = !ok;
+  }
+
+  function handleSignIn() {
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+
+    // Hide any previous alert
+    document.getElementById('alertBox').className = 'alert-box';
+
+    btn.disabled = true;
+    btnText.innerHTML = '<span class="spinner"></span> Signing in...';
+
+    // Simulate auth — replace with real fetch() to your FastAPI /auth/login endpoint
+    setTimeout(() => {
+      // Simulate success → redirect to dashboard
+      window.location.href = 'dashboard.html';
+
+      // To simulate error instead, uncomment below:
+      // btnText.textContent = 'Sign In →';
+      // btn.disabled = false;
+      // const alert = document.getElementById('alertBox');
+      // alert.className = 'alert-box error';
+      // document.getElementById('alertMsg').textContent = 'Invalid email or password. Please try again.';
+    }, 2000);
+  }
+
+  // ─── Forgot password modal ───
+  function openForgot(e) {
+    e.preventDefault();
+    document.getElementById('forgotModal').classList.add('open');
+    document.getElementById('forgotStep1').style.display = 'block';
+    document.getElementById('forgotStep2').style.display = 'none';
+    document.getElementById('resetEmail').value = document.getElementById('email').value || '';
+  }
+
+  function closeForgot() {
+    document.getElementById('forgotModal').classList.remove('open');
+  }
+
+  // Close modal on overlay click
+  document.getElementById('forgotModal').addEventListener('click', function(e) {
+    if (e.target === this) closeForgot();
+  });
+
+  function sendReset() {
+    const email = document.getElementById('resetEmail').value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      document.getElementById('resetEmail').classList.add('error');
+      return;
+    }
+    const btn = document.querySelector('.btn-modal');
+    document.getElementById('resetBtnText').innerHTML = '<span class="spinner"></span> Sending...';
+    btn.disabled = true;
+
+    // Simulate send — replace with real fetch() to your FastAPI /auth/reset-password endpoint
+    setTimeout(() => {
+      document.getElementById('forgotStep1').style.display = 'none';
+      const step2 = document.getElementById('forgotStep2');
+      step2.style.display = 'flex';
+      document.getElementById('sentEmail').textContent = email;
+    }, 1800);
+  }
+
+  // Close on Escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeForgot();
+  });
+</script>
+
+</body>
+</html>
